@@ -143,6 +143,7 @@ pnpm dev
 | `pnpm build:tauri` | Tauri bundle only |
 | `pnpm version:bump` | Bump the patch version and stage the files that carry it |
 | `pnpm check` / `pnpm fix` | Biome/Ultracite check / autofix |
+| `pnpm test` | Run frontend regression tests |
 | `pnpm check:translations` | Keep the sixteen language catalogues in step |
 | `pnpm check:versions` | Confirm `package.json`, `tauri.conf.json`, `Cargo.toml` and `Cargo.lock` carry one version |
 | `pnpm generate:notices` | Regenerate `THIRD-PARTY-NOTICES.txt` (needs Python 3, Cargo and installed dependencies) |
@@ -160,9 +161,8 @@ library's own, so CI and the release workflow pin the toolchain (1.97.1) that
 the committed file was generated with. CI runs `pnpm check:notices` and fails
 when the file is stale. Licence texts that no package publishes are kept in `scripts/notices/vendor/`, with their sources in `scripts/notices/sources.json`.
 
-There is **no frontend test runner**: UI changes are verified by hand. The Rust
-suite covers persistence, search, migrations, the calendar, letters and the AI
-plumbing.
+Frontend regression tests run with Vitest via `pnpm test`. The Rust suite covers
+persistence, search, migrations, the calendar, letters and the AI plumbing.
 
 ## Core concepts
 
