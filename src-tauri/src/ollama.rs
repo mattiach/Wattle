@@ -207,7 +207,7 @@ const EMBED_KEEP_ALIVE: &str = KEEP_ALIVE_SMALL;
 
 /// Total physical memory, or nothing when it cannot be read.
 pub fn total_memory() -> Option<u64> {
-    let mut system = sysinfo::System::new();
+    let mut system = sysinfo::System::new().ok()?;
     system.refresh_memory();
     let total = system.total_memory();
     (total > 0).then_some(total)

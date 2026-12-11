@@ -16,7 +16,7 @@ const NONCE_LEN: usize = 24;
 /// Bytes from the operating system's own generator.
 fn random_bytes(length: usize) -> Result<Vec<u8>, String> {
     let mut bytes = vec![0_u8; length];
-    getrandom::getrandom(&mut bytes)
+    getrandom::fill(&mut bytes)
         .map_err(|e| format!("no randomness available to seal with: {e}"))?;
     Ok(bytes)
 }
@@ -30,17 +30,14 @@ pub fn random_nonce() -> Result<Vec<u8>, String> {
 }
 
 fn cipher(key: &[u8]) -> Result<XChaCha20Poly1305, String> {
-    if key.len() != KEY_LEN {
-        return Err(format!("a key is {KEY_LEN} bytes, not {}", key.len()));
-    }
-    Ok(XChaCha20Poly1305::new(Key::from_slice(key)))
+    let key = <&Key>::try_from(key)
+        .map_err(|_| format!("a key is {KEY_LEN} bytes, not {}", key.len()))?;
+    Ok(XChaCha20Poly1305::new(key))
 }
 
 fn checked_nonce(nonce: &[u8]) -> Result<&XNonce, String> {
-    if nonce.len() != NONCE_LEN {
-        return Err(format!("a nonce is {NONCE_LEN} bytes, not {}", nonce.len()));
-    }
-    Ok(XNonce::from_slice(nonce))
+    <&XNonce>::try_from(nonce)
+        .map_err(|_| format!("a nonce is {NONCE_LEN} bytes, not {}", nonce.len()))
 }
 
 /// Closes the envelope.
