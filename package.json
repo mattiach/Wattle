@@ -27,6 +27,7 @@
     "generate-barrels": "barrelsby --config barrelsby.json",
     "prepare": "lefthook install",
     "tauri": "tauri",
+    "test": "vitest run",
     "update:app-version": "node ./scripts/update-app-version.js",
     "update:tauri-version": "node ./scripts/update-tauri-version.js",
     "version:bump": "pnpm version patch --no-git-tag-version && pnpm update:tauri-version && git add package.json pnpm-lock.yaml src-tauri/tauri.conf.json src-tauri/Cargo.toml src-tauri/Cargo.lock"
@@ -87,16 +88,20 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
     "@tauri-apps/cli": "^2.12.6",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.7",
     "@types/react": "^19.3.1",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "barrelsby": "^2.8.1",
+    "esbuild": "^0.28.2",
     "husky": "^9.1.7",
+    "jsdom": "^31.1.0",
     "lefthook": "^2.2.2",
     "typescript": "~7.0.2",
     "ultracite": "8.3.1",
-    "vite": "^8.3.8"
+    "vite": "^8.3.8",
+    "vitest": "^5.1.2"
   },
   "productName": "Wattle"
 }
