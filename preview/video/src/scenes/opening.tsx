@@ -18,7 +18,7 @@ const line = {
 /** The last word drifts apart and fades, as the line says it would. */
 const Vanishing = ({ text }: { readonly text: string }) => {
   const frame = useCurrentFrame();
-  const gone = interpolate(frame, [118, 168], [0, 1], {
+  const gone = interpolate(frame, [104, 130], [0, 1], {
     ...clamp,
     easing: easeInOut,
   });

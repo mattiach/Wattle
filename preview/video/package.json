@@ -11,7 +11,7 @@
     "dev": "remotion studio",
     "lint": "tsc",
     "prerender": "node scripts/generate-audio.mjs",
-    "render": "remotion render Wattle wattle.mp4 --codec=h264 --crf=18 && remotion still Wattle poster.png --frame=260",
+    "render": "remotion render Wattle wattle.mp4 --codec=h264 --crf=18 && remotion still Wattle poster.png --frame=190",
     "upgrade": "remotion upgrade"
   },
   "dependencies": {

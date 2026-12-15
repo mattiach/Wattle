@@ -3,13 +3,11 @@ import { linearTiming, TransitionSeries } from "@remotion/transitions";
 import { AbsoluteFill, interpolate, staticFile } from "remotion";
 import { blurDissolve } from "./components/blur-dissolve";
 import { Closing } from "./scenes/closing";
-import { Intro } from "./scenes/intro";
 import { Letters } from "./scenes/letters";
 import { LocalAi } from "./scenes/local-ai";
 import { Opening } from "./scenes/opening";
 import { Pages } from "./scenes/pages";
 import { Privacy } from "./scenes/privacy";
-import { Remember } from "./scenes/remember";
 import { Sparks } from "./scenes/sparks";
 import { clamp, easeInOut } from "./theme";
 import { scenes, TOTAL_FRAMES, TRANSITION } from "./timeline";
@@ -45,10 +43,6 @@ export const Wattle = () => (
         <Opening />
       </TransitionSeries.Sequence>
       {cut}
-      <TransitionSeries.Sequence durationInFrames={scenes.intro} name="Logo">
-        <Intro />
-      </TransitionSeries.Sequence>
-      {cut}
       <TransitionSeries.Sequence durationInFrames={scenes.pages} name="Pages">
         <Pages />
       </TransitionSeries.Sequence>
@@ -62,13 +56,6 @@ export const Wattle = () => (
         name="Letters"
       >
         <Letters />
-      </TransitionSeries.Sequence>
-      {cut}
-      <TransitionSeries.Sequence
-        durationInFrames={scenes.remember}
-        name="Remember"
-      >
-        <Remember />
       </TransitionSeries.Sequence>
       {cut}
       <TransitionSeries.Sequence

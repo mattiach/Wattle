@@ -4,32 +4,32 @@
 
 export const copy = {
   ai: {
-    eyebrow: "Optional local AI",
+    eyebrow: "A little help, if you want it",
     points: [
       "Off by default.",
       "Runs through Ollama, on your own machine.",
       "Never edits your writing on its own.",
     ],
-    title: "It runs on your computer.",
+    title: "Your AI stays local.",
   },
   closing: {
-    phrases: ["Your life.", "Your words.", "Your computer."],
+    phrases: ["Your days.", "Your words.", "Yours."],
   },
   intro: {
-    tagline: "A private journal that lives entirely on your computer.",
+    tagline: "A journal for the life you’re living.",
   },
   letters: {
-    body: "Write something now and seal it until a date you choose.",
+    body: "Write a letter to your future self. Open it when the time is right.",
     eyebrow: "Write",
     title: "Letters",
   },
   opening: {
-    first: "Your life is made of moments.",
-    second: "Don't let them",
-    vanishing: "disappear.",
+    first: "Keep the moments",
+    second: "that make a life",
+    vanishing: "yours.",
   },
   pages: {
-    body: "Dated entries in a rich editor: headings, lists, quotes and checklists from a / menu.",
+    body: "A calm place for the details you want to remember.",
     eyebrow: "Write",
     title: "Pages",
   },
@@ -39,7 +39,7 @@ export const copy = {
   },
   remember: {
     eyebrow: "Remember",
-    headline: "Read your days back, over time.",
+    headline: "Your past is still here.",
     items: [
       {
         body: "What you wrote on this date in earlier years.",
@@ -53,8 +53,8 @@ export const copy = {
     ],
   },
   sparks: {
-    body: "One plain line for a passing thought, written in seconds.",
-    example: "The light through the kitchen window this morning.",
+    body: "Catch a thought before the moment passes.",
+    example: "The light through the kitchen window.",
     eyebrow: "Write",
     title: "Sparks",
   },

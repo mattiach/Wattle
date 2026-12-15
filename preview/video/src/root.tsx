@@ -1,12 +1,10 @@
 import { Composition, Folder } from "remotion";
 import { Closing } from "./scenes/closing";
-import { Intro } from "./scenes/intro";
 import { Letters } from "./scenes/letters";
 import { LocalAi } from "./scenes/local-ai";
 import { Opening } from "./scenes/opening";
 import { Pages } from "./scenes/pages";
 import { Privacy } from "./scenes/privacy";
-import { Remember } from "./scenes/remember";
 import { Sparks } from "./scenes/sparks";
 import { FPS, scenes, TOTAL_FRAMES } from "./timeline";
 import { Wattle } from "./wattle";
@@ -30,12 +28,6 @@ export const RemotionRoot = () => (
         {...size}
       />
       <Composition
-        component={Intro}
-        durationInFrames={scenes.intro}
-        id="Logo"
-        {...size}
-      />
-      <Composition
         component={Pages}
         durationInFrames={scenes.pages}
         id="Pages"
@@ -51,12 +43,6 @@ export const RemotionRoot = () => (
         component={Letters}
         durationInFrames={scenes.letters}
         id="Letters"
-        {...size}
-      />
-      <Composition
-        component={Remember}
-        durationInFrames={scenes.remember}
-        id="Remember"
         {...size}
       />
       <Composition

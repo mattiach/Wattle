@@ -8,4 +8,4 @@ out
 
 # Synthesised by scripts/generate-audio.mjs before dev and render.
 public/audio
-.mp4
+*.mp4
