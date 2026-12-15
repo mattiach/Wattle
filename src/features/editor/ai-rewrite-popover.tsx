@@ -185,7 +185,7 @@ export const AiRewritePopover = ({
           </p>
           {/* The daemon's own words, kept as detail and never as the message. */}
           {failure.detail ? (
-            <p className="wrap-break-word mt-1 text-meta text-muted-foreground">
+            <p className="text-meta text-muted-foreground mt-1 wrap-break-word">
               {failure.detail}
             </p>
           ) : null}
@@ -204,7 +204,7 @@ export const AiRewritePopover = ({
     // one pattern, two menus, and room for a fourth action without a redesign.
     return shell(
       <div className="flex w-64 flex-col gap-0.5 px-1 py-1">
-        <p className="eyebrow px-2 pt-1 pb-1 text-assist-ink">
+        <p className="eyebrow text-assist-ink px-2 pt-1 pb-1">
           {t("aiSection")}
         </p>
         {ACTIONS.map((action) => (
@@ -216,7 +216,7 @@ export const AiRewritePopover = ({
             onRun={run}
           />
         ))}
-        <div className="mt-1 flex justify-end border-hairline border-t pt-1">
+        <div className="border-hairline mt-1 flex justify-end border-t pt-1">
           <Button onClick={close} size="sm" type="button" variant="ghost">
             {t("cancel")}
           </Button>
@@ -231,7 +231,7 @@ export const AiRewritePopover = ({
           interface font and a dotted edge, never the page's own surface. */}
       <p
         aria-live="polite"
-        className="max-h-40 overflow-y-auto whitespace-pre-wrap rounded-md border border-assist/30 border-dashed bg-assist/5 p-2 font-sans text-foreground text-sm leading-relaxed"
+        className="border-assist/30 bg-assist/5 text-foreground max-h-40 overflow-y-auto rounded-md border border-dashed p-2 font-sans text-sm leading-relaxed whitespace-pre-wrap"
         role="status"
       >
         {suggestion}
@@ -243,7 +243,7 @@ export const AiRewritePopover = ({
         <Button onClick={insertBelow} size="sm" type="button" variant="ghost">
           {t("aiInsertBelow")}
         </Button>
-        <span className="mx-0.5 h-5 w-px bg-hairline" />
+        <span className="bg-hairline mx-0.5 h-5 w-px" />
         <Button onClick={close} size="sm" type="button" variant="ghost">
           {t("aiDiscard")}
         </Button>
@@ -268,14 +268,14 @@ const RewriteActionButton = ({
   const handleClick = () => onRun(action);
   return (
     <button
-      className="rounded-md px-2 py-1.5 text-left outline-none transition-colors duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/60"
+      className="hover:bg-accent focus-visible:ring-ring/60 rounded-md px-2 py-1.5 text-left transition-colors duration-150 outline-none focus-visible:ring-2"
       onClick={handleClick}
       type="button"
     >
-      <span className="block text-foreground text-sm leading-tight">
+      <span className="text-foreground block text-sm leading-tight">
         {label}
       </span>
-      <span className="mt-0.5 block text-meta text-muted-foreground leading-snug">
+      <span className="text-meta text-muted-foreground mt-0.5 block leading-snug">
         {description}
       </span>
     </button>

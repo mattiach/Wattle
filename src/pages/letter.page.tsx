@@ -118,13 +118,13 @@ export const LetterPage = () => {
 
   if (failure) {
     return (
-      <main className="mx-auto w-full max-w-reading flex-1 px-6 pb-28">
+      <main className="max-w-reading mx-auto w-full flex-1 px-6 pb-28">
         <PageHeader
           backLabel={t("letters")}
           backTo={paths.letters.getHref()}
           title={t("letters")}
         />
-        <p className="mt-8 text-meta text-muted-foreground leading-relaxed">
+        <p className="text-meta text-muted-foreground mt-8 leading-relaxed">
           {t(failure)}
         </p>
       </main>
@@ -133,13 +133,13 @@ export const LetterPage = () => {
 
   if (!letter) {
     return (
-      <main className="mx-auto w-full max-w-reading flex-1 px-6 pb-28">
+      <main className="max-w-reading mx-auto w-full flex-1 px-6 pb-28">
         <PageHeader
           backLabel={t("letters")}
           backTo={paths.letters.getHref()}
           title={t("letters")}
         />
-        <p className="mt-8 text-muted-foreground text-sm">{t("loading")}</p>
+        <p className="text-muted-foreground mt-8 text-sm">{t("loading")}</p>
       </main>
     );
   }
@@ -147,7 +147,7 @@ export const LetterPage = () => {
   const content = JSON.parse(letter.content) as JSONContent;
 
   return (
-    <main className="mx-auto w-full max-w-reading flex-1 px-6 pb-28">
+    <main className="max-w-reading mx-auto w-full flex-1 px-6 pb-28">
       <PageHeader
         actions={
           <Button
@@ -179,7 +179,7 @@ export const LetterPage = () => {
         </AttachmentOwnerProvider>
       </PageIntro>
 
-      <div className="mt-10 border-hairline border-t pt-5">
+      <div className="border-hairline mt-10 border-t pt-5">
         <p className="text-meta text-muted-foreground">
           {t("letterFooterDates", {
             opened: longDate(letter.openedAt.slice(0, 10)),

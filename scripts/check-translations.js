@@ -32,7 +32,7 @@ const LANGUAGE_CODES = {
   ua: "uk",
 };
 
-const PLURAL_SUFFIX = /_(zero|one|two|few|many|other)$/;
+const PLURAL_SUFFIX = /_(?:zero|one|two|few|many|other)$/u;
 
 /**
  * The plural categories a language actually uses for whole numbers.
@@ -82,7 +82,7 @@ function findKeyLine(filePath, key) {
   for (let i = 0; i < lines.length; i += 1) {
     const line = lines[i];
 
-    const match = line.match(new RegExp(`"${search}"\\s*:`));
+    const match = line.match(new RegExp(`"${search}"\\s*:`, "u"));
 
     if (match) {
       return i + 1;
@@ -181,8 +181,9 @@ function printList(title, items, filePath) {
 
 const AI_COMMANDS = path.resolve(__dirname, "../src-tauri/src/commands/ai.rs");
 
-const RUST_LANGUAGES_TABLE = /const LANGUAGES:[^=]*=\s*\[([\s\S]*?)\];/;
-const RUST_LANGUAGE_CODE = /\("([\w-]+)",/g;
+const RUST_LANGUAGES_TABLE =
+  /const LANGUAGES:[^=]*=\s*\[(?<table>[\s\S]*?)\];/u;
+const RUST_LANGUAGE_CODE = /\("(?<code>[\w-]+)",/gu;
 
 /**
  * The language codes the Rust side can name to a model.
@@ -202,7 +203,9 @@ function rustLanguageCodes() {
   }
 
   return new Set(
-    [...table[1].matchAll(RUST_LANGUAGE_CODE)].map((match) => match[1])
+    [...table.groups.table.matchAll(RUST_LANGUAGE_CODE)].map(
+      (match) => match.groups.code
+    )
   );
 }
 

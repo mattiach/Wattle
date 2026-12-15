@@ -40,7 +40,7 @@ const TopNavItem = ({
       {({ isActive }) => (
         <span
           className={cn(
-            "relative flex h-7 items-center rounded-lg px-2.5 font-medium text-[0.8rem] text-muted-foreground transition-colors duration-200 ease-out-soft group-hover:text-foreground group-focus-visible:ring-3 group-focus-visible:ring-ring/50",
+            "text-muted-foreground ease-out-soft group-hover:text-foreground group-focus-visible:ring-ring/50 relative flex h-7 items-center rounded-lg px-2.5 text-[0.8rem] font-medium transition-colors duration-200 group-focus-visible:ring-3",
             isActive && "text-foreground"
           )}
         >
@@ -52,7 +52,7 @@ const TopNavItem = ({
           {carriesPill ? (
             <motion.span
               animate={{ opacity: isActive ? 1 : 0 }}
-              className="absolute inset-0 rounded-lg bg-accent"
+              className="bg-accent absolute inset-0 rounded-lg"
               initial={false}
               layoutId="top-nav-pill"
               transition={transition}

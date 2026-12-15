@@ -192,7 +192,7 @@ export const WritingNudge = ({ browsing, onWrite }: WritingNudgeProps) => {
             // Nothing to read yet, so nothing that looks like a card: one line,
             // whether it is still thinking or has quietly given up.
             <Button
-              className="-ml-2 text-assist-ink"
+              className="text-assist-ink -ml-2"
               disabled={thinking}
               onClick={ask}
               size="sm"
@@ -203,14 +203,14 @@ export const WritingNudge = ({ browsing, onWrite }: WritingNudgeProps) => {
               {thinking ? t("nudgeThinking") : t("nudgeOffer")}
             </Button>
           ) : (
-            <Card className="border-assist/30 border-dashed bg-assist/5 p-5 transition-colors duration-200 ease-out-soft hover:border-assist/50">
+            <Card className="border-assist/30 bg-assist/5 ease-out-soft hover:border-assist/50 border-dashed p-5 transition-colors duration-200">
               {/* Read top to bottom now, rather than left to right: what this
                   is, what it suggests, what you can do about it. The suggestion
                   and the controls used to share a row - which set the question
                   in the smallest type on the card and stood three buttons of
                   equal weight beside it, so the one thing worth doing was the
                   hardest thing to find. */}
-              <p className="eyebrow flex items-center gap-1.5 text-assist-ink">
+              <p className="eyebrow text-assist-ink flex items-center gap-1.5">
                 <SparklesIcon className="size-3.5" ref={sparkleRef} />
                 {t("nudgeCue")}
               </p>
@@ -218,7 +218,7 @@ export const WritingNudge = ({ browsing, onWrite }: WritingNudgeProps) => {
                   must never look like something already written. A step up in
                   size is all the emphasis it gets, and all it needs - nothing
                   else on the card competes with it now. */}
-              <p className="mt-2 font-sans text-body text-foreground leading-snug">
+              <p className="text-body text-foreground mt-2 font-sans leading-snug">
                 {text}
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -238,7 +238,7 @@ export const WritingNudge = ({ browsing, onWrite }: WritingNudgeProps) => {
                   {thinking ? t("nudgeThinking") : t("nudgeAnother")}
                 </Button>
                 <Button
-                  className="ml-auto text-muted-foreground"
+                  className="text-muted-foreground ml-auto"
                   onClick={wave}
                   size="sm"
                   type="button"

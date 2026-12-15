@@ -5,15 +5,15 @@ const CARGO_DIR = "src-tauri";
 const CARGO_TOML = `${CARGO_DIR}/Cargo.toml`;
 const CARGO_LOCK = `${CARGO_DIR}/Cargo.lock`;
 const PACKAGE_VERSION =
-  /^(\[package\](?:(?!^\[)[\s\S])*?^version\s*=\s*")([^"]+)(")/m;
+  /^(?<prefix>\[package\](?:(?!^\[)[\s\S])*?^version\s*=\s*")(?<version>[^"]+)(?<suffix>")/mu;
 const LOCKED_VERSION =
-  /^\[\[package\]\]\r?\nname = "wattle"\r?\nversion = "([^"]+)"/m;
+  /^\[\[package\]\]\r?\nname = "wattle"\r?\nversion = "(?<version>[^"]+)"/mu;
 
 export const cargoTomlVersion = () =>
-  fs.readFileSync(CARGO_TOML, "utf-8").match(PACKAGE_VERSION)?.[2];
+  fs.readFileSync(CARGO_TOML, "utf-8").match(PACKAGE_VERSION)?.groups?.version;
 
 export const cargoLockVersion = () =>
-  fs.readFileSync(CARGO_LOCK, "utf-8").match(LOCKED_VERSION)?.[1];
+  fs.readFileSync(CARGO_LOCK, "utf-8").match(LOCKED_VERSION)?.groups?.version;
 
 /**
  * Writes the version into `Cargo.toml` and lets Cargo carry it into
@@ -28,7 +28,7 @@ export const setCargoVersion = (version) => {
   if (cargoTomlVersion() !== version) {
     fs.writeFileSync(
       CARGO_TOML,
-      manifest.replace(PACKAGE_VERSION, `$1${version}$3`)
+      manifest.replace(PACKAGE_VERSION, `$<prefix>${version}$<suffix>`)
     );
   }
   if (cargoLockVersion() !== version) {

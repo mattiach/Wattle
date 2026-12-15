@@ -119,7 +119,7 @@ export const DateField = ({
               // Opacity rather than a colour, so the same hover reads at both
               // sizes: a title is already `text-foreground` and has nowhere
               // darker to go.
-              "min-w-0 cursor-pointer truncate rounded-sm text-left outline-none transition-opacity duration-150 hover:opacity-70 focus-visible:ring-2 focus-visible:ring-ring/60 disabled:cursor-default disabled:hover:opacity-100",
+              "focus-visible:ring-ring/60 min-w-0 cursor-pointer truncate rounded-sm text-left transition-opacity duration-150 outline-none hover:opacity-70 focus-visible:ring-2 disabled:cursor-default disabled:hover:opacity-100",
               className
             )}
             disabled={disabled}

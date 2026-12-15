@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="src-tauri/icons/128x128@2x.png" alt="Wattle logo" width="96" />
+<img src="src-tauri/icons/128x128@2x.png" alt="Wattle logo" width="96">
 
 # Wattle
 
@@ -8,7 +8,7 @@
 
 No account · No cloud · No telemetry · Optional local AI
 
-<img src="preview/renders/16-9/01-private-journal.png" alt="Everything you write stays on your machine" />
+<img src="preview/renders/16-9/01-private-journal.png" alt="Everything you write stays on your machine">
 
 </div>
 
@@ -35,7 +35,10 @@ something you had forgotten writing. If you don't, it stays off.
 - **Writing prompts** - for when the blank page is the problem. Always optional.
 
 <p align="center">
-  <img src="preview/renders/16-9/02-editor.png" alt="A writing surface that gets out of the way" />
+  <img
+    src="preview/renders/16-9/02-editor.png"
+    alt="A writing surface that gets out of the way"
+  >
 </p>
 
 ### 🕰️ Remember
@@ -60,7 +63,10 @@ something you had forgotten writing. If you don't, it stays off.
 - It describes your writing, never you, and always cites the pages it drew from.
 
 <p align="center">
-  <img src="preview/renders/16-9/04-local-ai.png" alt="An assistant that never leaves your machine" />
+  <img
+    src="preview/renders/16-9/04-local-ai.png"
+    alt="An assistant that never leaves your machine"
+  >
 </p>
 
 ### 🎨 Make it yours
@@ -72,7 +78,10 @@ something you had forgotten writing. If you don't, it stays off.
 - Move your journal folder anywhere, whenever you like.
 
 <p align="center">
-  <img src="preview/renders/16-9/05-themes.png" alt="Eight themes, sixteen languages" />
+  <img
+    src="preview/renders/16-9/05-themes.png"
+    alt="Eight themes, sixteen languages"
+  >
 </p>
 
 ## ❓ FAQ
@@ -135,23 +144,23 @@ pnpm install
 pnpm dev
 ```
 
-| Command | What it does |
-|---|---|
-| `pnpm dev` | Run the desktop app in development |
-| `pnpm build` | Web build → version sync → `tauri build` (Windows MSI and NSIS) |
-| `pnpm build:web` | Vite build only, into `dist/` |
-| `pnpm build:tauri` | Tauri bundle only |
-| `pnpm version:bump` | Bump the patch version and stage the files that carry it |
-| `pnpm check` / `pnpm fix` | Biome/Ultracite check / autofix |
-| `pnpm test` | Run frontend regression tests |
-| `pnpm check:translations` | Keep the sixteen language catalogues in step |
-| `pnpm check:versions` | Confirm `package.json`, `tauri.conf.json`, `Cargo.toml` and `Cargo.lock` carry one version |
-| `pnpm generate:notices` | Regenerate `THIRD-PARTY-NOTICES.txt` (needs Python 3, Cargo and installed dependencies) |
-| `pnpm check:notices` | Fail if `THIRD-PARTY-NOTICES.txt` is out of date, without rewriting it |
-| `pnpm generate:themes` | Regenerate `src/theme/palettes.generated.ts` |
-| `pnpm generate:video` | Render the film to `preview/video/wattle.mp4` (installs its dependencies on first run) |
-| `cargo test --manifest-path src-tauri/Cargo.toml` | The Rust test suite |
-| `pnpm generate-barrels` | Regenerate barrel files |
+| Command                                           | What it does                                                                               |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `pnpm dev`                                        | Run the desktop app in development                                                         |
+| `pnpm build`                                      | Web build → version sync → `tauri build` (Windows MSI and NSIS)                            |
+| `pnpm build:web`                                  | Vite build only, into `dist/`                                                              |
+| `pnpm build:tauri`                                | Tauri bundle only                                                                          |
+| `pnpm version:bump`                               | Bump the patch version and stage the files that carry it                                   |
+| `pnpm check` / `pnpm fix`                         | Biome/Ultracite check / autofix                                                            |
+| `pnpm test`                                       | Run frontend regression tests                                                              |
+| `pnpm check:translations`                         | Keep the sixteen language catalogues in step                                               |
+| `pnpm check:versions`                             | Confirm `package.json`, `tauri.conf.json`, `Cargo.toml` and `Cargo.lock` carry one version |
+| `pnpm generate:notices`                           | Regenerate `THIRD-PARTY-NOTICES.txt` (needs Python 3, Cargo and installed dependencies)    |
+| `pnpm check:notices`                              | Fail if `THIRD-PARTY-NOTICES.txt` is out of date, without rewriting it                     |
+| `pnpm generate:themes`                            | Regenerate `src/theme/palettes.generated.ts`                                               |
+| `pnpm generate:video`                             | Render the film to `preview/video/wattle.mp4` (installs its dependencies on first run)     |
+| `cargo test --manifest-path src-tauri/Cargo.toml` | The Rust test suite                                                                        |
+| `pnpm generate-barrels`                           | Regenerate barrel files                                                                    |
 
 `THIRD-PARTY-NOTICES.txt` ships in the installer and lists every third-party
 crate, package and font in the Windows build. Run `pnpm generate:notices` and
@@ -166,13 +175,13 @@ persistence, search, migrations, the calendar, letters and the AI plumbing.
 
 ## Core concepts
 
-| Concept | What it is | How it reads |
-|---|---|---|
-| **Entry** | Long-form dated writing, rich text, attachments | Paper. Literata, reading width, unhurried |
-| **Spark** | One thought, plain text | A note to yourself. Compact, italic, with a rail on its leading edge |
-| **Memory** | Writing from this day in an earlier year, or an older entry about the same thing | Quiet. Recedes, dismissable |
-| **Echo** | An older spark returning on a daily rotation | Same recession, still visibly a spark |
-| **Letter** | A document sealed until a chosen date | A normal document while drafting; `--memory` once sealed |
+| Concept    | What it is                                                                       | How it reads                                                         |
+| ---------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| **Entry**  | Long-form dated writing, rich text, attachments                                  | Paper. Literata, reading width, unhurried                            |
+| **Spark**  | One thought, plain text                                                          | A note to yourself. Compact, italic, with a rail on its leading edge |
+| **Memory** | Writing from this day in an earlier year, or an older entry about the same thing | Quiet. Recedes, dismissable                                          |
+| **Echo**   | An older spark returning on a daily rotation                                     | Same recession, still visibly a spark                                |
+| **Letter** | A document sealed until a chosen date                                            | A normal document while drafting; `--memory` once sealed             |
 
 **What the machine makes looks machine-made:** sans type and the `--assist`
 token, where the journal is serif and `--wattle`.
@@ -186,27 +195,26 @@ Two rules hold on every AI surface, enforced in Rust:
 
 ### Routes
 
-| Route | Page | Purpose |
-|---|---|---|
-| `/app` | `home.page.tsx` | Greeting, search, new entry, memories, timeline |
-| `/app/calendar` | `calendar.page.tsx` | Month/year density grids |
-| `/app/sparks` | `sparks.page.tsx` | Today's spark, the last six, the echo |
-| `/app/sparks/all` | `sparks-all.page.tsx` | Archive, grouped by month, searchable |
-| `/app/sparks/:id` | `spark.page.tsx` | One spark, edited in place |
-| `/app/entries/:id` | `entry.page.tsx` | The full editor |
-| `/app/letters` | `letters.page.tsx` | Drafts, sealed and opened letters |
-| `/app/letters/new` | `letter-compose.page.tsx` | The composer |
-| `/app/letters/:id` | `letter.page.tsx` | One letter |
-| `/app/settings` | `settings.page.tsx` | Everything configurable, including the AI panel |
-| `/app/settings/trash` | `trash.page.tsx` | Deleted pages |
-| `/components` | `components.page.tsx` | Component gallery - **development only** |
+| Route                 | Page                      | Purpose                                         |
+| --------------------- | ------------------------- | ----------------------------------------------- |
+| `/app`                | `home.page.tsx`           | Greeting, search, new entry, memories, timeline |
+| `/app/calendar`       | `calendar.page.tsx`       | Month/year density grids                        |
+| `/app/sparks`         | `sparks.page.tsx`         | Today's spark, the last six, the echo           |
+| `/app/sparks/all`     | `sparks-all.page.tsx`     | Archive, grouped by month, searchable           |
+| `/app/sparks/:id`     | `spark.page.tsx`          | One spark, edited in place                      |
+| `/app/entries/:id`    | `entry.page.tsx`          | The full editor                                 |
+| `/app/letters`        | `letters.page.tsx`        | Drafts, sealed and opened letters               |
+| `/app/letters/new`    | `letter-compose.page.tsx` | The composer                                    |
+| `/app/letters/:id`    | `letter.page.tsx`         | One letter                                      |
+| `/app/settings`       | `settings.page.tsx`       | Everything configurable, including the AI panel |
+| `/app/settings/trash` | `trash.page.tsx`          | Deleted pages                                   |
+| `/components`         | `components.page.tsx`     | Component gallery - **development only**        |
 
 `/` redirects to `/app`. Every screen is wrapped by `AppLayout`; all but the
 home screen are lazy-loaded.
 `.env` holds one variable, `NODE_ENV`. With `development`, a component gallery
 is available at `/components`; with anything else it is removed from the build
 entirely.
-
 
 ### Sparks are plain text
 
@@ -247,16 +255,16 @@ so adding one needs no migration.
 <details>
 <summary><b>Commands</b></summary>
 
-| Area | Commands |
-|---|---|
-| Entries | `create_entry`, `update_entry`, `get_entry`, `list_entries`, `count_entries`, `delete_entry` |
-| Temporal | `entry_dates_in_range`, `adjacent_entries`, `on_this_day`, `spark_echo` |
-| Attachments | `add_attachment`, `list_attachments`, `delete_attachment`, `reconcile_entry_attachments` |
-| Settings & profile | `load_settings`, `save_settings`, `load_profile`, `save_profile`, `reset_profile` |
-| Export & backup | `export_entry_markdown`, `export_entry_html`, `export_journal_markdown`, `export_journal_html`, `entry_export_filename`, `create_backup`, `restore_backup` |
-| Trash | `list_trash`, `restore_entry`, `purge_entry`, `empty_trash`, `trash_retention_days` |
-| AI | `ai_status`, `ai_start_ollama`, `ai_install_ollama`, `ai_cancel_install`, `ai_rewrite`, `ai_cancel_rewrite`, `ai_pull_model`, `ai_cancel_pull`, `ai_delete_model` |
-| Paths | `get_wattle_dir`, `move_journal_dir` |
+| Area               | Commands                                                                                                                                                          |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Entries            | `create_entry`, `update_entry`, `get_entry`, `list_entries`, `count_entries`, `delete_entry`                                                                      |
+| Temporal           | `entry_dates_in_range`, `adjacent_entries`, `on_this_day`, `spark_echo`                                                                                           |
+| Attachments        | `add_attachment`, `list_attachments`, `delete_attachment`, `reconcile_entry_attachments`                                                                          |
+| Settings & profile | `load_settings`, `save_settings`, `load_profile`, `save_profile`, `reset_profile`                                                                                 |
+| Export & backup    | `export_entry_markdown`, `export_entry_html`, `export_journal_markdown`, `export_journal_html`, `entry_export_filename`, `create_backup`, `restore_backup`        |
+| Trash              | `list_trash`, `restore_entry`, `purge_entry`, `empty_trash`, `trash_retention_days`                                                                               |
+| AI                 | `ai_status`, `ai_start_ollama`, `ai_install_ollama`, `ai_cancel_install`, `ai_rewrite`, `ai_cancel_rewrite`, `ai_pull_model`, `ai_cancel_pull`, `ai_delete_model` |
+| Paths              | `get_wattle_dir`, `move_journal_dir`                                                                                                                              |
 
 Events: `ai://pull-progress` (bytes) and `ai://install-progress` (the
 installer's own output - no invented percentage).
@@ -268,42 +276,42 @@ The codebase is organized by responsibility. Each directory owns a specific conc
 
 ### Frontend — `src/`
 
-| Directory | Responsibility |
-|---|---|
-| `assets/` | Language flags and static assets |
-| `components/` | Shared components across features |
-| `components/ui/` | UI primitives (Base UI, shadcn base-nova) |
-| `components/layout/` | App shell, headers and branding |
-| `components/widgets/` | Self-contained navigation and guidance blocks |
-| `components/development/` | Development-only component registry |
-| `features/ai/` | AI panel, model catalogue, error mapping and suggestions |
-| `features/calendar/` | Month and year density grids |
-| `features/editor/` | Tiptap extensions, node views, menus and autosave |
-| `features/entries/` | Entry list, On This Day and export |
-| `features/letters/` | Commands, writing directions, duration and sealing |
-| `features/sparks/` | Composer, cards and echoes |
-| `hooks/` | Shared React hooks |
-| `languages/` | i18next setup and translation catalogues |
-| `lib/` | Generic utilities: dates, motion, spark content and `cn` |
-| `pages/` | Route-level pages |
-| `redux/` | Store, slices and types |
-| `routing/` | Paths, navigation, layouts and route configuration |
-| `styles/` | Global CSS and design system |
-| `theme/` | Theme, appearance, zoom providers and palettes |
+| Directory                 | Responsibility                                           |
+| ------------------------- | -------------------------------------------------------- |
+| `assets/`                 | Language flags and static assets                         |
+| `components/`             | Shared components across features                        |
+| `components/ui/`          | UI primitives (Base UI, shadcn base-nova)                |
+| `components/layout/`      | App shell, headers and branding                          |
+| `components/widgets/`     | Self-contained navigation and guidance blocks            |
+| `components/development/` | Development-only component registry                      |
+| `features/ai/`            | AI panel, model catalogue, error mapping and suggestions |
+| `features/calendar/`      | Month and year density grids                             |
+| `features/editor/`        | Tiptap extensions, node views, menus and autosave        |
+| `features/entries/`       | Entry list, On This Day and export                       |
+| `features/letters/`       | Commands, writing directions, duration and sealing       |
+| `features/sparks/`        | Composer, cards and echoes                               |
+| `hooks/`                  | Shared React hooks                                       |
+| `languages/`              | i18next setup and translation catalogues                 |
+| `lib/`                    | Generic utilities: dates, motion, spark content and `cn` |
+| `pages/`                  | Route-level pages                                        |
+| `redux/`                  | Store, slices and types                                  |
+| `routing/`                | Paths, navigation, layouts and route configuration       |
+| `styles/`                 | Global CSS and design system                             |
+| `theme/`                  | Theme, appearance, zoom providers and palettes           |
 
 ### Backend — `src-tauri/src/`
 
-| Module | Responsibility |
-|---|---|
-| `commands/` | Command modules grouped by domain |
-| `db/` | Schema, migrations and migration runner |
-| `content.rs` | Tiptap document parsing, previews and word count |
-| `crypto.rs` | Letter encryption and decryption — the only decryption entry point |
-| `ollama.rs` | HTTP client, model catalogue, recommendations and embeddings |
-| `ollama_runtime.rs` | Ollama discovery, startup and installation (Windows) |
-| `models.rs` | DTOs crossing the frontend/backend boundary |
-| `paths.rs` | Journal location and relocation |
-| `state.rs` | Managed application state: connection, folder and cancellation flags |
+| Module              | Responsibility                                                       |
+| ------------------- | -------------------------------------------------------------------- |
+| `commands/`         | Command modules grouped by domain                                    |
+| `db/`               | Schema, migrations and migration runner                              |
+| `content.rs`        | Tiptap document parsing, previews and word count                     |
+| `crypto.rs`         | Letter encryption and decryption — the only decryption entry point   |
+| `ollama.rs`         | HTTP client, model catalogue, recommendations and embeddings         |
+| `ollama_runtime.rs` | Ollama discovery, startup and installation (Windows)                 |
+| `models.rs`         | DTOs crossing the frontend/backend boundary                          |
+| `paths.rs`          | Journal location and relocation                                      |
+| `state.rs`          | Managed application state: connection, folder and cancellation flags |
 
 New code should live alongside the existing code responsible for the same concern.
 
@@ -313,12 +321,12 @@ Feature folders are organized by **file responsibility**, not by topic. Each fil
 
 Example — `src/features/letters/`:
 
-| Location | Responsibility |
-|---|---|
-| `interfaces/` | Type definitions only. No runtime logic. |
-| `functions/` | Command wrappers, parsers, error mapping and static catalogues. |
-| `hooks/` | React hooks, one per file. |
-| `*.tsx` | Components and contexts, with colocated props types. |
+| Location      | Responsibility                                                  |
+| ------------- | --------------------------------------------------------------- |
+| `interfaces/` | Type definitions only. No runtime logic.                        |
+| `functions/`  | Command wrappers, parsers, error mapping and static catalogues. |
+| `hooks/`      | React hooks, one per file.                                      |
+| `*.tsx`       | Components and contexts, with colocated props types.            |
 
 This convention keeps types, logic and UI concerns separate while making feature code predictable to navigate.
 
@@ -331,18 +339,18 @@ This convention keeps types, logic and UI concerns separate while making feature
 <details>
 <summary><b>Tables</b></summary>
 
-| Table | Contents |
-|---|---|
-| `entries` | `id`, `title`, `content` (Tiptap JSON), derived `content_text` / `preview` / `word_count`, `kind` (`entry` \| `spark`), `entry_date` (`YYYY-MM-DD`), timestamps |
-| `entries_fts` | FTS5 over `title` + `content_text`, kept in step by triggers. `unicode61 remove_diacritics 2`, `prefix = '2 3'`, no stemmer |
-| `attachments` | One row per file, cascades from its entry; files under `attachments/<entry id>/` |
-| `settings` | Single row: language, theme, zoom, navigation, feature switches, AI model, appearance, onboarding, backup folder, tours seen |
-| `profile` | Single row: the reader's name |
-| `entry_embeddings` | One vector per entry with `model`, `dim`, `updated_at`. Dropping it loses no writing |
-| `letters` | Kept apart from `entries` so a sealed letter never reaches the FTS triggers. `status` is `draft` \| `sealed`; availability is derived |
-| `letter_keys` | One 32-byte key per letter, in its own table |
-| `letter_attachments` | Draft files under `attachments/letters/<id>/`; sealed files encrypted into `sealed-letters/<id>/` |
-| `letters_fts` | Search index for **opened** letters only - no triggers; only the open function writes here |
+| Table                | Contents                                                                                                                                                        |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `entries`            | `id`, `title`, `content` (Tiptap JSON), derived `content_text` / `preview` / `word_count`, `kind` (`entry` \| `spark`), `entry_date` (`YYYY-MM-DD`), timestamps |
+| `entries_fts`        | FTS5 over `title` + `content_text`, kept in step by triggers. `unicode61 remove_diacritics 2`, `prefix = '2 3'`, no stemmer                                     |
+| `attachments`        | One row per file, cascades from its entry; files under `attachments/<entry id>/`                                                                                |
+| `settings`           | Single row: language, theme, zoom, navigation, feature switches, AI model, appearance, onboarding, backup folder, tours seen                                    |
+| `profile`            | Single row: the reader's name                                                                                                                                   |
+| `entry_embeddings`   | One vector per entry with `model`, `dim`, `updated_at`. Dropping it loses no writing                                                                            |
+| `letters`            | Kept apart from `entries` so a sealed letter never reaches the FTS triggers. `status` is `draft` \| `sealed`; availability is derived                           |
+| `letter_keys`        | One 32-byte key per letter, in its own table                                                                                                                    |
+| `letter_attachments` | Draft files under `attachments/letters/<id>/`; sealed files encrypted into `sealed-letters/<id>/`                                                               |
+| `letters_fts`        | Search index for **opened** letters only - no triggers; only the open function writes here                                                                      |
 
 The derived columns are computed on write by `content::derive`, so listing
 entries never parses documents.
@@ -366,26 +374,26 @@ entries never parses documents.
 <details>
 <summary><b>Migration history</b></summary>
 
-| # | What it does |
-|---|---|
-| 1 | `settings.navigation` |
-| 2 | Derived content columns, backfilled |
-| 3 | Search index |
-| 4 | Quarantines orphaned attachments |
-| 5 | Repairs invalid entry dates |
-| 6 | On This Day switch |
-| 7 | `entries.kind` and its index |
-| 8 | AI columns, default off |
-| 9 | Spark echo switch |
-| 10 | Entry lock, page width, accent |
-| 11 | Onboarding, backup folder, tours seen (existing journals stamped as set up) |
-| 12 | No-op - retired, kept so later numbers don't shift |
-| 13 | `entry_embeddings` (empty) |
-| 14 | `letters`, `letter_keys` (empty) |
-| 15 | `letters_fts` (empty until a letter opens) |
-| 16 | `letter_attachments` (empty) |
-| 17 | Accent palette column |
-| 18 | Trash tables, editor scale |
+| #   | What it does                                                                |
+| --- | --------------------------------------------------------------------------- |
+| 1   | `settings.navigation`                                                       |
+| 2   | Derived content columns, backfilled                                         |
+| 3   | Search index                                                                |
+| 4   | Quarantines orphaned attachments                                            |
+| 5   | Repairs invalid entry dates                                                 |
+| 6   | On This Day switch                                                          |
+| 7   | `entries.kind` and its index                                                |
+| 8   | AI columns, default off                                                     |
+| 9   | Spark echo switch                                                           |
+| 10  | Entry lock, page width, accent                                              |
+| 11  | Onboarding, backup folder, tours seen (existing journals stamped as set up) |
+| 12  | No-op - retired, kept so later numbers don't shift                          |
+| 13  | `entry_embeddings` (empty)                                                  |
+| 14  | `letters`, `letter_keys` (empty)                                            |
+| 15  | `letters_fts` (empty until a letter opens)                                  |
+| 16  | `letter_attachments` (empty)                                                |
+| 17  | Accent palette column                                                       |
+| 18  | Trash tables, editor scale                                                  |
 </details>
 
 ## Search, export, backup
@@ -439,11 +447,11 @@ on every launch; `sealed-letters/` is never in scope.
 Appearance is a set of **data attributes on `<html>`**, written by
 `AppearanceProvider` and styled in `globals.css`:
 
-| Attribute | Setting |
-|---|---|
-| `data-wattle-palette` | Colour theme (`wattle`, `candy`, `clay`, `crimson`, `forest`, `olive`, `sage`, `umber`) |
-| `data-wattle-width` | Reading width |
-| `data-wattle-editor-scale` | Editor text size |
+| Attribute                  | Setting                                                                                 |
+| -------------------------- | --------------------------------------------------------------------------------------- |
+| `data-wattle-palette`      | Colour theme (`wattle`, `candy`, `clay`, `crimson`, `forest`, `olive`, `sage`, `umber`) |
+| `data-wattle-width`        | Reading width                                                                           |
+| `data-wattle-editor-scale` | Editor text size                                                                        |
 
 Light/dark stays a class on `<html>` because Tailwind's `dark:` variant uses it.
 Stored values are **names**, never measurements, so retuning is a CSS change,
@@ -466,7 +474,7 @@ The check lives in Rust (`require_enabled`).
   own script) installs Ollama. Non-loopback `OLLAMA_HOST` is ignored.
 - **Actions** - defined in Rust: `fixGrammar`, `makeShorter`,
   `improveClarity`, `suggestTitle`. Prompts are never caller-supplied.
-- **Language** - output is in the *interface* language; the response grammar
+- **Language** - output is in the _interface_ language; the response grammar
   names its single field after that language (`rewrite_field` in
   `commands/ai.rs`).
 - **`think: false` is mandatory** - otherwise reasoning models spend the whole
@@ -483,13 +491,13 @@ The check lives in Rust (`require_enabled`).
 One family, chosen for instruction following, valid structured output and all
 sixteen languages on ordinary hardware.
 
-| Tag | Download | Practical target |
-|---|---|---|
-| `qwen3.5:0.8b` | 1.0 GB | ~4 GB RAM, CPU only |
-| `qwen3.5:2b-q4_K_M` | 1.9 GB | ~4-6 GB RAM, CPU only |
-| `qwen3.5:4b` | 3.4 GB | ~8 GB RAM, CPU only - **default recommendation** |
-| `qwen3.5:9b` | 6.6 GB | ~16 GB RAM |
-| `qwen3.5:27b` | 17 GB | ~32 GB RAM |
+| Tag                 | Download | Practical target                                 |
+| ------------------- | -------- | ------------------------------------------------ |
+| `qwen3.5:0.8b`      | 1.0 GB   | ~4 GB RAM, CPU only                              |
+| `qwen3.5:2b-q4_K_M` | 1.9 GB   | ~4-6 GB RAM, CPU only                            |
+| `qwen3.5:4b`        | 3.4 GB   | ~8 GB RAM, CPU only - **default recommendation** |
+| `qwen3.5:9b`        | 6.6 GB   | ~16 GB RAM                                       |
+| `qwen3.5:27b`       | 17 GB    | ~32 GB RAM                                       |
 
 <details>
 <summary><b>Why these models, and how they are chosen</b></summary>
@@ -611,7 +619,7 @@ letter was a draft, and SSD wear levelling.
 
 Everything lives in `src/styles/globals.css`.
 
-- **Type** - serif (Literata) is what *you* wrote; sans (Inter) is the app
+- **Type** - serif (Literata) is what _you_ wrote; sans (Inter) is the app
   talking. AI suggestions are sans until accepted.
 - **Size tokens** - `--text-display`, `--text-title`, `--text-body`,
   `--text-body-sm`, `--text-meta`, `--text-eyebrow`.
@@ -621,11 +629,11 @@ Everything lives in `src/styles/globals.css`.
 - **Selection** - `body` is `select-none`; inputs and the editor are
   `select-text`.
 
-| Colour token | For | Rule |
-|---|---|---|
-| `--wattle` | The journal's accent | Focus, active nav, density, spark rail |
-| `--assist` | Everything AI | Cool, low-chroma. AI never uses `--wattle` |
-| `--memory` / `--memory-surface` | Resurfaced writing | Recedes by size and surface, **never** by contrast (stays AA) |
+| Colour token                    | For                  | Rule                                                          |
+| ------------------------------- | -------------------- | ------------------------------------------------------------- |
+| `--wattle`                      | The journal's accent | Focus, active nav, density, spark rail                        |
+| `--assist`                      | Everything AI        | Cool, low-chroma. AI never uses `--wattle`                    |
+| `--memory` / `--memory-surface` | Resurfaced writing   | Recedes by size and surface, **never** by contrast (stays AA) |
 
 **Motion** - constants in `src/lib/motion.ts`, `MotionConfig
 reducedMotion="user"` at the root. Animation must mean **continuity**,

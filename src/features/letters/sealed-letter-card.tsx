@@ -101,9 +101,9 @@ export const SealedLetterCard = ({ browsing }: SealedLetterCardProps) => {
       initial={arrivalInitial}
       transition={arrivalTransition}
     >
-      <Mail className="size-4 shrink-0 text-memory" />
+      <Mail className="text-memory size-4 shrink-0" />
       <Link
-        className="min-w-0 rounded-sm text-memory text-meta outline-none transition-opacity duration-150 hover:opacity-70 focus-visible:ring-2 focus-visible:ring-ring/60"
+        className="text-memory text-meta focus-visible:ring-ring/60 min-w-0 rounded-sm transition-opacity duration-150 outline-none hover:opacity-70 focus-visible:ring-2"
         to={paths.letters.getHref()}
       >
         {t("letterWaitingLine", { date })}
@@ -116,7 +116,7 @@ export const SealedLetterCard = ({ browsing }: SealedLetterCardProps) => {
           never be reached. */}
       <Button
         aria-label={t("dismiss")}
-        className="ml-auto shrink-0 text-muted-foreground opacity-0 transition-opacity duration-200 ease-out-soft focus-visible:opacity-100 group-focus-within/letter:opacity-100 group-hover/letter:opacity-100"
+        className="text-muted-foreground ease-out-soft ml-auto shrink-0 opacity-0 transition-opacity duration-200 group-focus-within/letter:opacity-100 group-hover/letter:opacity-100 focus-visible:opacity-100"
         onClick={handleDismiss}
         size="icon-sm"
         variant="ghost"

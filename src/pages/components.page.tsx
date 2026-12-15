@@ -15,7 +15,7 @@ export const ComponentsPage = () => {
   const { t } = useTranslation();
 
   return (
-    <main className="mx-auto w-full max-w-column flex-1 px-6 pb-28">
+    <main className="max-w-column mx-auto w-full flex-1 px-6 pb-28">
       <PageHeader
         description={t("components.subtitle")}
         title={t("components.title")}
@@ -25,10 +25,10 @@ export const ComponentsPage = () => {
         {registry.map(({ name, component: Component }, index) => (
           <PageIntro delay={0.04 * (index + 1)} key={name}>
             <section>
-              <h2 className="font-heading font-medium text-[1.05rem] text-foreground leading-none">
+              <h2 className="font-heading text-foreground text-[1.05rem] leading-none font-medium">
                 {name}
               </h2>
-              <div className="mt-3 rounded-xl border border-hairline bg-card p-5">
+              <div className="border-hairline bg-card mt-3 rounded-xl border p-5">
                 <div className="flex flex-wrap items-center gap-3">
                   <Component />
                 </div>

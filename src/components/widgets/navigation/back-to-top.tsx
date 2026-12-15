@@ -51,7 +51,7 @@ export const BackToTop = () => {
               utility, so the two cannot stop reading as one layer. */}
           <Button
             aria-label={t("backToTop")}
-            className="glass-bar size-9 rounded-full text-muted-foreground"
+            className="glass-bar text-muted-foreground size-9 rounded-full"
             onClick={scrollToTop}
             type="button"
             variant="ghost"

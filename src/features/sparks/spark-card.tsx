@@ -44,20 +44,20 @@ export const SparkCard = ({ onDelete, spark }: SparkCardProps) => {
         className="group block rounded-xl outline-none"
         to={paths.sparks.detail.getHref(spark.id)}
       >
-        <Card className="spark-rail flex h-full flex-col rounded-l-sm p-5 pl-4 transition-all duration-200 ease-out-soft group-hover:border-border group-hover:shadow-raise group-focus-visible:border-border group-focus-visible:ring-2 group-focus-visible:ring-ring/60">
+        <Card className="spark-rail ease-out-soft group-hover:border-border group-hover:shadow-raise group-focus-visible:border-border group-focus-visible:ring-ring/60 flex h-full flex-col rounded-l-sm p-5 pl-4 transition-all duration-200 group-focus-visible:ring-2">
           <p className="eyebrow text-faint">
             {new Intl.DateTimeFormat(i18n.language, {
               day: "numeric",
               month: "short",
             }).format(fromCalendarDate(spark.entryDate))}
           </p>
-          <p className="mt-2.5 flex-1 pr-16 font-serif text-body-sm text-foreground/90 italic leading-relaxed">
+          <p className="text-body-sm text-foreground/90 mt-2.5 flex-1 pr-16 font-serif leading-relaxed italic">
             {spark.preview}
           </p>
         </Card>
       </Link>
 
-      <div className="absolute top-3 right-3 flex items-center gap-0.5 opacity-0 transition-opacity duration-200 ease-out-soft focus-within:opacity-100 group-focus-within/row:opacity-100 group-hover/row:opacity-100">
+      <div className="ease-out-soft absolute top-3 right-3 flex items-center gap-0.5 opacity-0 transition-opacity duration-200 group-focus-within/row:opacity-100 group-hover/row:opacity-100 focus-within:opacity-100">
         <Button
           aria-label={t("edit")}
           className="text-muted-foreground"

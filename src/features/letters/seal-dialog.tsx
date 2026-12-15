@@ -137,7 +137,7 @@ export const SealDialog = ({
 
         {isReview ? (
           <>
-            <div className="max-h-[45vh] overflow-y-auto rounded-lg border border-hairline bg-memory-surface px-5 py-4">
+            <div className="border-hairline bg-memory-surface max-h-[45vh] overflow-y-auto rounded-lg border px-5 py-4">
               {/* The letter itself, read-only and with no formatting bar: this
                   is the last reading, not another chance to edit. */}
               <AttachmentOwnerProvider
@@ -146,7 +146,7 @@ export const SealDialog = ({
                 <Editor content={content} editable={false} />
               </AttachmentOwnerProvider>
             </div>
-            <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-meta">
+            <dl className="text-meta grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
               <dt className="text-muted-foreground">{t("letterWritten")}</dt>
               <dd className="text-foreground">{longDate(writtenOn)}</dd>
               <dt className="text-muted-foreground">{t("letterOpensOn")}</dt>
@@ -168,7 +168,7 @@ export const SealDialog = ({
               {t("letterSealHonesty")}
             </p>
             <label
-              className="flex flex-col gap-1.5 text-foreground text-meta"
+              className="text-foreground text-meta flex flex-col gap-1.5"
               htmlFor="letter-seal-confirm"
             >
               {t("letterTypeDate")}

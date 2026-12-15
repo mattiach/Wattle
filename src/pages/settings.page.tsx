@@ -118,7 +118,7 @@ const SettingsHint = ({ hint, label }: { hint: string; label: string }) => (
       render={
         <button
           aria-label={label}
-          className="rounded-full text-faint outline-none duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+          className="text-faint hover:text-foreground focus-visible:ring-ring/60 rounded-full duration-150 outline-none focus-visible:ring-2"
           type="button"
         />
       }
@@ -154,7 +154,7 @@ const PaletteDots = ({ palette }: { palette: Settings["palette"] }) => (
   >
     {PALETTE_TONES.map((tone) => (
       <span
-        className={cn("size-3.5 rounded-full ring-1 ring-foreground/15", tone)}
+        className={cn("ring-foreground/15 size-3.5 rounded-full ring-1", tone)}
         key={tone}
       />
     ))}
@@ -616,7 +616,7 @@ export const SettingsPage = () => {
   };
 
   return (
-    <main className="mx-auto w-full max-w-column flex-1 px-6 pb-28">
+    <main className="max-w-column mx-auto w-full flex-1 px-6 pb-28">
       <PageHeader description={t("settingsSubtitle")} title={t("settings")} />
 
       <PageIntro className="mt-8 flex flex-col gap-10" delay={0.05}>
@@ -753,7 +753,7 @@ export const SettingsPage = () => {
                     glass, because the page showing through a list that is
                     being scrolled reads as a smear - which is also why the
                     scroll arrows have always painted `bg-popover`. */}
-                <SelectContent className="max-h-64 bg-popover">
+                <SelectContent className="bg-popover max-h-64">
                   {LANGUAGE_CODES.map((code) => (
                     <SelectItem key={code} value={code}>
                       <LanguageFlag code={code} />

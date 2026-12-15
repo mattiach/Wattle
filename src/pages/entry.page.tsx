@@ -330,7 +330,7 @@ export const EntryPage = () => {
   const backButton = (
     <Button
       aria-label={t("allEntries")}
-      className="-ml-1.5 shrink-0 text-muted-foreground"
+      className="text-muted-foreground -ml-1.5 shrink-0"
       nativeButton={false}
       render={<Link to={paths.app.path} />}
       size="icon-sm"
@@ -342,10 +342,10 @@ export const EntryPage = () => {
 
   if (!activeEntry || activeEntry.id !== entryId) {
     return (
-      <main className="mx-auto w-full max-w-reading flex-1 px-6 pt-12">
+      <main className="max-w-reading mx-auto w-full flex-1 px-6 pt-12">
         {backButton}
         {/* A failed fetch must say so, never spin forever. */}
-        <p className="mt-4 text-muted-foreground text-sm">
+        <p className="text-muted-foreground mt-4 text-sm">
           {activeEntryStatus === "error" ? t("entryNotFound") : t("loading")}
         </p>
       </main>
@@ -353,7 +353,7 @@ export const EntryPage = () => {
   }
 
   return (
-    <main className="mx-auto w-full max-w-reading flex-1 px-6 pt-14 pb-28">
+    <main className="max-w-reading mx-auto w-full flex-1 px-6 pt-14 pb-28">
       {/* Entry actions sit with the entry, not in the navigation bar. */}
       <div className="flex items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-2">
@@ -457,7 +457,7 @@ export const EntryPage = () => {
         </div>
       </div>
       <textarea
-        className="mt-5 w-full resize-none overflow-hidden bg-transparent font-heading font-medium text-display text-foreground outline-none placeholder:text-placeholder"
+        className="font-heading text-display text-foreground placeholder:text-placeholder mt-5 w-full resize-none overflow-hidden bg-transparent font-medium outline-none"
         data-tour-step-id="entry-title"
         onChange={handleTitleChange}
         onKeyDown={handleTitleKeyDown}
@@ -477,7 +477,7 @@ export const EntryPage = () => {
 
       {/* The same hairline the home masthead uses: the title is a heading for
           what follows, not the first line of it. */}
-      <div className="mt-4 border-hairline border-b" />
+      <div className="border-hairline mt-4 border-b" />
 
       <div className="mt-8" data-tour-step-id="entry-editor">
         <Editor

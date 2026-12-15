@@ -105,7 +105,7 @@ export const SparkComposer = ({
     <div>
       <textarea
         aria-label={t("sparkPlaceholder")}
-        className="w-full resize-none overflow-hidden bg-transparent font-serif text-body text-foreground outline-none placeholder:text-placeholder"
+        className="text-body text-foreground placeholder:text-placeholder w-full resize-none overflow-hidden bg-transparent font-serif outline-none"
         maxLength={SPARK_MAX_CHARS}
         onChange={handleChange}
         onKeyDown={handleKeyDown}
@@ -114,7 +114,7 @@ export const SparkComposer = ({
         rows={1}
         value={text}
       />
-      <div className="mt-4 flex items-center justify-between gap-3 border-hairline border-t pt-3">
+      <div className="border-hairline mt-4 flex items-center justify-between gap-3 border-t pt-3">
         <p className="text-faint text-meta tabular-nums">
           {showCounter ? (
             <span aria-live="polite">

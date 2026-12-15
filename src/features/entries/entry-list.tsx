@@ -88,14 +88,14 @@ export const EntryDateRail = ({
 
   return (
     <div className="pt-4">
-      <p className="pr-4 font-heading font-light text-foreground text-title tabular-nums">
+      <p className="font-heading text-foreground text-title pr-4 font-light tabular-nums">
         {new Intl.DateTimeFormat(i18n.language, { day: "numeric" }).format(
           date
         )}
       </p>
       {/* The date rail never wraps: a two-line weekday would push the card out
           of alignment with the ones above and below it. */}
-      <p className="mt-2 truncate whitespace-nowrap text-meta text-muted-foreground capitalize leading-tight">
+      <p className="text-meta text-muted-foreground mt-2 truncate leading-tight whitespace-nowrap capitalize">
         {caption}
       </p>
     </div>
@@ -141,14 +141,14 @@ const EntryRow = ({ entry, onDelete, repeated }: EntryRowProps) => {
       >
         <EntryDateRail entry={entry} repeated={repeated} />
 
-        <Card className="p-5 transition-all duration-200 ease-out-soft group-hover:border-border group-hover:shadow-raise group-focus-visible:border-border group-focus-visible:ring-2 group-focus-visible:ring-ring/60">
-          <h3 className="pr-10 font-heading font-medium text-[1.125rem] text-foreground leading-snug">
+        <Card className="ease-out-soft group-hover:border-border group-hover:shadow-raise group-focus-visible:border-border group-focus-visible:ring-ring/60 p-5 transition-all duration-200 group-focus-visible:ring-2">
+          <h3 className="font-heading text-foreground pr-10 text-[1.125rem] leading-snug font-medium">
             {entry.title || (
               <span className="text-faint italic">{t("untitled")}</span>
             )}
           </h3>
           {entry.preview ? (
-            <p className="mt-2 line-clamp-2 text-body-sm text-muted-foreground leading-relaxed">
+            <p className="text-body-sm text-muted-foreground mt-2 line-clamp-2 leading-relaxed">
               {entry.preview}
             </p>
           ) : null}
@@ -163,7 +163,7 @@ const EntryRow = ({ entry, onDelete, repeated }: EntryRowProps) => {
         trigger={
           <Button
             aria-label={t("deleteEntry")}
-            className="absolute top-3 right-3 text-muted-foreground opacity-0 transition-opacity duration-200 ease-out-soft hover:text-destructive focus-visible:opacity-100 group-focus-within/row:opacity-100 group-hover/row:opacity-100"
+            className="text-muted-foreground ease-out-soft hover:text-destructive absolute top-3 right-3 opacity-0 transition-opacity duration-200 group-focus-within/row:opacity-100 group-hover/row:opacity-100 focus-visible:opacity-100"
             size="icon-sm"
             type="button"
             variant="destructiveGhost"
@@ -188,7 +188,7 @@ export const EntryList = ({ entries, onDelete }: EntryListProps) => {
     <div className="flex flex-col gap-10">
       {groupByMonth(entries).map((group) => (
         <section key={group.key}>
-          <h2 className="eyebrow mb-3 px-0 text-faint">
+          <h2 className="eyebrow text-faint mb-3 px-0">
             {new Intl.DateTimeFormat(i18n.language, {
               month: "long",
               year: "numeric",

@@ -162,10 +162,10 @@ const CardShowcase = () => {
 
   return (
     <Card className="w-full max-w-sm p-5">
-      <p className="font-heading font-medium text-[1.05rem] text-foreground">
+      <p className="font-heading text-foreground text-[1.05rem] font-medium">
         {t("components.cardTitle")}
       </p>
-      <p className="mt-1.5 text-body-sm text-muted-foreground leading-relaxed">
+      <p className="text-body-sm text-muted-foreground mt-1.5 leading-relaxed">
         {t("components.cardBody")}
       </p>
     </Card>
@@ -301,7 +301,7 @@ const DateFieldShowcase = () => {
 
   return (
     <div className="flex items-center gap-2">
-      <CalendarIcon className="size-4 text-muted-foreground" />
+      <CalendarIcon className="text-muted-foreground size-4" />
       <DateField
         aria-label={t("entryDate")}
         className="eyebrow"
@@ -358,7 +358,7 @@ const CalendarShowcase = () => {
   return (
     <Calendar
       captionLayout="dropdown"
-      className="rounded-xl border border-hairline"
+      className="border-hairline rounded-xl border"
       defaultMonth={new Date(SAMPLE_DAY)}
       mode="single"
       onSelect={setSelected}

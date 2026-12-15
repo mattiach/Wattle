@@ -53,9 +53,9 @@ const TrashRow = ({
   }, [entry.id, onPurge]);
 
   return (
-    <li className="flex items-start gap-3 border-hairline border-b py-4 last:border-b-0">
+    <li className="border-hairline flex items-start gap-3 border-b py-4 last:border-b-0">
       <div className="min-w-0 flex-1">
-        <p className="truncate font-heading font-medium text-foreground">
+        <p className="font-heading text-foreground truncate font-medium">
           {entry.title || (
             <span className="text-faint italic">
               {entry.kind === "spark" ? t("sparkResultLabel") : t("untitled")}
@@ -63,11 +63,11 @@ const TrashRow = ({
           )}
         </p>
         {entry.preview ? (
-          <p className="mt-0.5 truncate text-muted-foreground text-sm">
+          <p className="text-muted-foreground mt-0.5 truncate text-sm">
             {entry.preview}
           </p>
         ) : null}
-        <p className="mt-1 text-meta text-muted-foreground">
+        <p className="text-meta text-muted-foreground mt-1">
           {t("trashRow", {
             removed: formatDay(expiresOn(entry.deletedAt, retentionDays)),
             written: formatDay(fromCalendarDate(entry.entryDate)),
@@ -182,7 +182,7 @@ export const TrashPage = () => {
   );
 
   return (
-    <main className="mx-auto w-full max-w-column flex-1 px-6 pb-28">
+    <main className="max-w-column mx-auto w-full flex-1 px-6 pb-28">
       <PageHeader
         actions={
           entries.length > 0 ? (

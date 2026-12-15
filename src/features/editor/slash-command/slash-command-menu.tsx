@@ -73,7 +73,7 @@ export const SlashCommandMenu = ({
   if (items.length === 0) {
     return (
       <div className={menuClassName}>
-        <p className="px-3 py-2.5 text-muted-foreground text-sm">
+        <p className="text-muted-foreground px-3 py-2.5 text-sm">
           {t("slashNoResults")}
         </p>
       </div>
@@ -89,7 +89,7 @@ export const SlashCommandMenu = ({
         {items.map((item, index) => (
           <div key={item.title}>
             {items[index - 1]?.category === item.category ? null : (
-              <p className="eyebrow px-2.5 pt-2.5 pb-1 text-faint">
+              <p className="eyebrow text-faint px-2.5 pt-2.5 pb-1">
                 {t(`slashCategory.${item.category}`)}
               </p>
             )}
@@ -145,17 +145,17 @@ const SlashCommandMenuItem = ({
     >
       <span
         className={cn(
-          "flex size-8 shrink-0 items-center justify-center rounded-lg border border-hairline bg-card transition-colors duration-100",
+          "border-hairline bg-card flex size-8 shrink-0 items-center justify-center rounded-lg border transition-colors duration-100",
           isSelected && "border-wattle/40 text-wattle-ink"
         )}
       >
         <Icon className="size-[0.95rem]" />
       </span>
       <span className="flex min-w-0 flex-col">
-        <span className="truncate font-medium text-[0.875rem] text-foreground leading-tight">
+        <span className="text-foreground truncate text-[0.875rem] leading-tight font-medium">
           {item.title}
         </span>
-        <span className="truncate text-[0.75rem] text-muted-foreground leading-tight">
+        <span className="text-muted-foreground truncate text-[0.75rem] leading-tight">
           {item.description}
         </span>
       </span>

@@ -62,12 +62,12 @@ export const SparkEcho = ({ echo, onDismiss }: SparkEchoProps) => {
         className="group block rounded-xl outline-none"
         to={paths.sparks.detail.getHref(echo.id)}
       >
-        <Card className="spark-rail rounded-l-sm border-hairline bg-memory-surface p-5 pl-4 transition-all duration-200 ease-out-soft group-hover:border-border group-focus-visible:border-border group-focus-visible:ring-2 group-focus-visible:ring-ring/60">
+        <Card className="spark-rail border-hairline bg-memory-surface ease-out-soft group-hover:border-border group-focus-visible:border-border group-focus-visible:ring-ring/60 rounded-l-sm p-5 pl-4 transition-all duration-200 group-focus-visible:ring-2">
           <p className="text-memory text-meta">{t("sparkEchoLead")}</p>
-          <p className="mt-2 font-serif text-body-sm text-memory italic leading-relaxed">
+          <p className="text-body-sm text-memory mt-2 font-serif leading-relaxed italic">
             {echo.preview}
           </p>
-          <p className="mt-3 text-memory text-meta first-letter:uppercase">
+          <p className="text-memory text-meta mt-3 first-letter:uppercase">
             {relativeDaysAgo(i18n.language, echo.daysAgo)}
           </p>
         </Card>

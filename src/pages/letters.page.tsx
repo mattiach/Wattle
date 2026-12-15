@@ -34,13 +34,13 @@ const WaitingRow = ({ letter }: { letter: LetterSummary }) => {
   }).format(fromCalendarDate(letter.unlockOn));
 
   return (
-    <Card className="flex items-center gap-4 bg-memory-surface p-5">
-      <Lock className="size-4 shrink-0 text-memory" />
+    <Card className="bg-memory-surface flex items-center gap-4 p-5">
+      <Lock className="text-memory size-4 shrink-0" />
       <div className="min-w-0">
-        <p className="font-sans text-body-sm text-foreground leading-snug">
+        <p className="text-body-sm text-foreground font-sans leading-snug">
           {t("letterOpensOnDate", { date })}
         </p>
-        <p className="mt-1 text-memory text-meta">
+        <p className="text-memory text-meta mt-1">
           {t("letterWrittenAndLength", {
             count: letter.wordCount,
             date: new Intl.DateTimeFormat(i18n.language, {
@@ -77,7 +77,7 @@ const ReadableRow = ({ arrived, letter }: ReadableRowProps) => {
     >
       <Card
         className={cn(
-          "flex items-center gap-4 p-5 transition-all duration-200 ease-out-soft group-hover:border-border group-focus-visible:border-border group-focus-visible:ring-2 group-focus-visible:ring-ring/60",
+          "ease-out-soft group-hover:border-border group-focus-visible:border-border group-focus-visible:ring-ring/60 flex items-center gap-4 p-5 transition-all duration-200 group-focus-visible:ring-2",
           arrived ? "bg-memory-surface" : ""
         )}
       >
@@ -88,12 +88,12 @@ const ReadableRow = ({ arrived, letter }: ReadableRowProps) => {
           )}
         />
         <div className="min-w-0">
-          <p className="font-sans text-body-sm text-foreground leading-snug">
+          <p className="text-body-sm text-foreground font-sans leading-snug">
             {arrived
               ? t("letterHasArrived")
               : t("letterWrittenOn", { date: date(letter.writtenOn) })}
           </p>
-          <p className="mt-1 text-memory text-meta">
+          <p className="text-memory text-meta mt-1">
             {arrived
               ? t("letterWrittenAndLength", {
                   count: letter.wordCount,
@@ -120,7 +120,7 @@ const Section = ({
   tourStepId?: string;
 }) => (
   <section className="mt-10" data-tour-step-id={tourStepId}>
-    <h2 className="eyebrow mb-3 text-faint">{title}</h2>
+    <h2 className="eyebrow text-faint mb-3">{title}</h2>
     <ul className="flex flex-col gap-3">{children}</ul>
   </section>
 );
@@ -162,7 +162,7 @@ export const LettersPage = () => {
   const opened = all.filter((letter) => letter.openedAt !== "");
 
   return (
-    <main className="mx-auto w-full max-w-column flex-1 px-6 pb-28">
+    <main className="max-w-column mx-auto w-full flex-1 px-6 pb-28">
       <PageHeader
         actions={
           <Button
@@ -205,9 +205,9 @@ export const LettersPage = () => {
                 className="group block rounded-xl outline-none"
                 to={paths.letters.compose.getHref()}
               >
-                <Card className="flex items-center gap-4 border-dashed p-5 transition-all duration-200 ease-out-soft group-hover:border-border group-focus-visible:ring-2 group-focus-visible:ring-ring/60">
-                  <Mail className="size-4 shrink-0 text-muted-foreground" />
-                  <p className="font-sans text-body-sm text-foreground leading-snug">
+                <Card className="ease-out-soft group-hover:border-border group-focus-visible:ring-ring/60 flex items-center gap-4 border-dashed p-5 transition-all duration-200 group-focus-visible:ring-2">
+                  <Mail className="text-muted-foreground size-4 shrink-0" />
+                  <p className="text-body-sm text-foreground font-sans leading-snug">
                     {t("letterDraftRow", { count: draft.wordCount })}
                   </p>
                 </Card>

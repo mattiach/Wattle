@@ -65,7 +65,7 @@ export const VideoAttachmentView = ({
             the node is `draggable`, so a mousedown on the video would start a
             native drag of the whole block instead of a resize. */}
         <video
-          className="block max-w-full rounded-xl ring-1 ring-hairline"
+          className="ring-hairline block max-w-full rounded-xl ring-1"
           controls
           ref={videoRef}
           src={src}

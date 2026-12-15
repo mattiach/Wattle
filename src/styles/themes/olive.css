@@ -10,8 +10,8 @@
    file - and an `@import` may only sit at the top of one. The bare one is what
    lets a swatch in Settings carry the attribute and paint itself with this very
    rule instead of with a copy of the colour that can drift from it. */
-:root[data-wattle-palette="olive"],
-[data-wattle-palette="olive"] {
+[data-wattle-palette="olive"],
+:root[data-wattle-palette="olive"] {
   --background: oklch(1 0.01 40);
   --foreground: oklch(0.145 0 0);
   --card: oklch(0.99 0 120);

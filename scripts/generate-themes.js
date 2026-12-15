@@ -53,7 +53,7 @@ const DEFAULT_PALETTE = "wattle";
  * once. An export declares it at Tailwind's own default, so dropping it costs
  * nothing today and stops a future export from quietly resizing the app.
  */
-const DROPPED = [/^\s*--spacing:/];
+const DROPPED = [/^\s*--spacing:/u];
 
 /**
  * The five tokens Wattle has that shadcn does not, expressed in terms of the
@@ -81,16 +81,17 @@ const APP_TOKENS = `
   --memory-surface: var(--muted);`;
 
 /** An id is what goes in the attribute, so it lives under the same rules. */
-const ID_PATTERN = /^[a-z][a-z0-9-]*$/;
+const ID_PATTERN = /^[a-z][a-z0-9-]*$/u;
 
 /** A font declaration, and the quotes a family name may be wearing. */
-const FONT_DECLARATION = /--(?:font-)?(?:sans|serif|mono):\s*([^;]+);/;
-const SURROUNDING_QUOTES = /^["']|["']$/g;
-const NON_SLUG = /[^a-z0-9]+/g;
+const FONT_DECLARATION =
+  /--(?:font-)?(?:sans|serif|mono):\s*(?<families>[^;]+);/u;
+const SURROUNDING_QUOTES = /^["']|["']$/gu;
+const NON_SLUG = /[^a-z0-9]+/gu;
 
 /** Families the browser already has, which no package can add to. */
 const GENERIC_FAMILY =
-  /^(?:serif|sans-serif|monospace|system-ui|-apple-system|BlinkMacSystemFont|Segoe UI|Roboto|Helvetica Neue|Arial|Noto Sans|Apple Color Emoji|Segoe UI Emoji|Segoe UI Symbol|Noto Color Emoji|Georgia|Cambria|Times New Roman|Times|SFMono-Regular|Menlo|Monaco|Consolas|Liberation Mono|Courier New|Helvetica|Verdana|Tahoma|Courier)$/i;
+  /^(?:serif|sans-serif|monospace|system-ui|-apple-system|BlinkMacSystemFont|Segoe UI|Roboto|Helvetica Neue|Arial|Noto Sans|Apple Color Emoji|Segoe UI Emoji|Segoe UI Symbol|Noto Color Emoji|Georgia|Cambria|Times New Roman|Times|SFMono-Regular|Menlo|Monaco|Consolas|Liberation Mono|Courier New|Helvetica|Verdana|Tahoma|Courier)$/iu;
 
 /**
  * The three families, renamed to what `globals.css` reads.
@@ -102,9 +103,9 @@ const GENERIC_FAMILY =
  * @type {[RegExp, string][]}
  */
 const FONT_RENAMES = [
-  [/^(\s*)--font-sans:/, "$1--sans:"],
-  [/^(\s*)--font-serif:/, "$1--serif:"],
-  [/^(\s*)--font-mono:/, "$1--mono:"],
+  [/^(?<indent>\s*)--font-sans:/u, "$<indent>--sans:"],
+  [/^(?<indent>\s*)--font-serif:/u, "$<indent>--serif:"],
+  [/^(?<indent>\s*)--font-mono:/u, "$<indent>--mono:"],
 ];
 
 /**
@@ -174,7 +175,7 @@ const familiesIn = (block) => {
     if (!match) {
       continue;
     }
-    for (const family of match[1].split(",")) {
+    for (const family of match.groups.families.split(",")) {
       const name = family.trim().replace(SURROUNDING_QUOTES, "");
       if (name && !(name.startsWith("ui-") || GENERIC_FAMILY.test(name))) {
         families.add(name);
@@ -218,8 +219,8 @@ const palette = (id, source) => {
    file - and an \`@import\` may only sit at the top of one. The bare one is what
    lets a swatch in Settings carry the attribute and paint itself with this very
    rule instead of with a copy of the colour that can drift from it. */
-:root[data-wattle-palette="${id}"],
-[data-wattle-palette="${id}"] {
+[data-wattle-palette="${id}"],
+:root[data-wattle-palette="${id}"] {
 ${light}
 ${APP_TOKENS}
 }

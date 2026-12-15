@@ -65,7 +65,7 @@ export const PageHeader = ({
           {backTo ? (
             <Button
               aria-label={backLabel}
-              className="-ml-1.5 shrink-0 text-muted-foreground"
+              className="text-muted-foreground -ml-1.5 shrink-0"
               nativeButton={false}
               render={<Link to={backTo} />}
               size="icon-sm"
@@ -76,7 +76,7 @@ export const PageHeader = ({
           ) : null}
           {title ? (
             <h1
-              className="min-w-0 text-balance font-heading font-medium text-display text-foreground"
+              className="font-heading text-display text-foreground min-w-0 font-medium text-balance"
               data-tour-step-id={titleTourId}
             >
               {title}
@@ -84,10 +84,10 @@ export const PageHeader = ({
           ) : null}
         </div>
         {subtitle ? (
-          <p className="eyebrow mt-2 text-faint">{subtitle}</p>
+          <p className="eyebrow text-faint mt-2">{subtitle}</p>
         ) : null}
         {description ? (
-          <p className="mt-3 max-w-prose text-meta text-muted-foreground leading-relaxed">
+          <p className="text-meta text-muted-foreground mt-3 max-w-prose leading-relaxed">
             {description}
           </p>
         ) : null}

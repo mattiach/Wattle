@@ -27,13 +27,13 @@ of its own. It is not committed.
 
 ## Where to change things
 
-| What | Where |
-|---|---|
-| Every line of on-screen text | `src/copy.ts` |
-| Scene lengths, transition length | `src/timeline.ts` |
-| Colours, fonts, easing | `src/theme.ts` (the app's own tokens) |
-| One scene | `src/scenes/<scene>.tsx`, also registered alone under *Scenes* in Studio |
-| Camera on a screenshot | the `zoom` and `focus` props of `<AppWindow>` in that scene |
+| What                             | Where                                                                    |
+| -------------------------------- | ------------------------------------------------------------------------ |
+| Every line of on-screen text     | `src/copy.ts`                                                            |
+| Scene lengths, transition length | `src/timeline.ts`                                                        |
+| Colours, fonts, easing           | `src/theme.ts` (the app's own tokens)                                    |
+| One scene                        | `src/scenes/<scene>.tsx`, also registered alone under _Scenes_ in Studio |
+| Camera on a screenshot           | the `zoom` and `focus` props of `<AppWindow>` in that scene              |
 
 ## Scenes
 

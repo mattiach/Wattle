@@ -26,14 +26,14 @@ export const SettingsSection = ({
   title,
 }: SettingsSectionProps) => (
   <section data-tour-step-id={tourStepId}>
-    <h2 className="font-heading font-medium text-[1.05rem] text-foreground leading-none">
+    <h2 className="font-heading text-foreground text-[1.05rem] leading-none font-medium">
       {title}
     </h2>
     {description ? (
-      <p className="mt-1.5 text-muted-foreground text-xs leading-snug">
+      <p className="text-muted-foreground mt-1.5 text-xs leading-snug">
         {description}
       </p>
     ) : null}
-    <Card className="mt-3 divide-y divide-hairline">{children}</Card>
+    <Card className="divide-hairline mt-3 divide-y">{children}</Card>
   </section>
 );

@@ -237,6 +237,7 @@
    theme's accent is its button colour, and a pale one (Candy, the default's
    0.68) is fine as a fill and illegible as a letter. Capped at 0.5 lightness
    by day, which holds 4.5:1 on every light ground we ship. */
+/* biome-ignore lint/suspicious/noDuplicateSelectors: Keep text contrast tokens beside their section documentation. */
 :root {
   --faint: var(--muted-foreground);
   --placeholder: color-mix(in oklab, var(--muted-foreground) 85%, transparent);
@@ -244,6 +245,7 @@
   --assist-ink: oklch(from var(--assist) min(l, 0.5) c h);
 }
 
+/* biome-ignore lint/suspicious/noDuplicateSelectors: Keep text contrast tokens beside their section documentation. */
 .dark {
   --faint: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
   --placeholder: color-mix(in oklab, var(--muted-foreground) 50%, transparent);
@@ -265,6 +267,7 @@
 /* Reading and scanning widths. `reading` is for anything meant to be read,
    `column` for anything meant to be scanned; both move together so the two
    never cross over. */
+/* biome-ignore lint/suspicious/noDuplicateSelectors: Keep width controls beside their section documentation. */
 :root {
   --width-reading: 42rem;
   --width-column: 48rem;
@@ -292,6 +295,7 @@
    a measurement out of `@theme` would be reading a literal Tailwind has already
    baked into every utility. The size is declared here and `--text-body` points
    at it, so there is still exactly one number. */
+/* biome-ignore lint/suspicious/noDuplicateSelectors: Keep editor scale controls beside their section documentation. */
 :root {
   --reading-size: 1.09375rem;
   --reading-leading: 1.75;
@@ -327,8 +331,8 @@
    preview be painted by the very rule the application uses instead of by a copy
    of the colour that can drift from it. The `:root` selector beside it is what
    outweighs the blocks above when the attribute is on <html>. */
-:root[data-wattle-palette="wattle"],
-[data-wattle-palette="wattle"] {
+[data-wattle-palette="wattle"],
+:root[data-wattle-palette="wattle"] {
   --background: oklch(0.967 0.005 85);
   --card: oklch(1 0 0);
   --foreground: oklch(0.235 0.008 65);
@@ -367,6 +371,7 @@
     cursor: pointer;
   }
   html {
+    /* biome-ignore lint/suspicious/useBaseline: Wattle targets the evergreen Windows WebView. */
     scrollbar-gutter: stable;
     @apply font-sans;
   }
@@ -381,9 +386,12 @@
      of anything in the document. */
   *,
   select {
+    /* biome-ignore lint/suspicious/useBaseline: Wattle targets the evergreen Windows WebView. */
     scrollbar-color: var(--input) transparent;
+    /* biome-ignore lint/suspicious/useBaseline: Wattle targets the evergreen Windows WebView. */
     scrollbar-width: thin;
   }
+  /* biome-ignore lint/suspicious/useBaseline: Wattle targets the evergreen Windows WebView. */
   ::selection {
     @apply bg-wattle/25;
   }

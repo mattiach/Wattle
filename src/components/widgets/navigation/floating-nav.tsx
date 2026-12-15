@@ -90,7 +90,7 @@ const FloatingNavItem = ({
   }>;
   const iconClassName = (isActive: boolean) =>
     cn(
-      "size-5 transition-colors duration-200 ease-out-soft",
+      "ease-out-soft size-5 transition-colors duration-200",
       isActive && "text-wattle-ink"
     );
 
@@ -117,7 +117,7 @@ const FloatingNavItem = ({
         // so the icon sits on the same pixel whether or not the label is out.
         <motion.span
           className={cn(
-            "relative flex h-11 items-center rounded-full px-3 text-muted-foreground transition-colors duration-200 ease-out-soft active:translate-y-px group-hover:text-foreground group-focus-visible:ring-3 group-focus-visible:ring-ring/50",
+            "text-muted-foreground ease-out-soft group-hover:text-foreground group-focus-visible:ring-ring/50 relative flex h-11 items-center rounded-full px-3 transition-colors duration-200 group-focus-visible:ring-3 active:translate-y-px",
             isActive && "text-foreground"
           )}
           initial={false}
@@ -131,7 +131,7 @@ const FloatingNavItem = ({
           {carriesPill ? (
             <motion.span
               animate={{ opacity: isActive ? 1 : 0 }}
-              className="absolute inset-0 bg-accent"
+              className="bg-accent absolute inset-0"
               initial={false}
               layoutId="floating-nav-pill"
               style={pillRadius}
@@ -239,7 +239,7 @@ export const FloatingNav = () => {
         // resizes, so the radius stays at `lg` rather than `xl` - the
         // saturation boost and the highlight along the top edge do most of the
         // work anyway, and neither costs a repaint.
-        className="glass-bar pointer-events-auto relative flex max-w-full items-center gap-1 border-1.5 border-black/40 p-1.5 shadow before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-linear-to-b before:from-white/25 before:to-transparent before:opacity-60"
+        className="glass-bar border-1.5 pointer-events-auto relative flex max-w-full items-center gap-1 border-black/40 p-1.5 shadow before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-linear-to-b before:from-white/25 before:to-transparent before:opacity-60"
         data-tour-step-id="app-nav"
         initial={false}
         layout

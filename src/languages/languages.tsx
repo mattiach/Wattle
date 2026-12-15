@@ -108,7 +108,7 @@ export const LanguageFlag = ({ code }: { code: LanguageCode }) => (
   <img
     alt=""
     aria-hidden="true"
-    className="h-3.5 w-5 shrink-0 rounded-[2px] object-cover ring-1 ring-foreground/10"
+    className="ring-foreground/10 h-3.5 w-5 shrink-0 rounded-[2px] object-cover ring-1"
     height={14}
     src={LANGUAGES[code].flag}
     width={20}

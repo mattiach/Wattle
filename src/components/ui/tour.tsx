@@ -382,7 +382,7 @@ function TourOverlay({
         />
         {targets.map((target) => (
           <rect
-            className="fill-none stroke-2 stroke-wattle"
+            className="stroke-wattle fill-none stroke-2"
             height={target.rect.height}
             key={target.key}
             rx={target.radius}
@@ -415,10 +415,10 @@ function TourOverlay({
               the same way. */}
           <div className="flex items-start justify-between gap-3 px-4 pt-4">
             <div className="min-w-0">
-              <p className="font-heading font-medium text-base leading-none">
+              <p className="font-heading text-base leading-none font-medium">
                 {step.title}
               </p>
-              <p className="mt-1.5 text-background/60 text-meta tabular-nums">
+              <p className="text-background/60 text-meta mt-1.5 tabular-nums">
                 {stepLabel(currentStepIndex + 1, totalSteps)}
               </p>
             </div>
@@ -432,7 +432,7 @@ function TourOverlay({
               <XIcon />
             </Button>
           </div>
-          <div className="px-4 py-3 text-background/75 text-sm leading-relaxed">
+          <div className="text-background/75 px-4 py-3 text-sm leading-relaxed">
             {step.content}
           </div>
           <div className="flex items-center justify-between gap-2 px-4 pb-4">

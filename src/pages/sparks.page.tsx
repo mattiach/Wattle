@@ -80,7 +80,7 @@ export const SparksPage = () => {
   };
 
   return (
-    <main className="mx-auto w-full max-w-column flex-1 px-6 pb-28">
+    <main className="max-w-column mx-auto w-full flex-1 px-6 pb-28">
       <SparkPageHeader
         description={t("sparksIntro")}
         title={t("dailySparks")}

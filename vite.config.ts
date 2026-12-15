@@ -17,7 +17,7 @@ const isWindows = process.platform === "win32";
  * `import.meta.env.NODE_ENV` is overwritten for the same reason. Reading the
  * file is the only way the value it actually holds survives.
  */
-const ENV_LINE_BREAK = /\r?\n/;
+const ENV_LINE_BREAK = /\r?\n/u;
 
 const readEnvFile = (name: string): string => {
   try {
@@ -39,7 +39,7 @@ const readEnvFile = (name: string): string => {
  * Dropped from the stylesheet rather than from the folder: Vite emits an asset
  * because a rule points at it, so the way to not ship one is to stop pointing.
  */
-const WOFF_FALLBACK = /,\s*url\([^)]+\.woff\)\s*format\(['"]woff['"]\)/g;
+const WOFF_FALLBACK = /,\s*url\([^)]+\.woff\)\s*format\(['"]woff['"]\)/gu;
 
 const woff2Only = (): Plugin => ({
   // At the end, not during the transform: an `@import`ed stylesheet is inlined

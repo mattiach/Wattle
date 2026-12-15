@@ -186,7 +186,7 @@ export const EditorBubbleMenu = ({ editor }: EditorBubbleMenuProps) => {
       <BubbleMenu className={menuClassName} editor={editor}>
         <form className="flex items-center gap-1" onSubmit={handleLinkSubmit}>
           <input
-            className="w-56 bg-transparent px-2.5 py-1 text-sm outline-none placeholder:text-placeholder"
+            className="placeholder:text-placeholder w-56 bg-transparent px-2.5 py-1 text-sm outline-none"
             onChange={handleLinkValueChange}
             placeholder="https://…"
             ref={focusLinkField}
@@ -232,7 +232,7 @@ export const EditorBubbleMenu = ({ editor }: EditorBubbleMenuProps) => {
         label={t("code")}
         onClick={toggleCode}
       />
-      <span className="mx-0.5 h-5 w-px bg-hairline" />
+      <span className="bg-hairline mx-0.5 h-5 w-px" />
       <MarkButton
         icon={Heading1}
         isActive={editor.isActive("heading", { level: 1 })}
@@ -245,7 +245,7 @@ export const EditorBubbleMenu = ({ editor }: EditorBubbleMenuProps) => {
         label={t("heading2")}
         onClick={toggleHeading2}
       />
-      <span className="mx-0.5 h-5 w-px bg-hairline" />
+      <span className="bg-hairline mx-0.5 h-5 w-px" />
       <MarkButton
         icon={AlignLeft}
         isActive={activeAlignment === "left"}
@@ -264,7 +264,7 @@ export const EditorBubbleMenu = ({ editor }: EditorBubbleMenuProps) => {
         label={t("alignRight")}
         onClick={alignRight}
       />
-      <span className="mx-0.5 h-5 w-px bg-hairline" />
+      <span className="bg-hairline mx-0.5 h-5 w-px" />
       <MarkButton
         icon={LinkIcon}
         isActive={editor.isActive("link")}
@@ -273,7 +273,7 @@ export const EditorBubbleMenu = ({ editor }: EditorBubbleMenuProps) => {
       />
       {canRewrite ? (
         <>
-          <span className="mx-0.5 h-5 w-px bg-hairline" />
+          <span className="bg-hairline mx-0.5 h-5 w-px" />
           {/* The one control in this bar that is not the journal talking, so
               it is the one control that does not wear the journal's accent. */}
           <Button

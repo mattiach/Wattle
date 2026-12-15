@@ -50,12 +50,12 @@ const MemoryCard = ({ memory }: MemoryCardProps) => {
       className="group block rounded-xl outline-none"
       to={paths.entries.detail.getHref(memory.id)}
     >
-      <Card className="flex items-start gap-4 bg-memory-surface p-5 transition-all duration-200 ease-out-soft group-hover:border-border group-focus-visible:border-border group-focus-visible:ring-2 group-focus-visible:ring-ring/60">
+      <Card className="bg-memory-surface ease-out-soft group-hover:border-border group-focus-visible:border-border group-focus-visible:ring-ring/60 flex items-start gap-4 p-5 transition-all duration-200 group-focus-visible:ring-2">
         {thumbnail ? (
           // biome-ignore lint/correctness/useImageSize: an attachment's natural dimensions are not stored, and the thumbnail is cropped to a fixed box
           <img
             alt=""
-            className="size-14 shrink-0 rounded-lg object-cover ring-1 ring-hairline"
+            className="ring-hairline size-14 shrink-0 rounded-lg object-cover ring-1"
             loading="lazy"
             src={thumbnail}
           />
@@ -66,17 +66,17 @@ const MemoryCard = ({ memory }: MemoryCardProps) => {
           </p>
           {/* Set in the reading face, one step down and muted: a memory
               recedes rather than announces. */}
-          <h3 className="mt-1.5 font-medium font-serif text-body-sm text-foreground leading-snug">
+          <h3 className="text-body-sm text-foreground mt-1.5 font-serif leading-snug font-medium">
             {memory.title || (
               <span className="text-memory italic">{t("untitled")}</span>
             )}
           </h3>
           {memory.preview ? (
-            <p className="mt-1.5 line-clamp-2 font-serif text-memory text-meta leading-relaxed">
+            <p className="text-memory text-meta mt-1.5 line-clamp-2 font-serif leading-relaxed">
               {memory.preview}
             </p>
           ) : null}
-          <p className="mt-2 text-[0.75rem] text-memory">{date}</p>
+          <p className="text-memory mt-2 text-[0.75rem]">{date}</p>
         </div>
       </Card>
     </Link>

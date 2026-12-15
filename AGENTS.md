@@ -188,7 +188,9 @@ there is no compatibility path to keep.
 ### Framework-Specific Guidance
 
 **React 19+:**
+
 - Use ref as a prop instead of `React.forwardRef`
+
 ---
 
 ## Testing

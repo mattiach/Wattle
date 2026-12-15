@@ -21,7 +21,7 @@ interface AppBarProps {
  */
 export const AppBar = ({ children, width = "column" }: AppBarProps) => (
   <motion.header
-    className="fixed inset-x-0 top-0 z-20 border-hairline border-b bg-background/80 backdrop-blur-md"
+    className="border-hairline bg-background/80 fixed inset-x-0 top-0 z-20 border-b backdrop-blur-md"
     layoutScroll
   >
     <div

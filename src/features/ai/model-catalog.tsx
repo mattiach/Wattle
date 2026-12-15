@@ -177,7 +177,7 @@ const ModelListRow = ({
   return (
     <li
       className={cn(
-        "rounded-lg border border-hairline px-4 py-3.5 duration-150",
+        "border-hairline rounded-lg border px-4 py-3.5 duration-150",
         // Two rows are worth finding without reading: the one in use, and -
         // until something is in use - the one this machine was measured for.
         isActive && "border-wattle/40 bg-wattle/[0.07]",
@@ -187,7 +187,7 @@ const ModelListRow = ({
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div className="min-w-0 flex-1">
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-body-sm text-foreground leading-tight">
+          <p className="text-body-sm text-foreground flex flex-wrap items-center gap-x-2 gap-y-1.5 leading-tight">
             <span className="truncate font-medium">{row.displayName}</span>
             {row.sizeLabel ? (
               <span className="text-meta text-muted-foreground tabular-nums">
@@ -222,12 +222,12 @@ const ModelListRow = ({
               does not say recommended *for what*, and the answer - this
               computer's own memory - is the whole reason the row is first. */}
           {row.recommended ? (
-            <p className="mt-1.5 text-assist-ink text-sm leading-relaxed">
+            <p className="text-assist-ink mt-1.5 text-sm leading-relaxed">
               {t("aiRecommendedHint")}
             </p>
           ) : null}
           {/* Whole, and wrapping. This sentence is how a reader chooses. */}
-          <p className="mt-1.5 text-muted-foreground text-sm leading-relaxed">
+          <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
             {row.description}
           </p>
         </div>
@@ -261,13 +261,13 @@ const ModelListRow = ({
           not one more thing in its description. */}
       {isBusy && busy?.kind === "installing" ? (
         <div className="mt-3 flex items-center gap-3">
-          <div className="h-1 flex-1 overflow-hidden rounded-full bg-muted">
+          <div className="bg-muted h-1 flex-1 overflow-hidden rounded-full">
             <div
-              className="h-full rounded-full bg-assist transition-[width] duration-200 ease-out-soft"
+              className="bg-assist ease-out-soft h-full rounded-full transition-[width] duration-200"
               style={{ width: `${busy.percent}%` }}
             />
           </div>
-          <span className="shrink-0 text-meta text-muted-foreground tabular-nums">
+          <span className="text-meta text-muted-foreground shrink-0 tabular-nums">
             {t("aiInstalling", { percent: busy.percent })}
           </span>
         </div>

@@ -27,7 +27,7 @@ export const SPARK_MAX_CHARS = 280;
 export const SPARK_COUNTER_THRESHOLD = Math.round(SPARK_MAX_CHARS * 0.8);
 
 /** Trailing block breaks, which `to_plain_text` also trims on the Rust side. */
-const TRAILING_NEWLINES = /\n+$/;
+const TRAILING_NEWLINES = /\n+$/u;
 
 const paragraph = (line: string): JSONContent =>
   line

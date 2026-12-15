@@ -59,13 +59,13 @@ export const FileAttachmentView = ({ node, deleteNode }: NodeViewProps) => {
           nowhere legal to go: a button cannot contain a button, and a click on
           either would have opened the file on its way out. So the chip is the
           surface and the three actions are siblings inside it. */}
-      <span className="group inline-flex max-w-full items-center gap-1 rounded-lg border border-hairline bg-card py-1.5 pr-1.5 pl-3 align-middle text-[0.875rem] transition-colors duration-150 focus-within:border-border hover:border-border hover:bg-accent/60">
+      <span className="group border-hairline bg-card focus-within:border-border hover:border-border hover:bg-accent/60 inline-flex max-w-full items-center gap-1 rounded-lg border py-1.5 pr-1.5 pl-3 align-middle text-[0.875rem] transition-colors duration-150">
         <button
           className="inline-flex min-w-0 items-center gap-2"
           onClick={handleOpen}
           type="button"
         >
-          <File className="size-4 shrink-0 text-muted-foreground transition-colors duration-150 group-hover:text-wattle-ink" />
+          <File className="text-muted-foreground group-hover:text-wattle-ink size-4 shrink-0 transition-colors duration-150" />
           <span className="truncate">{filename}</span>
         </button>
         {/* Always in the flow, only ever faded: controls that appeared on hover
@@ -87,7 +87,7 @@ export const FileAttachmentView = ({ node, deleteNode }: NodeViewProps) => {
             // nodes wear: there it floats over a picture, here it sits on a
             // surface that is already a control - and recedes to match the
             // control beside it until it is hovered.
-            "bg-transparent text-muted-foreground shadow-none backdrop-blur-none"
+            "text-muted-foreground bg-transparent shadow-none backdrop-blur-none"
           )}
           onClick={deleteNode}
           type="button"

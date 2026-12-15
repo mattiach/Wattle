@@ -205,7 +205,7 @@ export const CalendarPage = () => {
       : `${year}`;
 
   return (
-    <main className="mx-auto w-full max-w-column flex-1 px-6 pb-28">
+    <main className="max-w-column mx-auto w-full flex-1 px-6 pb-28">
       <PageHeader description={t("calendarIntro")} title={t("calendar")} />
 
       {/* The home screen's button, unchanged: same variant, same size, same
@@ -239,7 +239,7 @@ export const CalendarPage = () => {
               wider: the arrows sit against the name rather than a hand's width
               away from it, and still do not shuffle sideways as the months
               change length. */}
-          <h2 className="min-w-36 text-center font-heading text-[1.15rem] text-foreground capitalize">
+          <h2 className="font-heading text-foreground min-w-36 text-center text-[1.15rem] capitalize">
             {heading}
           </h2>
           <Button
@@ -269,7 +269,7 @@ export const CalendarPage = () => {
           </div>
           <span
             aria-hidden="true"
-            className="h-5 w-px bg-hairline max-sm:hidden"
+            className="bg-hairline h-5 w-px max-sm:hidden"
           />
           <div data-tour-step-id="calendar-view">
             <Segmented<CalendarView>

@@ -335,7 +335,7 @@ export const LetterComposePage = () => {
 
   return (
     <AttachmentOwnerProvider owner={owner}>
-      <main className="mx-auto w-full max-w-reading flex-1 px-6 pb-28">
+      <main className="max-w-reading mx-auto w-full flex-1 px-6 pb-28">
         <PageHeader
           backLabel={t("letters")}
           backTo={paths.letters.getHref()}
@@ -370,8 +370,8 @@ export const LetterComposePage = () => {
             letter. Nothing it says is stored: it is a thing to look at while
             writing, and it is gone when the direction changes. */}
           {question ? (
-            <p className="mt-4 flex items-start gap-2 font-serif text-body-sm text-foreground/90 italic leading-relaxed">
-              <Sparkles className="mt-1 size-4 shrink-0 text-assist-ink" />
+            <p className="text-body-sm text-foreground/90 mt-4 flex items-start gap-2 font-serif leading-relaxed italic">
+              <Sparkles className="text-assist-ink mt-1 size-4 shrink-0" />
               {question}
             </p>
           ) : null}
@@ -404,7 +404,7 @@ export const LetterComposePage = () => {
           )}
         </PageIntro>
 
-        <div className="mt-8 border-hairline border-b" />
+        <div className="border-hairline mt-8 border-b" />
 
         <div className="mt-8">
           {/* The ordinary editor, with everything an entry has: pictures, clips,

@@ -82,13 +82,13 @@ export const Snippet = ({
 }) => (
   <p
     className={
-      className ?? "mt-2 text-body-sm text-muted-foreground leading-relaxed"
+      className ?? "text-body-sm text-muted-foreground mt-2 leading-relaxed"
     }
   >
     {toHighlightedParts(snippet).map((part) => (
       <Fragment key={part.offset}>
         {part.isMatch ? (
-          <mark className="rounded-[0.2rem] bg-wattle/25 px-0.5 text-foreground">
+          <mark className="bg-wattle/25 text-foreground rounded-[0.2rem] px-0.5">
             {part.text}
           </mark>
         ) : (
@@ -113,18 +113,18 @@ const CardHeading = ({ entry, uniform }: EntryHeadingProps) => {
 
   if (entry.kind === "letter") {
     return (
-      <p className="eyebrow mb-1.5 text-memory">{t("letterResultLabel")}</p>
+      <p className="eyebrow text-memory mb-1.5">{t("letterResultLabel")}</p>
     );
   }
 
   if (entry.kind === "spark") {
     return uniform ? (
-      <p className="eyebrow mb-1.5 text-wattle-ink">{t("sparkResultLabel")}</p>
+      <p className="eyebrow text-wattle-ink mb-1.5">{t("sparkResultLabel")}</p>
     ) : null;
   }
 
   return (
-    <h3 className="pr-10 font-heading font-medium text-[1.125rem] text-foreground leading-snug">
+    <h3 className="font-heading text-foreground pr-10 text-[1.125rem] leading-snug font-medium">
       {entry.title || (
         <span className="text-faint italic">{t("untitled")}</span>
       )}
@@ -188,7 +188,7 @@ export const EntryResultRow = ({
     // nothing for it to sit under. A letter is set in the reading face for the
     // same reason it is on its own page: it is prose, not a note.
     wearsSparkRail || isLetter
-      ? "pr-10 font-serif text-foreground/90 italic"
+      ? "text-foreground/90 pr-10 font-serif italic"
       : "mt-2"
   );
 
@@ -211,7 +211,7 @@ export const EntryResultRow = ({
             instead. */}
         <Card
           className={cn(
-            "p-5 transition-all duration-200 ease-out-soft group-hover:border-border group-hover:shadow-raise group-focus-visible:border-border group-focus-visible:ring-2 group-focus-visible:ring-ring/60",
+            "ease-out-soft group-hover:border-border group-hover:shadow-raise group-focus-visible:border-border group-focus-visible:ring-ring/60 p-5 transition-all duration-200 group-focus-visible:ring-2",
             wearsSparkRail && "spark-rail rounded-l-sm pl-4"
           )}
         >
@@ -240,7 +240,7 @@ export const EntryResultRow = ({
           trigger={
             <Button
               aria-label={isSpark ? t("deleteSpark") : t("deleteEntry")}
-              className="absolute top-3 right-3 text-muted-foreground opacity-0 transition-opacity duration-200 ease-out-soft hover:text-destructive focus-visible:opacity-100 group-focus-within/row:opacity-100 group-hover/row:opacity-100"
+              className="text-muted-foreground ease-out-soft hover:text-destructive absolute top-3 right-3 opacity-0 transition-opacity duration-200 group-focus-within/row:opacity-100 group-hover/row:opacity-100 focus-visible:opacity-100"
               size="icon-sm"
               type="button"
               variant="destructiveGhost"
@@ -275,7 +275,7 @@ export const SearchResults = ({
 
   return (
     <div>
-      <p aria-live="polite" className="eyebrow mb-3 text-faint">
+      <p aria-live="polite" className="eyebrow text-faint mb-3">
         {t("searchResultCount", { count: matchCount ?? entries.length })}
       </p>
       <ul className="flex flex-col gap-4">

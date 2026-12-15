@@ -54,7 +54,7 @@ export const CodeBlockView = ({ node, updateAttributes }: NodeViewProps) => {
           it ProseMirror treats the menu as part of the document and tries to
           put a caret in it. */}
       <div
-        className="absolute top-2 right-2 opacity-0 transition-opacity duration-150 focus-within:opacity-100 group-hover:opacity-100"
+        className="absolute top-2 right-2 opacity-0 transition-opacity duration-150 group-hover:opacity-100 focus-within:opacity-100"
         contentEditable={false}
       >
         <DropdownMenu>
@@ -62,7 +62,7 @@ export const CodeBlockView = ({ node, updateAttributes }: NodeViewProps) => {
             render={
               <Button
                 aria-label={t("codeLanguage")}
-                className="h-7 bg-background/85 px-2 font-sans text-muted-foreground text-xs backdrop-blur-sm hover:text-foreground"
+                className="bg-background/85 text-muted-foreground hover:text-foreground h-7 px-2 font-sans text-xs backdrop-blur-sm"
                 type="button"
                 variant="ghost"
               />

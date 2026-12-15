@@ -123,9 +123,9 @@ export const SparkPage = () => {
 
   if (status !== "loaded" || !doc) {
     return (
-      <main className="mx-auto w-full max-w-column flex-1 px-6">
+      <main className="max-w-column mx-auto w-full flex-1 px-6">
         <SparkPageHeader back />
-        <p className="mt-4 text-meta text-muted-foreground">
+        <p className="text-meta text-muted-foreground mt-4">
           {status === "error" ? t("entryNotFound") : t("loading")}
         </p>
       </main>
@@ -136,7 +136,7 @@ export const SparkPage = () => {
   const isPlain = isPlainSpark(doc);
 
   return (
-    <main className="mx-auto w-full max-w-column flex-1 px-6 pb-28">
+    <main className="max-w-column mx-auto w-full flex-1 px-6 pb-28">
       <SparkPageHeader
         actions={
           <>
@@ -196,7 +196,7 @@ export const SparkPage = () => {
               submitLabel={t("save")}
             />
           ) : (
-            <p className="whitespace-pre-wrap font-serif text-[1.25rem] text-foreground italic leading-relaxed">
+            <p className="text-foreground font-serif text-[1.25rem] leading-relaxed whitespace-pre-wrap italic">
               {text}
             </p>
           )}
@@ -206,9 +206,9 @@ export const SparkPage = () => {
       {/* Written with the full editor, before sparks were plain text. Nothing
           about it is invalid; it simply needs the editor that can open it. */}
       {isPlain ? null : (
-        <div className="mt-8 rounded-xl border border-hairline bg-muted/40 p-5">
+        <div className="border-hairline bg-muted/40 mt-8 rounded-xl border p-5">
           <p className="eyebrow text-faint">{t("sparkRichBadge")}</p>
-          <p className="mt-2 text-body-sm text-muted-foreground leading-relaxed">
+          <p className="text-body-sm text-muted-foreground mt-2 leading-relaxed">
             {t("sparkRichBody")}
           </p>
           <Button

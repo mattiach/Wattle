@@ -89,15 +89,15 @@ export const LetterArrival = ({ browsing }: LetterArrivalProps) => {
     >
       {letters.map((letter) => (
         <Card
-          className="flex items-center gap-4 bg-memory-surface p-5"
+          className="bg-memory-surface flex items-center gap-4 p-5"
           key={letter.id}
         >
-          <MailOpen className="size-4 shrink-0 text-wattle-ink" />
+          <MailOpen className="text-wattle-ink size-4 shrink-0" />
           <div className="min-w-0">
-            <p className="font-sans text-body-sm text-foreground leading-snug">
+            <p className="text-body-sm text-foreground font-sans leading-snug">
               {t("letterArrivedTitle")}
             </p>
-            <p className="mt-1 font-sans text-memory text-meta leading-snug">
+            <p className="text-memory text-meta mt-1 font-sans leading-snug">
               {t("letterWrittenAndLength", {
                 count: letter.wordCount,
                 date: written(letter),

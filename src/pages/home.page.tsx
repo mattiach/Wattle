@@ -101,7 +101,7 @@ const HomeToolbar = ({
       // stays in the class, where `max-width` still beats an inline width on a
       // narrow window.
       animate={{ width: isOpen ? OPEN_WIDTH : CLOSED_WIDTH }}
-      className="relative min-w-0 max-w-full"
+      className="relative max-w-full min-w-0"
       data-tour-step-id="home-search"
       // Nothing to animate from on the first paint: without this the field
       // widens into place on arrival, which reads as the page still loading.
@@ -119,7 +119,7 @@ const HomeToolbar = ({
       />
       <Input
         aria-label={t("search")}
-        className="h-10 rounded-full border-transparent bg-muted/60 pl-9 shadow-none transition-colors duration-200 hover:bg-muted focus-visible:border-transparent focus-visible:bg-card"
+        className="bg-muted/60 hover:bg-muted focus-visible:bg-card h-10 rounded-full border-transparent pl-9 shadow-none transition-colors duration-200 focus-visible:border-transparent"
         disabled={searchDisabled}
         onBlur={handleBlur}
         onChange={onQueryChange}
@@ -183,7 +183,7 @@ const TimelineSentinel = ({ loading, ref }: TimelineSentinelProps) => {
   const { t } = useTranslation();
 
   return (
-    <div className="pt-8 text-center text-muted-foreground text-sm" ref={ref}>
+    <div className="text-muted-foreground pt-8 text-center text-sm" ref={ref}>
       {loading ? t("loading") : null}
     </div>
   );
@@ -342,7 +342,7 @@ export const HomePage = () => {
     !showMemories;
 
   return (
-    <main className="mx-auto w-full max-w-column flex-1 px-6 pb-28">
+    <main className="max-w-column mx-auto w-full flex-1 px-6 pb-28">
       {/* The masthead: the greeting, the day under it, and a hairline that
           separates reading the header from acting on the toolbar below.
           The one screen with no description - an application explaining its

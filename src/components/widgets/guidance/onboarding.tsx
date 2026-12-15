@@ -62,17 +62,17 @@ const OnboardingChoice = ({
   // there is no room for an icon beside a label, and a column of icon, name
   // and sentence is what a card this narrow reads as.
   <button
-    className="group flex flex-1 flex-col rounded-xl border border-hairline bg-card p-4 text-left outline-none duration-200 hover:border-wattle/40 hover:bg-muted/40 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+    className="group border-hairline bg-card hover:border-wattle/40 hover:bg-muted/40 focus-visible:border-ring focus-visible:ring-ring/50 flex flex-1 flex-col rounded-xl border p-4 text-left duration-200 outline-none focus-visible:ring-3"
     onClick={onClick}
     type="button"
   >
-    <span className="text-muted-foreground duration-200 group-hover:text-wattle-ink">
+    <span className="text-muted-foreground group-hover:text-wattle-ink duration-200">
       {icon}
     </span>
-    <span className="mt-3 text-body-sm text-foreground leading-tight">
+    <span className="text-body-sm text-foreground mt-3 leading-tight">
       {label}
     </span>
-    <span className="mt-1.5 block text-muted-foreground text-sm leading-snug">
+    <span className="text-muted-foreground mt-1.5 block text-sm leading-snug">
       {body}
     </span>
   </button>
@@ -137,7 +137,7 @@ const RestoreFromBackup = () => {
       {hasFailed ? (
         <p
           aria-live="polite"
-          className="mt-3 text-destructive text-sm leading-snug"
+          className="text-destructive mt-3 text-sm leading-snug"
         >
           {t("restoreError")}
         </p>
@@ -321,10 +321,10 @@ export const Onboarding = () => {
                 total: STEPS.length,
               })}
         </p>
-        <h1 className="mt-2 font-heading font-medium text-foreground text-title">
+        <h1 className="font-heading text-foreground text-title mt-2 font-medium">
           {t(`onboarding.${screen}.title`)}
         </h1>
-        <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
+        <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
           {t(`onboarding.${screen}.body`)}
         </p>
 
@@ -347,7 +347,7 @@ export const Onboarding = () => {
               {/* Capped and scrollable: sixteen languages is taller than the
                   step it opens over - and opaque, so the step behind it does
                   not show through the list being scrolled. */}
-              <SelectContent className="max-h-64 bg-popover">
+              <SelectContent className="bg-popover max-h-64">
                 {LANGUAGE_CODES.map((code) => (
                   <SelectItem key={code} value={code}>
                     <LanguageFlag code={code} />
@@ -379,7 +379,7 @@ export const Onboarding = () => {
 
           {step === "backup" ? (
             <div className="flex items-center justify-between gap-4">
-              <p className="min-w-0 break-all text-foreground text-sm leading-snug">
+              <p className="text-foreground min-w-0 text-sm leading-snug break-all">
                 {backupDir || t("backupFolderUnset")}
               </p>
               <Button

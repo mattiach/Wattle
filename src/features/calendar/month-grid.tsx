@@ -71,19 +71,19 @@ const DayCell = ({
       className={cn(
         // A fixed row height, not a ratio: the column can then be as wide as
         // the composition wants without the month growing taller for it.
-        "flex h-9 flex-col items-center justify-center rounded-lg outline-none transition-colors duration-150 ease-out-soft hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/60",
+        "ease-out-soft hover:bg-accent focus-visible:ring-ring/60 flex h-9 flex-col items-center justify-center rounded-lg transition-colors duration-150 outline-none focus-visible:ring-2",
         // A ring, not just a fill: the fill alone is what hovering already
         // does, so the selected day was indistinguishable under the cursor.
-        isSelected && "bg-accent ring-1 ring-ring/60"
+        isSelected && "bg-accent ring-ring/60 ring-1"
       )}
       onClick={handleClick}
       type="button"
     >
       <span
         className={cn(
-          "font-heading text-[0.95rem] text-muted-foreground tabular-nums leading-none",
+          "font-heading text-muted-foreground text-[0.95rem] leading-none tabular-nums",
           count > 0 && "text-foreground",
-          isToday && "font-semibold text-wattle-ink"
+          isToday && "text-wattle-ink font-semibold"
         )}
       >
         {day}
@@ -143,7 +143,7 @@ export const MonthGrid = ({
   return (
     <div className="grid grid-cols-7 gap-1">
       {weekdays.map((weekday) => (
-        <span className="eyebrow pb-1 text-center text-faint" key={weekday.id}>
+        <span className="eyebrow text-faint pb-1 text-center" key={weekday.id}>
           {weekday.label}
         </span>
       ))}

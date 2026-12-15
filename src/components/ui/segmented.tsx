@@ -47,7 +47,7 @@ function Segmented<Value extends string>({
   return (
     <ToggleGroup
       className={cn(
-        "inline-flex items-center gap-0.5 rounded-lg bg-muted p-0.5 data-disabled:opacity-50",
+        "bg-muted inline-flex items-center gap-0.5 rounded-lg p-0.5 data-disabled:opacity-50",
         className
       )}
       data-slot="segmented"
@@ -58,7 +58,7 @@ function Segmented<Value extends string>({
       {options.map((option) => (
         <Toggle
           className={cn(
-            "inline-flex h-7 select-none items-center justify-center rounded-[calc(var(--radius-lg)-0.25rem)] px-3 font-medium text-muted-foreground text-sm outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60 data-pressed:bg-card data-pressed:text-foreground data-pressed:shadow-[0_1px_2px_oklch(0_0_0/0.06)]",
+            "text-muted-foreground hover:text-foreground focus-visible:ring-ring/60 data-pressed:bg-card data-pressed:text-foreground inline-flex h-7 items-center justify-center rounded-[calc(var(--radius-lg)-0.25rem)] px-3 text-sm font-medium outline-none select-none focus-visible:ring-2 data-pressed:shadow-[0_1px_2px_oklch(0_0_0/0.06)]",
             itemClassName
           )}
           key={option.value}

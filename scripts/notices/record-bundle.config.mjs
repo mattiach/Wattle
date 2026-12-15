@@ -2,7 +2,7 @@ import { writeFileSync } from "node:fs";
 
 import projectConfig from "../../vite.config.ts";
 
-const ASSET_MODULE = /\.(css|woff2?|svg|png)(\?|$)/;
+const ASSET_MODULE = /\.(?:css|woff2?|svg|png)(?:\?|$)/u;
 
 const base = projectConfig({ command: "build", mode: "production" });
 const recorded = new Set();

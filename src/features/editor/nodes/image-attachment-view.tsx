@@ -58,7 +58,7 @@ export const ImageAttachmentView = ({
         {/* biome-ignore lint/correctness/useImageSize: attachment images have unknown natural dimensions ahead of load; width/height aren't part of the persisted attachment schema */}
         <img
           alt=""
-          className="block max-w-full rounded-xl ring-1 ring-hairline transition-shadow duration-200 group-hover:shadow-[0_4px_24px_oklch(0_0_0/0.1)]"
+          className="ring-hairline block max-w-full rounded-xl ring-1 transition-shadow duration-200 group-hover:shadow-[0_4px_24px_oklch(0_0_0/0.1)]"
           ref={imageRef}
           src={src}
           style={shown ? { width: shown } : undefined}

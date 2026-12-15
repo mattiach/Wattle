@@ -56,18 +56,18 @@ const SparkRow = ({ onDelete, spark }: SparkRowProps) => {
   }, [onDelete, spark]);
 
   return (
-    <li className="group/row relative border-hairline border-b last:border-b-0">
+    <li className="group/row border-hairline relative border-b last:border-b-0">
       <Link
-        className="group grid grid-cols-[3.5rem_minmax(0,1fr)] gap-4 rounded-lg py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+        className="group focus-visible:ring-ring/60 grid grid-cols-[3.5rem_minmax(0,1fr)] gap-4 rounded-lg py-4 outline-none focus-visible:ring-2"
         to={paths.sparks.detail.getHref(spark.id)}
       >
         <div className="pt-0.5">
-          <p className="font-heading font-light text-[1.35rem] text-foreground tabular-nums leading-none">
+          <p className="font-heading text-foreground text-[1.35rem] leading-none font-light tabular-nums">
             {new Intl.DateTimeFormat(i18n.language, { day: "numeric" }).format(
               date
             )}
           </p>
-          <p className="mt-1.5 text-[0.75rem] text-muted-foreground capitalize leading-tight">
+          <p className="text-muted-foreground mt-1.5 text-[0.75rem] leading-tight capitalize">
             {new Intl.DateTimeFormat(i18n.language, {
               weekday: "short",
             }).format(date)}
@@ -76,11 +76,11 @@ const SparkRow = ({ onDelete, spark }: SparkRowProps) => {
         <div className="spark-rail min-w-0 pr-9 pl-4">
           {spark.snippet ? (
             <Snippet
-              className="font-serif text-body-sm text-foreground/90 italic leading-relaxed"
+              className="text-body-sm text-foreground/90 font-serif leading-relaxed italic"
               snippet={spark.snippet}
             />
           ) : (
-            <p className="font-serif text-body-sm text-foreground/90 italic leading-relaxed">
+            <p className="text-body-sm text-foreground/90 font-serif leading-relaxed italic">
               {spark.preview}
             </p>
           )}
@@ -95,7 +95,7 @@ const SparkRow = ({ onDelete, spark }: SparkRowProps) => {
         trigger={
           <Button
             aria-label={t("deleteSpark")}
-            className="absolute top-3 right-0 text-muted-foreground opacity-0 transition-opacity duration-200 ease-out-soft hover:text-destructive focus-visible:opacity-100 group-focus-within/row:opacity-100 group-hover/row:opacity-100"
+            className="text-muted-foreground ease-out-soft hover:text-destructive absolute top-3 right-0 opacity-0 transition-opacity duration-200 group-focus-within/row:opacity-100 group-hover/row:opacity-100 focus-visible:opacity-100"
             size="icon-sm"
             type="button"
             variant="destructiveGhost"
@@ -197,7 +197,7 @@ export const SparksAllPage = () => {
 
   const searchField = (
     <div className="relative">
-      <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+      <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
       <Input
         aria-label={t("searchSparks")}
         className="h-10 pl-9"
@@ -211,7 +211,7 @@ export const SparksAllPage = () => {
   );
 
   return (
-    <main className="mx-auto w-full max-w-column flex-1 px-6 pb-28">
+    <main className="max-w-column mx-auto w-full flex-1 px-6 pb-28">
       <SparkPageHeader
         back
         description={t("allSparksIntro")}
@@ -254,7 +254,7 @@ export const SparksAllPage = () => {
         />
       ) : (
         <div className="mt-10">
-          <p aria-live="polite" className="eyebrow mb-4 text-faint">
+          <p aria-live="polite" className="eyebrow text-faint mb-4">
             {t("sparkCount", { count: sparks.length })}
           </p>
           {/* Searching answers a different question from browsing: the best
@@ -273,7 +273,7 @@ export const SparksAllPage = () => {
             <div className="flex flex-col gap-10">
               {groupByMonth(sparks).map((group) => (
                 <section key={group.key}>
-                  <h2 className="eyebrow mb-1 text-faint">
+                  <h2 className="eyebrow text-faint mb-1">
                     {monthLabel.format(new Date(`${group.key}-01T00:00:00`))}
                   </h2>
                   <ul className="flex flex-col">

@@ -351,7 +351,7 @@ export const AiPanel = () => {
 
           <div className="px-5 py-4">
             {isRunning && installedModels.length === 0 ? (
-              <p className="mb-4 text-muted-foreground text-xs leading-relaxed">
+              <p className="text-muted-foreground mb-4 text-xs leading-relaxed">
                 {t("aiNoModelsYet")}
               </p>
             ) : null}
@@ -396,7 +396,7 @@ const AssistantSwitch = ({
     <div className="flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
       <div className="min-w-0">
         <p className="text-body-sm text-foreground leading-tight">{t("ai")}</p>
-        <p className="mt-1 text-muted-foreground text-sm leading-relaxed">
+        <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
           {enabled ? t("aiOnDescription") : t("aiDescription")}
         </p>
       </div>
@@ -441,8 +441,8 @@ const SetupNotice = ({ failure, working }: SetupNoticeProps) => {
         </p>
         {/* Indeterminate, because the setup gives no number that could
             honestly fill a determinate bar. */}
-        <div className="mt-3 h-1 w-full max-w-xs overflow-hidden rounded-full bg-muted">
-          <div className="h-full w-1/3 animate-pulse rounded-full bg-assist" />
+        <div className="bg-muted mt-3 h-1 w-full max-w-xs overflow-hidden rounded-full">
+          <div className="bg-assist h-full w-1/3 animate-pulse rounded-full" />
         </div>
       </div>
     );
@@ -460,7 +460,7 @@ const SetupNotice = ({ failure, working }: SetupNoticeProps) => {
         {isSentence ? failure : t(failure.messageKey)}
       </p>
       {isSentence || !failure.detail ? null : (
-        <p className="wrap-break-word mt-1 text-meta text-muted-foreground">
+        <p className="text-meta text-muted-foreground mt-1 wrap-break-word">
           {failure.detail}
         </p>
       )}
@@ -494,7 +494,7 @@ const ActiveModelRow = ({
         {/* Assistance is on but nothing is chosen yet: said here, where the
             choice is, rather than as a nag in the editor. */}
         {activeModel === "" ? (
-          <p className="mt-1 text-muted-foreground text-sm leading-relaxed">
+          <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
             {t("aiNoModelChosenHint")}
           </p>
         ) : null}

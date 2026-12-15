@@ -120,7 +120,7 @@ export const TitleSuggestion = ({
         >
           {suggestion === null ? (
             <Button
-              className="-ml-2 text-assist-ink"
+              className="text-assist-ink -ml-2"
               disabled={working}
               onClick={run}
               size="sm"
@@ -133,8 +133,8 @@ export const TitleSuggestion = ({
           ) : (
             // Marked as coming from assistance, and set in the interface
             // font, so it never reads as something already written.
-            <div className="flex flex-wrap items-center gap-2 rounded-md border border-assist/30 border-dashed bg-assist/5 px-3 py-2">
-              <span className="min-w-0 flex-1 font-sans text-foreground text-sm">
+            <div className="border-assist/30 bg-assist/5 flex flex-wrap items-center gap-2 rounded-md border border-dashed px-3 py-2">
+              <span className="text-foreground min-w-0 flex-1 font-sans text-sm">
                 {suggestion}
               </span>
               <Button onClick={accept} size="sm" type="button" variant="ghost">
@@ -146,7 +146,7 @@ export const TitleSuggestion = ({
             </div>
           )}
           {failure ? (
-            <p className="mt-1 text-destructive text-meta leading-snug">
+            <p className="text-destructive text-meta mt-1 leading-snug">
               {t(failure.messageKey)}
             </p>
           ) : null}

@@ -70,7 +70,7 @@ export const AttachmentFrame = ({
       {onResizeStart ? (
         <button
           aria-label={resizeLabel}
-          className="absolute top-1/2 right-0 h-10 w-1.5 translate-x-1/2 -translate-y-1/2 cursor-ew-resize rounded-full bg-wattle opacity-0 transition-opacity duration-150 focus-visible:opacity-100 group-hover:opacity-100 group-data-[selected=true]:opacity-100"
+          className="bg-wattle absolute top-1/2 right-0 h-10 w-1.5 translate-x-1/2 -translate-y-1/2 cursor-ew-resize rounded-full opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-data-[selected=true]:opacity-100 focus-visible:opacity-100"
           onMouseDown={onResizeStart}
           type="button"
         />

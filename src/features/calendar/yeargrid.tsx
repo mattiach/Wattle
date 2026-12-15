@@ -120,20 +120,20 @@ export const YearGrid = ({
                     aria-label={`${dayName.format(new Date(year, month, dayOffset + 1))}, ${t("entryCount", { count })}`}
                     aria-pressed={selected === date}
                     className={cn(
-                      "flex aspect-square items-center justify-center rounded-sm outline-none transition-colors duration-150 hover:ring-1 hover:ring-border focus-visible:ring-2 focus-visible:ring-ring/60",
+                      "hover:ring-border focus-visible:ring-ring/60 flex aspect-square items-center justify-center rounded-sm transition-colors duration-150 outline-none hover:ring-1 focus-visible:ring-2",
                       densityFill(tally),
                       // Today is a marker inside the cell and selection is a
                       // ring around it, so the two compose. They used to be two
                       // rings writing the same custom properties, which meant
                       // whichever the stylesheet ordered last simply won.
-                      selected === date && "ring-2 ring-ring/60"
+                      selected === date && "ring-ring/60 ring-2"
                     )}
                     key={date}
                     onClick={handleClick}
                     type="button"
                   >
                     {today === date ? (
-                      <span className="size-1 rounded-full bg-foreground/70" />
+                      <span className="bg-foreground/70 size-1 rounded-full" />
                     ) : null}
                   </button>
                 );

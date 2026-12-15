@@ -1,8 +1,8 @@
 import type { VariantProps } from "class-variance-authority";
 import type { ReactElement, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-
-import { Button, type buttonVariants } from "@/components/ui/button";
+import type { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogClose,
