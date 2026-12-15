@@ -23,10 +23,10 @@ notice they apply to listed above them.
 PART 1 - INVENTORY
 ==============================================================================
 
-1.1 Rust crates compiled into wattle.exe (263)
+1.1 Rust crates compiled into wattle.exe (253)
 
   adler2 2.0.1 - 0BSD OR MIT OR Apache-2.0
-  aead 0.5.2 - MIT OR Apache-2.0
+  aead 0.6.1 - MIT OR Apache-2.0
   aes 0.9.4 - MIT OR Apache-2.0
   aho-corasick 1.1.4 - Unlicense OR MIT
   alloc-no-stdlib 3.0.0 - BSD-3-Clause
@@ -34,6 +34,7 @@ PART 1 - INVENTORY
   anyhow 1.0.103 - MIT OR Apache-2.0
   atomic-waker 1.1.2 - Apache-2.0 OR MIT
   base64 0.22.1 - MIT OR Apache-2.0
+  base64 0.23.1 - MIT OR Apache-2.0
   bit-set 0.8.0 - Apache-2.0 OR MIT
   bit-vec 0.8.0 - Apache-2.0 OR MIT
   bitflags 2.13.0 - MIT OR Apache-2.0
@@ -49,22 +50,19 @@ PART 1 - INVENTORY
   cargo_metadata 0.19.2 - MIT
   cfb 0.14.0 - MIT
   cfg-if 1.0.4 - MIT OR Apache-2.0
-  chacha20 0.9.1 - Apache-2.0 OR MIT
-  chacha20poly1305 0.10.1 - Apache-2.0 OR MIT
+  chacha20 0.10.2 - MIT OR Apache-2.0
+  chacha20poly1305 0.11.0 - Apache-2.0 OR MIT
   chrono 0.4.45 - MIT OR Apache-2.0
-  cipher 0.4.4 - MIT OR Apache-2.0
   cipher 0.5.2 - MIT OR Apache-2.0
   cmov 0.5.4 - Apache-2.0 OR MIT
   const-oid 0.10.2 - Apache-2.0 OR MIT
   constant_time_eq 0.6.1 - CC0-1.0 OR MIT-0 OR Apache-2.0
   cookie 0.18.1 - MIT OR Apache-2.0
   cpubits 0.1.1 - MIT OR Apache-2.0
-  cpufeatures 0.2.17 - MIT OR Apache-2.0
   cpufeatures 0.3.1 - MIT OR Apache-2.0
   crc32fast 1.5.0 - MIT OR Apache-2.0
   crossbeam-channel 0.5.16 - MIT OR Apache-2.0
   crossbeam-utils 0.8.22 - MIT OR Apache-2.0
-  crypto-common 0.1.7 - MIT OR Apache-2.0
   crypto-common 0.2.2 - MIT OR Apache-2.0
   cssparser 0.37.0 - MPL-2.0
   ctor 1.0.13 - Apache-2.0 OR MIT
@@ -95,8 +93,6 @@ PART 1 - INVENTORY
   futures-sink 0.3.32 - MIT OR Apache-2.0
   futures-task 0.3.32 - MIT OR Apache-2.0
   futures-util 0.3.32 - MIT OR Apache-2.0
-  generic-array 0.14.7 - MIT
-  getrandom 0.2.17 - MIT OR Apache-2.0
   getrandom 0.3.4 - MIT OR Apache-2.0
   getrandom 0.4.3 - MIT OR Apache-2.0
   glob 0.3.3 - MIT OR Apache-2.0
@@ -127,7 +123,6 @@ PART 1 - INVENTORY
   indexmap 1.9.3 - Apache-2.0 OR MIT
   indexmap 2.14.0 - Apache-2.0 OR MIT
   infer 0.22.0 - MIT
-  inout 0.1.4 - MIT OR Apache-2.0
   inout 0.2.5 - MIT OR Apache-2.0
   ipnet 2.12.0 - MIT OR Apache-2.0
   itoa 1.0.18 - MIT OR Apache-2.0
@@ -135,12 +130,12 @@ PART 1 - INVENTORY
   jsonptr 0.7.1 - MIT OR Apache-2.0
   keyboard-types 0.8.3 - MIT OR Apache-2.0
   libbz2-rs-sys 0.2.6 - bzip2-1.0.6
-  libc 0.2.186 - MIT OR Apache-2.0
-  libsqlite3-sys 0.39.1 - MIT
+  libc 0.2.191 - MIT OR Apache-2.0
+  libsqlite3-sys 0.40.0 - MIT
   litemap 0.8.2 - Unicode-3.0
   lock_api 0.4.14 - MIT OR Apache-2.0
   log 0.4.33 - MIT OR Apache-2.0
-  lzma-rust2 0.23.0 - Apache-2.0
+  lzma-rust2 0.25.0 - Apache-2.0
   markup5ever 0.39.0 - MIT OR Apache-2.0
   memchr 2.8.3 - Unlicense OR MIT
   mime 0.3.17 - MIT OR Apache-2.0
@@ -153,7 +148,6 @@ PART 1 - INVENTORY
   num-conv 0.2.2 - MIT OR Apache-2.0
   num-traits 0.2.19 - MIT OR Apache-2.0
   once_cell 1.21.4 - MIT OR Apache-2.0
-  opaque-debug 0.3.1 - MIT OR Apache-2.0
   open 5.3.6 - MIT
   option-ext 0.2.0 - MPL-2.0
   parking_lot 0.12.5 - MIT OR Apache-2.0
@@ -164,7 +158,7 @@ PART 1 - INVENTORY
   phf_shared 0.13.1 - MIT
   pin-project-lite 0.2.17 - Apache-2.0 OR MIT
   plist 1.10.0 - MIT
-  poly1305 0.8.0 - Apache-2.0 OR MIT
+  poly1305 0.9.1 - Apache-2.0 OR MIT
   potential_utf 0.1.5 - Unicode-3.0
   powerfmt 0.2.0 - MIT OR Apache-2.0
   ppmd-rust 1.5.2 - CC0-1.0 OR MIT-0
@@ -172,15 +166,15 @@ PART 1 - INVENTORY
   proc-macro2 1.0.106 - MIT OR Apache-2.0
   quick-xml 0.41.0 - MIT
   quote 1.0.46 - MIT OR Apache-2.0
-  rand_core 0.6.4 - MIT OR Apache-2.0
+  rand_core 0.10.1 - MIT OR Apache-2.0
   raw-window-handle 0.6.2 - MIT OR Apache-2.0 OR Zlib
   ref-cast 1.0.25 - MIT OR Apache-2.0
   regex 1.13.0 - MIT OR Apache-2.0
   regex-automata 0.4.15 - MIT OR Apache-2.0
   regex-syntax 0.8.11 - MIT OR Apache-2.0
-  reqwest 0.13.4 - MIT OR Apache-2.0
+  reqwest 0.13.5 - MIT OR Apache-2.0
   rfd 0.17.2 - MIT
-  rusqlite 0.41.1 - MIT
+  rusqlite 0.43.0 - MIT
   rustc-hash 2.1.3 - Apache-2.0 OR MIT
   same-file 1.0.6 - Unlicense/MIT
   schemars 0.8.22 - MIT
@@ -207,17 +201,16 @@ PART 1 - INVENTORY
   softbuffer 0.4.8 - MIT OR Apache-2.0
   stable_deref_trait 1.2.1 - MIT OR Apache-2.0
   string_cache 0.9.0 - MIT OR Apache-2.0
-  subtle 2.6.1 - BSD-3-Clause
   sync_wrapper 1.0.2 - Apache-2.0
-  sysinfo 0.39.6 - MIT
+  sysinfo 0.40.4 - MIT
   tao 0.37.2 - Apache-2.0
-  tauri 2.12.5 - Apache-2.0 OR MIT
+  tauri 2.12.7 - Apache-2.0 OR MIT
   tauri-plugin-dialog 2.8.4 - Apache-2.0 OR MIT
   tauri-plugin-fs 2.7.1 - Apache-2.0 OR MIT
-  tauri-plugin-opener 2.7.2 - Apache-2.0 OR MIT
-  tauri-runtime 2.12.2 - Apache-2.0 OR MIT
-  tauri-runtime-wry 2.12.3 - Apache-2.0 OR MIT
-  tauri-utils 2.10.2 - Apache-2.0 OR MIT
+  tauri-plugin-opener 2.7.3 - Apache-2.0 OR MIT
+  tauri-runtime 2.12.4 - Apache-2.0 OR MIT
+  tauri-runtime-wry 2.12.5 - Apache-2.0 OR MIT
+  tauri-utils 2.10.4 - Apache-2.0 OR MIT
   tendril 0.5.1 - MIT OR Apache-2.0
   thiserror 2.0.21 - MIT OR Apache-2.0
   time 0.3.53 - MIT OR Apache-2.0
@@ -245,12 +238,12 @@ PART 1 - INVENTORY
   unicase 2.9.0 - MIT OR Apache-2.0
   unicode-ident 1.0.24 - (MIT OR Apache-2.0) AND Unicode-3.0
   unicode-segmentation 1.13.3 - MIT OR Apache-2.0
-  universal-hash 0.5.1 - MIT OR Apache-2.0
+  universal-hash 0.6.1 - MIT OR Apache-2.0
   url 2.5.8 - MIT OR Apache-2.0
   urlpattern 0.6.0 - MIT
   utf8_iter 1.0.4 - Apache-2.0 OR MIT
   uuid 1.23.4 - Apache-2.0 OR MIT
-  walkdir 2.5.0 - Unlicense/MIT
+  walkdir 2.5.1 - Unlicense/MIT
   want 0.3.1 - MIT
   web-time 1.1.0 - MIT OR Apache-2.0
   web_atoms 0.2.5 - MIT OR Apache-2.0
@@ -267,27 +260,24 @@ PART 1 - INVENTORY
   windows-numerics 0.3.1 - MIT OR Apache-2.0
   windows-result 0.4.1 - MIT OR Apache-2.0
   windows-strings 0.5.1 - MIT OR Apache-2.0
-  windows-sys 0.59.0 - MIT OR Apache-2.0
   windows-sys 0.61.2 - MIT OR Apache-2.0
-  windows-targets 0.52.6 - MIT OR Apache-2.0
   windows-threading 0.2.1 - MIT OR Apache-2.0
   windows-version 0.1.7 - MIT OR Apache-2.0
-  windows_x86_64_msvc 0.52.6 - MIT OR Apache-2.0
   winnow 1.0.3 - MIT
   writeable 0.6.3 - Unicode-3.0
   wry 0.57.1 - Apache-2.0 OR MIT
   yoke 0.8.3 - Unicode-3.0
   zerofrom 0.1.8 - Unicode-3.0
-  zeroize 1.9.1 - Apache-2.0 OR MIT
+  zeroize 1.9.2 - Apache-2.0 OR MIT
   zerotrie 0.2.4 - Unicode-3.0
   zerovec 0.11.6 - Unicode-3.0
-  zip 9.1.3 - MIT
+  zip 9.8.2 - MIT
   zlib-rs 0.6.8 - Zlib
   zmij 1.0.21 - MIT
   zopfli 0.8.3 - Apache-2.0
-  zstd 0.14.3 - BSD-3-Clause
-  zstd-safe 8.2.0 - BSD-3-Clause
-  zstd-sys 2.1.2+zstd.1.5.7 - BSD-3-Clause
+  zstd 0.14.5 - BSD-3-Clause
+  zstd-safe 8.4.0 - BSD-3-Clause
+  zstd-sys 2.2.0+zstd.1.6.0 - BSD-3-Clause AND BSD-2-Clause
 
 1.2 The Rust standard library
 
@@ -297,7 +287,7 @@ PART 1 - INVENTORY
 1.3 Native code carried by Rust crates
 
   SQLite 3.54.1, compiled from the amalgamation bundled in libsqlite3-sys
-    0.39.1. The SQLite authors have dedicated SQLite to the public domain:
+    0.40.0. The SQLite authors have dedicated SQLite to the public domain:
     https://www.sqlite.org/copyright.html
   Microsoft WebView2 loader from the WebView2 SDK 1.0.3800.47
     (WebView2LoaderStatic.lib, statically linked through webview2-com-sys
@@ -312,37 +302,37 @@ PART 1 - INVENTORY
   @floating-ui/dom 1.8.0 - MIT
   @floating-ui/react-dom 2.1.9 - MIT
   @floating-ui/utils 0.2.12 - MIT
-  @reduxjs/toolkit 2.13.0 - MIT
-  @tauri-apps/api 2.12.4 - Apache-2.0 OR MIT
+  @reduxjs/toolkit 2.15.0 - MIT
+  @tauri-apps/api 2.12.5 - Apache-2.0 OR MIT
   @tauri-apps/plugin-dialog 2.8.4 - MIT OR Apache-2.0
-  @tauri-apps/plugin-opener 2.7.2 - MIT OR Apache-2.0
-  @tiptap/core 3.32.0 - MIT
-  @tiptap/extension-blockquote 3.32.0 - MIT
-  @tiptap/extension-bold 3.32.0 - MIT
-  @tiptap/extension-bubble-menu 3.32.0 - MIT
-  @tiptap/extension-code 3.32.0 - MIT
-  @tiptap/extension-code-block 3.32.0 - MIT
-  @tiptap/extension-code-block-lowlight 3.32.0 - MIT
-  @tiptap/extension-document 3.32.0 - MIT
-  @tiptap/extension-floating-menu 3.32.0 - MIT
-  @tiptap/extension-hard-break 3.32.0 - MIT
-  @tiptap/extension-heading 3.32.0 - MIT
-  @tiptap/extension-horizontal-rule 3.32.0 - MIT
-  @tiptap/extension-image 3.32.0 - MIT
-  @tiptap/extension-italic 3.32.0 - MIT
-  @tiptap/extension-link 3.32.0 - MIT
-  @tiptap/extension-list 3.32.0 - MIT
-  @tiptap/extension-paragraph 3.32.0 - MIT
-  @tiptap/extension-placeholder 3.32.0 - MIT
-  @tiptap/extension-strike 3.32.0 - MIT
-  @tiptap/extension-task-item 3.32.0 - MIT
-  @tiptap/extension-task-list 3.32.0 - MIT
-  @tiptap/extension-text 3.32.0 - MIT
-  @tiptap/extension-underline 3.32.0 - MIT
-  @tiptap/extensions 3.32.0 - MIT
-  @tiptap/react 3.32.0 - MIT
-  @tiptap/starter-kit 3.32.0 - MIT
-  @tiptap/suggestion 3.32.0 - MIT
+  @tauri-apps/plugin-opener 2.7.3 - MIT OR Apache-2.0
+  @tiptap/core 3.35.0 - MIT
+  @tiptap/extension-blockquote 3.35.0 - MIT
+  @tiptap/extension-bold 3.35.0 - MIT
+  @tiptap/extension-bubble-menu 3.35.0 - MIT
+  @tiptap/extension-code 3.35.0 - MIT
+  @tiptap/extension-code-block 3.35.0 - MIT
+  @tiptap/extension-code-block-lowlight 3.35.0 - MIT
+  @tiptap/extension-document 3.35.0 - MIT
+  @tiptap/extension-floating-menu 3.35.0 - MIT
+  @tiptap/extension-hard-break 3.35.0 - MIT
+  @tiptap/extension-heading 3.35.0 - MIT
+  @tiptap/extension-horizontal-rule 3.35.0 - MIT
+  @tiptap/extension-image 3.35.0 - MIT
+  @tiptap/extension-italic 3.35.0 - MIT
+  @tiptap/extension-link 3.35.0 - MIT
+  @tiptap/extension-list 3.35.0 - MIT
+  @tiptap/extension-paragraph 3.35.0 - MIT
+  @tiptap/extension-placeholder 3.35.0 - MIT
+  @tiptap/extension-strike 3.35.0 - MIT
+  @tiptap/extension-task-item 3.35.0 - MIT
+  @tiptap/extension-task-list 3.35.0 - MIT
+  @tiptap/extension-text 3.35.0 - MIT
+  @tiptap/extension-underline 3.35.0 - MIT
+  @tiptap/extensions 3.35.0 - MIT
+  @tiptap/react 3.35.0 - MIT
+  @tiptap/starter-kit 3.35.0 - MIT
+  @tiptap/suggestion 3.35.0 - MIT
   class-variance-authority 0.7.1 - Apache-2.0
   clsx 2.1.1 - MIT
   date-fns 4.4.0 - MIT
@@ -351,16 +341,16 @@ PART 1 - INVENTORY
   embla-carousel-react 8.6.0 - MIT
   embla-carousel-reactive-utils 8.6.0 - MIT
   fast-equals 5.4.1 - MIT
-  framer-motion 13.2.0 - MIT
+  framer-motion 14.14.0 - MIT
   highlight.js 11.12.0 - BSD-3-Clause
-  i18next 26.5.11 - MIT
-  immer 11.1.11 - MIT
+  i18next 27.2.7 - MIT
+  immer 11.2.10 - MIT
   linkifyjs 4.3.3 - MIT
   lowlight 3.3.0 - MIT
-  lucide-react 1.63.0 - ISC
-  motion 13.2.0 - MIT
-  motion-dom 13.2.0 - MIT
-  motion-utils 13.0.0 - MIT
+  lucide-react 1.79.0 - ISC
+  motion 14.14.0 - MIT
+  motion-dom 14.14.0 - MIT
+  motion-utils 14.7.0 - MIT
   orderedmap 2.1.1 - MIT
   prosemirror-commands 1.7.2 - MIT
   prosemirror-dropcursor 1.8.4 - MIT
@@ -376,16 +366,16 @@ PART 1 - INVENTORY
   react 19.3.1 - MIT
   react-day-picker 10.0.2 - MIT
   react-dom 19.3.1 - MIT
-  react-i18next 17.1.9 - MIT
+  react-i18next 18.0.3 - MIT
   react-redux 9.3.1 - MIT
-  react-router 8.5.1 - MIT
+  react-router 8.5.3 - MIT
   redux 5.0.1 - MIT
   redux-thunk 3.1.0 - MIT
   rope-sequence 1.3.4 - MIT
   scheduler 0.28.0 - MIT
   shadcn 4.23.0 - MIT
-  tailwind-merge 3.7.0 - MIT
-  tailwindcss 4.3.3 - MIT
+  tailwind-merge 3.7.1 - MIT
+  tailwindcss 4.3.5 - MIT
   tw-animate-css 1.4.0 - MIT
   use-sync-external-store 1.7.0 - MIT
   w3c-keyname 2.2.8 - MIT
@@ -455,71 +445,70 @@ Applies to the components below, each under its own copyright notice:
     Copyright (c) 2021-present Floating UI contributors
   @floating-ui/utils 0.2.12
     Copyright (c) 2021-present Floating UI contributors
-  @reduxjs/toolkit 2.13.0
+  @reduxjs/toolkit 2.15.0
     Copyright (c) 2018 Mark Erikson
-  @tauri-apps/api 2.12.4
+  @tauri-apps/api 2.12.5
     Copyright (c) 2017 - Present Tauri Apps Contributors
-    Copyright 2019-2025, The Tauri Programme in the Commons Conservancy
   @tauri-apps/plugin-dialog 2.8.4 (its package ships no licence file)
     Copyright 2019-2022, The Tauri Programme in the Commons Conservancy
-  @tauri-apps/plugin-opener 2.7.2 (its package ships no licence file)
+  @tauri-apps/plugin-opener 2.7.3 (its package ships no licence file)
     Copyright 2019-2022, The Tauri Programme in the Commons Conservancy
-  @tiptap/core 3.32.0
+  @tiptap/core 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extension-blockquote 3.32.0
+  @tiptap/extension-blockquote 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extension-bold 3.32.0
+  @tiptap/extension-bold 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extension-bubble-menu 3.32.0
+  @tiptap/extension-bubble-menu 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extension-code 3.32.0
+  @tiptap/extension-code 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extension-code-block 3.32.0
+  @tiptap/extension-code-block 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extension-code-block-lowlight 3.32.0
+  @tiptap/extension-code-block-lowlight 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extension-document 3.32.0
+  @tiptap/extension-document 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extension-floating-menu 3.32.0
+  @tiptap/extension-floating-menu 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extension-hard-break 3.32.0
+  @tiptap/extension-hard-break 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extension-heading 3.32.0
+  @tiptap/extension-heading 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extension-horizontal-rule 3.32.0
+  @tiptap/extension-horizontal-rule 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extension-image 3.32.0
+  @tiptap/extension-image 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extension-italic 3.32.0
+  @tiptap/extension-italic 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extension-link 3.32.0
+  @tiptap/extension-link 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extension-list 3.32.0
+  @tiptap/extension-list 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extension-paragraph 3.32.0
+  @tiptap/extension-paragraph 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extension-placeholder 3.32.0
+  @tiptap/extension-placeholder 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extension-strike 3.32.0
+  @tiptap/extension-strike 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extension-task-item 3.32.0
+  @tiptap/extension-task-item 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extension-task-list 3.32.0
+  @tiptap/extension-task-list 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extension-text 3.32.0
+  @tiptap/extension-text 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extension-underline 3.32.0
+  @tiptap/extension-underline 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/extensions 3.32.0
+  @tiptap/extensions 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/react 3.32.0
+  @tiptap/react 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/starter-kit 3.32.0
+  @tiptap/starter-kit 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  @tiptap/suggestion 3.32.0
+  @tiptap/suggestion 3.35.0
     Copyright (c) 2025, Tiptap GmbH
-  aead 0.5.2
-    Copyright (c) 2019 The RustCrypto Project Developers
+  aead 0.6.1
+    Copyright (c) 2019-2026 The RustCrypto Project Developers
     Copyright (c) 2019 MobileCoin, LLC
   aes 0.9.4
     Copyright (c) 2018-2024 The RustCrypto Project Developers
@@ -531,6 +520,8 @@ Applies to the components below, each under its own copyright notice:
     Copyright (c) 2017 The Tokio Authors
   base64 0.22.1
     Copyright (c) 2015 Alice Maz
+  base64 0.23.1
+    Copyright (c) 2025 Alice Maz, Marshall Pierce
   bit-set 0.8.0
     Copyright (c) 2023 The Rust Project Developers
   bit-vec 0.8.0
@@ -553,12 +544,10 @@ Applies to the components below, each under its own copyright notice:
     Copyright (c) 2017 Matthew D. Steele
   cfg-if 1.0.4
     Copyright (c) 2014 Alex Crichton
-  chacha20 0.9.1
-    Copyright (c) 2019-2023 The RustCrypto Project Developers
-  chacha20poly1305 0.10.1
-    Copyright (c) 2019 The RustCrypto Project Developers
-  cipher 0.4.4
-    Copyright (c) 2016-2020 RustCrypto Developers
+  chacha20 0.10.2
+    Copyright (c) 2019-2026 The RustCrypto Project Developers
+  chacha20poly1305 0.11.0
+    Copyright (c) 2019-2026 The RustCrypto Project Developers
   cipher 0.5.2
     Copyright (c) 2016-2025 RustCrypto Developers
   clsx 2.1.1
@@ -572,8 +561,6 @@ Applies to the components below, each under its own copyright notice:
     Copyright (c) 2014 Alex Crichton
   cpubits 0.1.1
     Copyright (c) 2023-2026 The RustCrypto Project Developers
-  cpufeatures 0.2.17
-    Copyright (c) 2020-2025 The RustCrypto Project Developers
   cpufeatures 0.3.1
     Copyright (c) 2020-2026 The RustCrypto Project Developers
   crc32fast 1.5.0
@@ -582,8 +569,6 @@ Applies to the components below, each under its own copyright notice:
     Copyright (c) 2019 The Crossbeam Project Developers
   crossbeam-utils 0.8.22
     Copyright (c) 2019 The Crossbeam Project Developers
-  crypto-common 0.1.7
-    Copyright (c) 2021 RustCrypto Developers
   crypto-common 0.2.2
     Copyright (c) 2021-2026 RustCrypto Developers
   ctutils 0.4.8
@@ -630,7 +615,7 @@ Applies to the components below, each under its own copyright notice:
     Copyright (c) 2017 Contributors
   form_urlencoded 1.2.2
     Copyright (c) 2013-2016 The rust-url developers
-  framer-motion 13.2.0
+  framer-motion 14.14.0
     Copyright (c) 2018 Framer B.V.
   futures-channel 0.3.32
     Copyright (c) 2016 Alex Crichton
@@ -650,11 +635,6 @@ Applies to the components below, each under its own copyright notice:
   futures-util 0.3.32
     Copyright (c) 2016 Alex Crichton
     Copyright (c) 2017 The Tokio Authors
-  generic-array 0.14.7
-    Copyright (c) 2015 Bartłomiej Kamiński
-  getrandom 0.2.17
-    Copyright (c) 2018-2024 The rust-random Project Developers
-    Copyright (c) 2014 The Rust Project Developers
   getrandom 0.3.4
     Copyright (c) 2018-2025 The rust-random Project Developers
     Copyright (c) 2014 The Rust Project Developers
@@ -692,13 +672,13 @@ Applies to the components below, each under its own copyright notice:
     Copyright (c) 2014-2026 Sean McArthur
   hyper-util 0.1.20
     Copyright (c) 2023-2025 Sean McArthur
-  i18next 26.5.11
+  i18next 27.2.7
     Copyright (c) 2011-present i18next
   idna 1.1.0
     Copyright (c) 2013-2025 The rust-url developers
   idna_adapter 1.2.2
     Copyright (c) The rust-url developers
-  immer 11.1.11
+  immer 11.2.10
     Copyright (c) 2017 Michel Weststrate
   indexmap 1.9.3
     Copyright (c) 2016--2017
@@ -706,9 +686,6 @@ Applies to the components below, each under its own copyright notice:
     Copyright (c) 2016--2017
   infer 0.22.0
     Copyright (c) 2019 Bojan
-  inout 0.1.4
-    Copyright (c) 2022 The RustCrypto Project Developers
-    Copyright (c) 2022 Artyom Pavlov
   inout 0.2.5
     Copyright (c) 2022-2025 The RustCrypto Project Developers
     Copyright (c) 2022 Artyom Pavlov
@@ -720,9 +697,9 @@ Applies to the components below, each under its own copyright notice:
     Copyright (c) 2022 Chance Dinkins
   keyboard-types 0.8.3
     Copyright (c) 2017 Pyfisch
-  libc 0.2.186
+  libc 0.2.191
     Copyright (c) The Rust Project Developers
-  libsqlite3-sys 0.39.1
+  libsqlite3-sys 0.40.0
     Copyright (c) 2014 The rusqlite developers
   linkifyjs 4.3.3
     Copyright (c) 2024 Nick Frasser
@@ -752,11 +729,11 @@ Applies to the components below, each under its own copyright notice:
     Copyright (c) 2017-2024 oyvindln
   mio 1.2.1
     Copyright (c) 2014 Carl Lerche and other MIO contributors
-  motion 13.2.0
+  motion 14.14.0
     Copyright (c) 2024 [Motion](https://motion.dev) B.V.
-  motion-dom 13.2.0
+  motion-dom 14.14.0
     Copyright (c) 2024 [Motion](https://motion.dev) B.V.
-  motion-utils 13.0.0
+  motion-utils 14.7.0
     Copyright (c) 2024 [Motion](https://motion.dev) B.V.
   muda 0.20.0
     Copyright (c) 2022-2022 Tauri Programme within The Commons Conservancy
@@ -767,8 +744,6 @@ Applies to the components below, each under its own copyright notice:
     Copyright (c) Jacob Pratt
   num-traits 0.2.19
     Copyright (c) 2014 The Rust Project Developers
-  opaque-debug 0.3.1
-    Copyright (c) 2018-2024 The RustCrypto Project Developers
   open 5.3.6
     Copyright © `2015` `Sebastian Thiel`
   orderedmap 2.1.1
@@ -788,8 +763,8 @@ Applies to the components below, each under its own copyright notice:
     Copyright (c) 2014-2022 Steven Fackler, Yuki Okushi
   plist 1.10.0
     Copyright (c) 2015 Edward Barnard
-  poly1305 0.8.0
-    Copyright (c) 2015-2019 RustCrypto Developers
+  poly1305 0.9.1
+    Copyright (c) 2015-2026 The RustCrypto Project Developers
   powerfmt 0.2.0
     Copyright (c) 2023 Jacob Pratt et al.
   precomputed-hash 0.1.1
@@ -818,9 +793,8 @@ Applies to the components below, each under its own copyright notice:
     Copyright (C) 2015-2017 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
   quick-xml 0.41.0
     Copyright (c) 2016 Johann Tuffe
-  rand_core 0.6.4
-    Copyright 2018 Developers of the Rand project
-    Copyright (c) 2014 The Rust Project Developers
+  rand_core 0.10.1
+    Copyright (c) 2018-2026 The Rand Project Developers
   raw-window-handle 0.6.2
     Copyright (c) 2019 Osspial
   react 19.3.1
@@ -829,11 +803,11 @@ Applies to the components below, each under its own copyright notice:
     Copyright (c) 2014-2026 Giampaolo Bellavite <io@gpbl.dev> and contributors
   react-dom 19.3.1
     Copyright (c) Meta Platforms, Inc. and affiliates.
-  react-i18next 17.1.9
+  react-i18next 18.0.3
     Copyright (c) 2015-present i18next
   react-redux 9.3.1
     Copyright (c) 2015-present Dan Abramov
-  react-router 8.5.1
+  react-router 8.5.3
     Copyright (c) React Training LLC 2015-2019
     Copyright (c) Remix Software Inc. 2020-2021
     Copyright (c) Shopify Inc. 2022-2023
@@ -847,13 +821,13 @@ Applies to the components below, each under its own copyright notice:
     Copyright (c) 2014 The Rust Project Developers
   regex-syntax 0.8.11
     Copyright (c) 2014 The Rust Project Developers
-  reqwest 0.13.4
+  reqwest 0.13.5
     Copyright (c) 2016-2026 Sean McArthur
   rfd 0.17.2
     Copyright (c) 2022 Bartłomiej Maryńczak
   rope-sequence 1.3.4
     Copyright (C) 2016 by Marijn Haverbeke <marijn@haverbeke.berlin>
-  rusqlite 0.41.1
+  rusqlite 0.43.0
     Copyright (c) 2014 The rusqlite developers
   same-file 1.0.6
     Copyright (c) 2017 Andrew Gallant
@@ -899,13 +873,13 @@ Applies to the components below, each under its own copyright notice:
     Copyright (c) 2017 Robert Grosse
   string_cache 0.9.0
     Copyright (c) 2012-2013 Mozilla Foundation
-  sysinfo 0.39.6
+  sysinfo 0.40.4
     Copyright (c) 2015 Guillaume Gomez
-  tailwind-merge 3.7.0
+  tailwind-merge 3.7.1
     Copyright (c) 2021 Dany Castillo
-  tailwindcss 4.3.3
+  tailwindcss 4.3.5
     Copyright (c) Tailwind Labs, Inc.
-  tauri 2.12.5
+  tauri 2.12.7
     Copyright (c) 2017 - Present Tauri Apps Contributors
   tauri-plugin-dialog 2.8.4
     Copyright (c) 2017 - Present Tauri Apps Contributors
@@ -913,14 +887,14 @@ Applies to the components below, each under its own copyright notice:
   tauri-plugin-fs 2.7.1
     Copyright (c) 2017 - Present Tauri Apps Contributors
     Copyright 2019-2022, The Tauri Programme in the Commons Conservancy
-  tauri-plugin-opener 2.7.2
+  tauri-plugin-opener 2.7.3
     Copyright (c) 2017 - Present Tauri Apps Contributors
     Copyright 2019-2022, The Tauri Programme in the Commons Conservancy
-  tauri-runtime 2.12.2
+  tauri-runtime 2.12.4
     Copyright (c) 2017 - Present Tauri Apps Contributors
-  tauri-runtime-wry 2.12.3
+  tauri-runtime-wry 2.12.5
     Copyright (c) 2017 - Present Tauri Apps Contributors
-  tauri-utils 2.10.2
+  tauri-utils 2.10.4
     Copyright (c) 2017 - Present Tauri Apps Contributors
   tendril 0.5.1
     Copyright (c) 2015 Keegan McAllister
@@ -968,8 +942,8 @@ Applies to the components below, each under its own copyright notice:
     Copyright (c) 2014-2026 Sean McArthur
   unicode-segmentation 1.13.3
     Copyright (c) 2015 The Rust Project Developers
-  universal-hash 0.5.1
-    Copyright (c) 2019-2020 RustCrypto Developers
+  universal-hash 0.6.1
+    Copyright (c) 2019-2025 RustCrypto Developers
   url 2.5.8
     Copyright (c) 2013-2025 The rust-url developers
   urlpattern 0.6.0
@@ -983,7 +957,7 @@ Applies to the components below, each under its own copyright notice:
     Copyright (c) 2018 Ashley Mannix, Christopher Armstrong, Dylan DPC, Hunar Roop Kahlon
   w3c-keyname 2.2.8
     Copyright (C) 2016 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
-  walkdir 2.5.0
+  walkdir 2.5.1
     Copyright (c) 2015 Andrew Gallant
   want 0.3.1
     Copyright (c) 2018-2019 Sean McArthur
@@ -1018,24 +992,18 @@ Applies to the components below, each under its own copyright notice:
     Copyright (c) Microsoft Corporation.
   windows-strings 0.5.1
     Copyright (c) Microsoft Corporation.
-  windows-sys 0.59.0
-    Copyright (c) Microsoft Corporation.
   windows-sys 0.61.2
-    Copyright (c) Microsoft Corporation.
-  windows-targets 0.52.6
     Copyright (c) Microsoft Corporation.
   windows-threading 0.2.1
     Copyright (c) Microsoft Corporation.
   windows-version 0.1.7
     Copyright (c) Microsoft Corporation.
-  windows_x86_64_msvc 0.52.6
-    Copyright (c) Microsoft Corporation.
   wry 0.57.1
     Copyright (c) 2020-2023 Ngo Iok Ui & Tauri Programme within The Commons Conservancy
     Copyright 2020-2023, The Tauri Programme in the Commons Conservancy
-  zeroize 1.9.1
+  zeroize 1.9.2
     Copyright (c) 2018-2026 The RustCrypto Project Developers
-  zip 9.1.3
+  zip 9.8.2
     Copyright (c) 2014 Mathijs van de Nes
 
   These publish the MIT License without a copyright line:
@@ -1106,7 +1074,7 @@ one is published:
   class-variance-authority 0.7.1
     Copyright 2022 Joe Bell
   dpi 0.1.2
-  lzma-rust2 0.23.0
+  lzma-rust2 0.25.0
   sync_wrapper 1.0.2
   tao 0.37.2
     Copyright 2021-2023, The Tauri Programme in the Commons Conservancy
@@ -3166,11 +3134,11 @@ party to this document and has no duty or obligation with respect to
 this CC0 or use of the Work.
 
 ------------------------------------------------------------------------------
-COPYRIGHT (rand_core 0.6.4)
+COPYRIGHT (rand_core 0.10.1)
 ------------------------------------------------------------------------------
 
 Applies to:
-  rand_core 0.6.4
+  rand_core 0.10.1
 
 Copyrights in the Rand project are retained by their contributors. No
 copyright assignment is required to contribute to the Rand project.
@@ -3181,9 +3149,6 @@ Except as otherwise noted (below and/or in individual files), Rand is
 licensed under the Apache License, Version 2.0 <LICENSE-APACHE> or
 <http://www.apache.org/licenses/LICENSE-2.0> or the MIT license
 <LICENSE-MIT> or <http://opensource.org/licenses/MIT>, at your option.
-
-The Rand project includes code from the Rust project
-published under these same licenses.
 
 ------------------------------------------------------------------------------
 COPYING (siphasher 1.0.3)
@@ -3199,43 +3164,6 @@ Licensed under the Apache License, Version 2.0 <LICENSE-APACHE or
 http://www.apache.org/licenses/LICENSE-2.0> or the MIT license
 <LICENSE-MIT or http://opensource.org/licenses/MIT>, at your
 option.
-
-------------------------------------------------------------------------------
-BSD-style License
-------------------------------------------------------------------------------
-
-Applies to:
-  subtle 2.6.1
-
-Copyright (c) 2016-2017 Isis Agora Lovecruft, Henry de Valence. All rights reserved.
-Copyright (c) 2016-2024 Isis Agora Lovecruft. All rights reserved.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are
-met:
-
-1. Redistributions of source code must retain the above copyright
-notice, this list of conditions and the following disclaimer.
-
-2. Redistributions in binary form must reproduce the above copyright
-notice, this list of conditions and the following disclaimer in the
-documentation and/or other materials provided with the distribution.
-
-3. Neither the name of the copyright holder nor the names of its
-contributors may be used to endorse or promote products derived from
-this software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
-IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
-TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
-PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
-TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
-PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
-LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
-NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
-SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE. 
 
 ------------------------------------------------------------------------------
 COPYRIGHT (unicode-segmentation 1.13.3)
@@ -3334,9 +3262,9 @@ BSD-style License
 ------------------------------------------------------------------------------
 
 Applies to:
-  zstd 0.14.3
-  zstd-safe 8.2.0
-  zstd-sys 2.1.2+zstd.1.5.7
+  zstd 0.14.5
+  zstd-safe 8.4.0
+  zstd-sys 2.2.0+zstd.1.6.0
 
 BSD 3-Clause License
 
@@ -3372,7 +3300,44 @@ BSD-style License
 ------------------------------------------------------------------------------
 
 Applies to:
-  zstd-sys 2.1.2+zstd.1.5.7
+  zstd-sys 2.2.0+zstd.1.6.0
+
+The decoders for legacy formats, in zstd/lib/legacy/, include code under the
+2-clause BSD license:
+
+BSD 2-Clause License
+
+Copyright (C) 2013-2016, Yann Collet.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+    * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+------------------------------------------------------------------------------
+BSD-style License
+------------------------------------------------------------------------------
+
+Applies to:
+  zstd-sys 2.2.0+zstd.1.6.0
 
 The auto-generated bindings are under the 3-clause BSD license:
 
@@ -3449,7 +3414,7 @@ ISC License
 ------------------------------------------------------------------------------
 
 Applies to:
-  lucide-react 1.63.0
+  lucide-react 1.79.0
 
 ISC License
 
