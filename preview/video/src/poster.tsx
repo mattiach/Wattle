@@ -57,17 +57,6 @@ export const Poster = () => (
           width: LOGO_WIDTH,
         }}
       />
-      <div
-        style={{
-          backgroundColor: colors.wattle,
-          borderRadius: "50%",
-          height: LOGO_HEIGHT * 0.25,
-          left: LOGO_WIDTH + LOGO_HEIGHT * 0.08,
-          position: "absolute",
-          top: LOGO_HEIGHT * 0.75 - (LOGO_HEIGHT * 0.25) / 2,
-          width: LOGO_HEIGHT * 0.25,
-        }}
-      />
     </div>
     <div
       style={{
