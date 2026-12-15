@@ -6,6 +6,7 @@ import { Opening } from "./scenes/opening";
 import { Pages } from "./scenes/pages";
 import { Privacy } from "./scenes/privacy";
 import { Sparks } from "./scenes/sparks";
+import { Poster } from "./poster";
 import { FPS, scenes, TOTAL_FRAMES } from "./timeline";
 import { Wattle } from "./wattle";
 
@@ -17,6 +18,12 @@ export const RemotionRoot = () => (
       component={Wattle}
       durationInFrames={TOTAL_FRAMES}
       id="Wattle"
+      {...size}
+    />
+    <Composition
+      component={Poster}
+      durationInFrames={1}
+      id="Poster"
       {...size}
     />
     {/* Each scene on its own, for working on one without scrubbing the film. */}

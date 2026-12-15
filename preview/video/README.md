@@ -1,8 +1,8 @@
 # Wattle promotional video
 
 A ~28 second, 1920×1080, 30 fps film made with [Remotion](https://remotion.dev).
-The output is `wattle.mp4` in this folder, plus `poster.png`, the frame the
-root README links to the film with.
+The output is `wattle.mp4` in this folder, plus `poster.png`, a dedicated
+thumbnail composition with the Wattle wordmark.
 
 From the repository root, one command installs this project's dependencies (on
 the first run only) and renders:
