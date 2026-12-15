@@ -300,7 +300,9 @@ pub(super) fn language_name(code: &str) -> &'static str {
 
 /// A language's name as it reads inside a field name: `simplified_chinese`.
 fn field_suffix(language: &str) -> String {
-    language_name(language).to_ascii_lowercase().replace(' ', "_")
+    language_name(language)
+        .to_ascii_lowercase()
+        .replace(' ', "_")
 }
 
 /// The single field a rewrite is allowed to come back in.
