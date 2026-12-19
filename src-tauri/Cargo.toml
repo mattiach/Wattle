@@ -27,7 +27,7 @@ rusqlite = { version = "0.43", features = ["bundled"] }
 mime_guess = "2"
 tauri-plugin-dialog = "2"
 zip = "9"
-walkdir = "2"
+walkdir = "3"
 # Loopback HTTP to a local Ollama and nothing else, so every default feature -
 # TLS above all - is turned off. `stream` is what lets a multi-gigabyte pull
 # report progress instead of arriving all at once.
