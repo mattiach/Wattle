@@ -97,13 +97,13 @@ export const SealedLetterCard = ({ browsing }: SealedLetterCardProps) => {
   return (
     <motion.div
       animate={arrivalAnimate}
-      className="group/letter mt-6 flex items-center gap-3"
+      className="group/letter mt-4 flex items-center gap-3"
       initial={arrivalInitial}
       transition={arrivalTransition}
     >
       <Mail className="text-memory size-4 shrink-0" />
       <Link
-        className="text-memory text-meta focus-visible:ring-ring/60 min-w-0 rounded-sm transition-opacity duration-150 outline-none hover:opacity-70 focus-visible:ring-2"
+        className="text-memory text-meta focus-visible:ring-ring hover:text-foreground min-w-0 rounded-sm py-1 transition-colors duration-150 outline-none focus-visible:ring-2"
         to={paths.letters.getHref()}
       >
         {t("letterWaitingLine", { date })}

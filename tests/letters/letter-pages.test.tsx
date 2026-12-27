@@ -64,7 +64,7 @@ describe("letter pages", () => {
       screen.getByText("letterDraftRow").closest("a")?.getAttribute("href")
     ).toBe("/app/letters/new");
     expect(
-      screen.getByRole("button", { name: "letterContinueDraft" })
+      screen.getByRole("link", { name: "letterContinueDraft" })
     ).toBeTruthy();
     expect(screen.getByText("letterOpensOnDate").closest("a")).toBeNull();
   });
@@ -78,7 +78,7 @@ describe("letter pages", () => {
     );
 
     expect(await screen.findByText("lettersEmptyTitle")).toBeTruthy();
-    expect(screen.getByRole("button", { name: "letterWrite" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "letterWrite" })).toBeTruthy();
   });
 
   it("opens a letter and renders its stored words read-only", async () => {

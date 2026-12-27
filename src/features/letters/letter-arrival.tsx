@@ -2,9 +2,8 @@ import { MailOpen } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
 
-import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { fromCalendarDate } from "@/lib/dates";
 import {
@@ -83,35 +82,36 @@ export const LetterArrival = ({ browsing }: LetterArrivalProps) => {
   return (
     <motion.section
       animate={arrivalAnimate}
-      className="mt-10 flex flex-col gap-3"
+      className="mt-6 flex flex-col gap-3"
       initial={arrivalInitial}
       transition={arrivalTransition}
     >
       {letters.map((letter) => (
+        // The blossom, thinned to a surface: the one block on this screen that
+        // is news, and so the only one that is coloured.
         <Card
-          className="bg-memory-surface flex items-center gap-4 p-5"
+          className="bg-primary/18 border-primary/45 flex items-center gap-4 px-5 py-4"
           key={letter.id}
         >
-          <MailOpen className="text-wattle-ink size-4 shrink-0" />
+          <MailOpen className="text-foreground size-5 shrink-0" />
           <div className="min-w-0">
-            <p className="text-body-sm text-foreground font-sans leading-snug">
+            <p className="font-heading text-section text-foreground font-semibold">
               {t("letterArrivedTitle")}
             </p>
-            <p className="text-memory text-meta mt-1 font-sans leading-snug">
+            <p className="caption text-foreground/80 mt-0.5">
               {t("letterWrittenAndLength", {
                 count: letter.wordCount,
                 date: written(letter),
               })}
             </p>
           </div>
-          <Button
+          <ButtonLink
             className="ml-auto shrink-0"
-            nativeButton={false}
-            render={<Link to={paths.letters.detail.getHref(letter.id)} />}
+            to={paths.letters.detail.getHref(letter.id)}
             variant="outline"
           >
             {t("letterOpenIt")}
-          </Button>
+          </ButtonLink>
         </Card>
       ))}
     </motion.section>

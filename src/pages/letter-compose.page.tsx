@@ -1,4 +1,4 @@
-import { Sparkles, X } from "lucide-react";
+import { Bot, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
@@ -82,7 +82,7 @@ const DirectionButton = ({
   return (
     <Button
       aria-pressed={chosen}
-      className={chosen ? "border-wattle text-wattle-ink" : ""}
+      className={chosen ? "border-wattle bg-wattle/10 text-wattle-ink" : ""}
       onClick={handleClick}
       size="sm"
       type="button"
@@ -354,8 +354,8 @@ export const LetterComposePage = () => {
           title={t("letterComposeTitle")}
         />
 
-        <PageIntro className="mt-8" delay={0.05} tourStepId="letter-directions">
-          <h2 className="eyebrow text-faint">{t("letterWhereToStart")}</h2>
+        <PageIntro className="mt-8" tourStepId="letter-directions">
+          <h2 className="section-title">{t("letterWhereToStart")}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {LETTER_PROMPTS.map((prompt) => (
               <DirectionButton
@@ -371,7 +371,7 @@ export const LetterComposePage = () => {
             writing, and it is gone when the direction changes. */}
           {question ? (
             <p className="text-body-sm text-foreground/90 mt-4 flex items-start gap-2 font-serif leading-relaxed italic">
-              <Sparkles className="text-assist-ink mt-1 size-4 shrink-0" />
+              <Bot className="text-assist-ink mt-1 size-4 shrink-0" />
               {question}
             </p>
           ) : null}
@@ -384,7 +384,7 @@ export const LetterComposePage = () => {
             arrives. Gone entirely once a model is chosen. */}
           {canAsk || warningSetAside ? null : (
             <Alert className="mt-4">
-              <Sparkles />
+              <Bot />
               <AlertTitle>{t("letterAiUnavailableTitle")}</AlertTitle>
               <AlertDescription>
                 {t("letterAiUnavailableBody")}
@@ -421,8 +421,8 @@ export const LetterComposePage = () => {
           />
         </div>
 
-        <PageIntro className="mt-6" delay={0.1} tourStepId="letter-seal">
-          <h2 className="eyebrow text-faint">{t("letterOpensOn")}</h2>
+        <PageIntro className="mt-6" tourStepId="letter-seal">
+          <h2 className="section-title">{t("letterOpensOn")}</h2>
           <div className="mt-3">
             <DurationPicker onChange={handleUnlockChange} value={unlockOn} />
           </div>

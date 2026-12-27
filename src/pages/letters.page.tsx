@@ -9,12 +9,19 @@ import { fromCalendarDate } from "@/lib/dates";
 import { EmptyState } from "@/components/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
 import { PageIntro } from "@/components/layout/page-intro";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import type { ReactNode } from "react";
 import type { LetterSummary } from "@/features/letters/interfaces/letters";
+
+/** A row that leads somewhere lights up whole, as an entry's does. */
+const LETTER_ROW_LINK =
+  "-mx-3 block rounded-lg px-3 outline-none transition-colors duration-150 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring";
+
+/** The same tinted surface the home screen announces it on. */
+const LETTER_ROW_ARRIVED =
+  "mx-0 mt-2.5 border border-primary/45 bg-primary/15 px-4 hover:bg-primary/25";
 
 /**
  * A sealed letter's row: a date, a length, and nothing else.
@@ -34,13 +41,13 @@ const WaitingRow = ({ letter }: { letter: LetterSummary }) => {
   }).format(fromCalendarDate(letter.unlockOn));
 
   return (
-    <Card className="bg-memory-surface flex items-center gap-4 p-5">
-      <Lock className="text-memory size-4 shrink-0" />
+    <div className="flex items-start gap-4 py-3">
+      <Lock className="text-memory mt-1 size-4 shrink-0" />
       <div className="min-w-0">
-        <p className="text-body-sm text-foreground font-sans leading-snug">
+        <p className="text-body-sm text-foreground font-medium">
           {t("letterOpensOnDate", { date })}
         </p>
-        <p className="text-memory text-meta mt-1">
+        <p className="caption">
           {t("letterWrittenAndLength", {
             count: letter.wordCount,
             date: new Intl.DateTimeFormat(i18n.language, {
@@ -51,7 +58,7 @@ const WaitingRow = ({ letter }: { letter: LetterSummary }) => {
           })}
         </p>
       </div>
-    </Card>
+    </div>
   );
 };
 
@@ -72,28 +79,23 @@ const ReadableRow = ({ arrived, letter }: ReadableRowProps) => {
 
   return (
     <Link
-      className="group block rounded-xl outline-none"
+      className={cn(LETTER_ROW_LINK, arrived && LETTER_ROW_ARRIVED)}
       to={paths.letters.detail.getHref(letter.id)}
     >
-      <Card
-        className={cn(
-          "ease-out-soft group-hover:border-border group-focus-visible:border-border group-focus-visible:ring-ring/60 flex items-center gap-4 p-5 transition-all duration-200 group-focus-visible:ring-2",
-          arrived ? "bg-memory-surface" : ""
-        )}
-      >
+      <div className="flex items-start gap-4 py-3">
         <MailOpen
           className={cn(
-            "size-4 shrink-0",
-            arrived ? "text-wattle-ink" : "text-memory"
+            "mt-1 size-4 shrink-0",
+            arrived ? "text-foreground" : "text-memory"
           )}
         />
         <div className="min-w-0">
-          <p className="text-body-sm text-foreground font-sans leading-snug">
+          <p className="text-body-sm text-foreground font-medium">
             {arrived
               ? t("letterHasArrived")
               : t("letterWrittenOn", { date: date(letter.writtenOn) })}
           </p>
-          <p className="text-memory text-meta mt-1">
+          <p className={cn("caption", arrived && "text-foreground/80")}>
             {arrived
               ? t("letterWrittenAndLength", {
                   count: letter.wordCount,
@@ -104,7 +106,7 @@ const ReadableRow = ({ arrived, letter }: ReadableRowProps) => {
                 })}
           </p>
         </div>
-      </Card>
+      </div>
     </Link>
   );
 };
@@ -119,9 +121,9 @@ const Section = ({
   /** Anchors a guided-tour step to a section that may not be here yet. */
   tourStepId?: string;
 }) => (
-  <section className="mt-10" data-tour-step-id={tourStepId}>
-    <h2 className="eyebrow text-faint mb-3">{title}</h2>
-    <ul className="flex flex-col gap-3">{children}</ul>
+  <section className="mt-12" data-tour-step-id={tourStepId}>
+    <h2 className="section-title mb-2">{title}</h2>
+    <ul className="[&>li+li]:border-hairline [&>li+li]:border-t">{children}</ul>
   </section>
 );
 
@@ -165,14 +167,14 @@ export const LettersPage = () => {
     <main className="max-w-column mx-auto w-full flex-1 px-6 pb-28">
       <PageHeader
         actions={
-          <Button
+          <ButtonLink
             data-tour-step-id="letters-write"
-            nativeButton={false}
-            render={<Link to={paths.letters.compose.getHref()} />}
+            size="lg"
+            to={paths.letters.compose.getHref()}
           >
             <PenLine />
             {draft ? t("letterContinueDraft") : t("letterWrite")}
-          </Button>
+          </ButtonLink>
         }
         description={t("lettersDescription")}
         title={t("letters")}
@@ -182,12 +184,12 @@ export const LettersPage = () => {
       {letters && all.length === 0 ? (
         <EmptyState
           body={t("lettersEmptyBody")}
-          className="mt-24"
+          className="mt-12"
           title={t("lettersEmptyTitle")}
         />
       ) : null}
 
-      <PageIntro delay={0.05}>
+      <PageIntro>
         {arrived.length > 0 ? (
           <Section title={t("letterArrivedHeading")}>
             {arrived.map((letter) => (
@@ -202,15 +204,15 @@ export const LettersPage = () => {
           <Section title={t("letterDraftHeading")}>
             <li>
               <Link
-                className="group block rounded-xl outline-none"
+                className={LETTER_ROW_LINK}
                 to={paths.letters.compose.getHref()}
               >
-                <Card className="ease-out-soft group-hover:border-border group-focus-visible:ring-ring/60 flex items-center gap-4 border-dashed p-5 transition-all duration-200 group-focus-visible:ring-2">
-                  <Mail className="text-muted-foreground size-4 shrink-0" />
-                  <p className="text-body-sm text-foreground font-sans leading-snug">
+                <div className="flex items-start gap-4 py-3">
+                  <Mail className="text-muted-foreground mt-1 size-4 shrink-0" />
+                  <p className="text-body-sm text-foreground font-medium">
                     {t("letterDraftRow", { count: draft.wordCount })}
                   </p>
-                </Card>
+                </div>
               </Link>
             </li>
           </Section>

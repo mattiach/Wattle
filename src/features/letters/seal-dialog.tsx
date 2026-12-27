@@ -164,7 +164,7 @@ export const SealDialog = ({
             </p>
             {/* Said plainly, because the alternative is letting someone believe
                 something about their own writing that is not true. */}
-            <p className="text-meta text-muted-foreground/80 leading-relaxed">
+            <p className="text-meta text-muted-foreground leading-relaxed">
               {t("letterSealHonesty")}
             </p>
             <label
