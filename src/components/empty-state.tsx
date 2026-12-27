@@ -24,12 +24,12 @@ export const EmptyState = ({
   className,
   title,
 }: EmptyStateProps) => (
-  <div className={cn("flex flex-col items-center text-center", className)}>
-    <p className="font-heading text-foreground/90 max-w-sm text-[1.35rem] leading-snug text-balance">
+  <div className={cn("flex flex-col items-start", className)}>
+    <p className="font-heading text-foreground text-title max-w-md font-semibold text-balance">
       {title}
     </p>
     {body ? (
-      <p className="text-meta text-muted-foreground mt-4 max-w-sm leading-relaxed text-balance">
+      <p className="text-body-sm text-muted-foreground mt-2 max-w-md text-pretty">
         {body}
       </p>
     ) : null}
