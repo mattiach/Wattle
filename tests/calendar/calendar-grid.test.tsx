@@ -3,6 +3,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { MonthGrid } from "../../src/features/calendar/month-grid";
 
+const LEAP_DAY = /February 29/u;
+const NEW_YEAR = /January 1$/u;
+
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ i18n: { language: "en" }, t: (key: string) => key }),
 }));
@@ -27,9 +30,13 @@ describe("month calendar grid", () => {
 
     expect(screen.getAllByRole("button")).toHaveLength(29);
     expect(
-      screen.getByRole("button", { name: "29" }).getAttribute("aria-pressed")
+      screen
+        .getByRole("button", { name: LEAP_DAY })
+        .getAttribute("aria-pressed")
     ).toBe("true");
-    const density = screen.getByRole("button", { name: "29" }).children.item(1);
+    const density = screen
+      .getByRole("button", { name: LEAP_DAY })
+      .children.item(1);
     expect(density?.children).toHaveLength(3);
     expect(container.querySelectorAll(".bg-wattle")).toHaveLength(2);
     expect(container.querySelectorAll(".bg-assist")).toHaveLength(1);
@@ -48,7 +55,7 @@ describe("month calendar grid", () => {
       />
     );
 
-    const [firstDay] = screen.getAllByRole("button", { name: "1" });
+    const [firstDay] = screen.getAllByRole("button", { name: NEW_YEAR });
     if (!firstDay) {
       throw new Error("January 1 is missing from the calendar");
     }

@@ -1,51 +1,59 @@
+import { dayLabel } from "@/features/calendar/functions/day-label";
+import { useDayNavigation } from "@/features/calendar/hooks/use-day-navigation";
 import { cn } from "@/lib/utils";
 import { daysInMonth, leadingBlanks, toCalendarDate } from "@/lib/dates";
 import { useTranslation } from "react-i18next";
 import type { DayTally } from "./month-grid";
 import { blankCells, EMPTY_TALLY } from "./month-grid";
 
+/** Nothing written: the faintest wash of ink, so it is a square and not a gap. */
+const EMPTY_FILL = "bg-foreground/7";
+
 /**
- * Density as saturation, the way the month view says it with dots: three
+ * Density as saturation, the way the month view says it with lines: three
  * entries reads as full in both, so a busy day looks the same either way.
  *
- * One colour at four alphas, empty square included. The empty square used to
- * be `--hairline`, which is a border colour: tuned so a 1px line is just
- * visible, it is far too heavy once it fills a whole cell, and in several
- * palettes it out-shouted the one-entry square and ran the ramp backwards.
- * Four alphas of one colour cannot do that whatever the palette.
+ * One colour at three alphas. `--primary` rather than `--wattle`, because this
+ * is a filled area and not a mark: the default palette's yellow has to be taken
+ * down to ochre to be legible as a two-pixel line, and does not here.
+ *
+ * The empty square is ink instead of a fourth alpha, so that a day with nothing
+ * on it is a different colour from a day with a little, not a paler version of
+ * the same one.
  */
 const DENSITY_FILLS = [
-  "bg-wattle/15",
-  "bg-wattle/30",
-  "bg-wattle/60",
-  "bg-wattle",
+  EMPTY_FILL,
+  "bg-primary/35",
+  "bg-primary/65",
+  "bg-primary",
 ];
 
 /**
- * The same four steps in the spark colour.
+ * The same three steps in the spark colour.
  *
  * A day holding both is painted as an entry day: entries are the longer
  * writing, and a square can only be one colour. The month view, where a day is
- * a row of dots rather than one square, is where both show at once.
+ * a row of lines rather than one square, is where both show at once.
  *
- * One colour at three alphas, matching the entry ramp, rather than the three
- * chart slots this used to reach for. `--chart-2/3/4` are categorical: nothing
- * orders them by lightness, so the ramp ran backwards in half the palettes -
- * a three-spark day came out paler than a one-spark day. `--assist` is the
- * second voice every theme defines, always the primary hue rotated, so the
- * steps climb wherever the palette lands.
+ * `--assist` is the second voice every theme defines, and never a chart slot:
+ * those are categorical, nothing orders them by lightness, and a ramp built out
+ * of them runs backwards wherever a palette happens to.
  */
-const SPARK_FILLS = [
-  "bg-assist/15",
-  "bg-assist/30",
-  "bg-assist/60",
-  "bg-assist",
-];
+const SPARK_FILLS = [EMPTY_FILL, "bg-assist/35", "bg-assist/65", "bg-assist"];
 
 const densityFill = (tally: DayTally) => {
   const total = tally.entries + tally.sparks;
   const fills = tally.entries > 0 ? DENSITY_FILLS : SPARK_FILLS;
   return fills[Math.min(total, fills.length - 1)];
+};
+
+/** Today's mark, in whichever ink can be seen on the square it stands in. */
+const todayMark = (tally: DayTally) => {
+  const total = tally.entries + tally.sparks;
+  if (total < 2) {
+    return "bg-foreground";
+  }
+  return tally.entries > 0 ? "bg-primary-foreground" : "bg-background";
 };
 
 interface YearGridProps {
@@ -70,10 +78,20 @@ export const YearGrid = ({
     month: "long",
   });
 
+  const navigationFor = useDayNavigation({
+    first: `${year}-01-01`,
+    last: `${year}-12-31`,
+    selected,
+    today,
+  });
+
   return (
     // Twelve small blocks rather than twelve wide ones: a year is read at a
     // glance, so the columns get denser instead of the squares getting bigger.
-    <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 sm:grid-cols-3 lg:grid-cols-4">
+    <div
+      className="grid grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))] gap-x-3 gap-y-6"
+      data-day-grid
+    >
       {Array.from({ length: 12 }, (_outer, month) => {
         const blanks = leadingBlanks(year, month);
         const dates = Array.from(
@@ -96,45 +114,60 @@ export const YearGrid = ({
             {/* The month's own total, so a year reads as a year and not just
                 as twelve blocks of squares. */}
             <div className="mb-1.5 flex items-baseline justify-between gap-2">
-              <h3 className="eyebrow text-faint">
+              <h3 className="text-meta text-foreground font-medium first-letter:uppercase">
                 {monthName.format(new Date(year, month, 1))}
               </h3>
               {total > 0 ? (
-                <span className="eyebrow text-faint tabular-nums">{total}</span>
+                <span className="caption tabular-nums">{total}</span>
               ) : null}
             </div>
-            {/* Fixed 1rem tracks: the block keeps its size whatever the
-                column it lands in, so the year never grows to fill the page. */}
-            <div className="grid grid-cols-[repeat(7,0.875rem)] gap-1">
+            {/* Fixed tracks: the block keeps its size whatever the column it
+                lands in, so the year never grows to fill the page. The track is
+                the target and the square is drawn inside it, so a day is 24px to
+                aim at without the squares closing up into a solid block. */}
+            <div className="-mx-0.75 grid grid-cols-[repeat(7,1.5rem)]">
               {blankCells(blanks, `year-${month}`).map((blankId) => (
                 <span key={blankId} />
               ))}
               {dates.map((date, dayOffset) => {
                 const tally = counts[date] ?? EMPTY_TALLY;
-                const count = tally.entries + tally.sparks;
                 const handleClick = () => {
                   onSelect(date);
                 };
                 return (
                   <button
-                    aria-label={`${dayName.format(new Date(year, month, dayOffset + 1))}, ${t("entryCount", { count })}`}
-                    aria-pressed={selected === date}
-                    className={cn(
-                      "hover:ring-border focus-visible:ring-ring/60 flex aspect-square items-center justify-center rounded-sm transition-colors duration-150 outline-none hover:ring-1 focus-visible:ring-2",
-                      densityFill(tally),
-                      // Today is a marker inside the cell and selection is a
-                      // ring around it, so the two compose. They used to be two
-                      // rings writing the same custom properties, which meant
-                      // whichever the stylesheet ordered last simply won.
-                      selected === date && "ring-ring/60 ring-2"
+                    {...navigationFor(date)}
+                    aria-current={today === date ? "date" : undefined}
+                    aria-label={dayLabel(
+                      t,
+                      dayName.format(new Date(year, month, dayOffset + 1)),
+                      tally
                     )}
+                    aria-pressed={selected === date}
+                    className="group/day flex size-6 items-center justify-center outline-none"
                     key={date}
                     onClick={handleClick}
                     type="button"
                   >
-                    {today === date ? (
-                      <span className="bg-foreground/70 size-1 rounded-full" />
-                    ) : null}
+                    <span
+                      className={cn(
+                        "group-hover/day:ring-input group-focus-visible/day:ring-ring flex size-4.5 items-center justify-center rounded-sm transition-shadow duration-150 group-hover/day:ring-1 group-focus-visible/day:ring-2",
+                        densityFill(tally),
+                        // Today is a marker inside the cell and selection is a
+                        // ring around it, so the two compose.
+                        selected === date &&
+                          "ring-foreground group-hover/day:ring-foreground ring-2 group-hover/day:ring-2"
+                      )}
+                    >
+                      {today === date ? (
+                        <span
+                          className={cn(
+                            "size-1.5 rounded-full",
+                            todayMark(tally)
+                          )}
+                        />
+                      ) : null}
+                    </span>
                   </button>
                 );
               })}
