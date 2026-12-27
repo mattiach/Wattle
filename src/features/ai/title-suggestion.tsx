@@ -1,6 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import type { JSONContent } from "@tiptap/core";
-import { Sparkles } from "lucide-react";
+import { Bot } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -127,13 +127,13 @@ export const TitleSuggestion = ({
               type="button"
               variant="ghost"
             >
-              <Sparkles />
+              <Bot />
               {working ? t("aiRewriting") : t("suggestTitle")}
             </Button>
           ) : (
             // Marked as coming from assistance, and set in the interface
             // font, so it never reads as something already written.
-            <div className="border-assist/30 bg-assist/5 flex flex-wrap items-center gap-2 rounded-md border border-dashed px-3 py-2">
+            <div className="border-assist/30 bg-assist/5 flex flex-wrap items-center gap-2 rounded-lg border px-3 py-2">
               <span className="text-foreground min-w-0 flex-1 font-sans text-sm">
                 {suggestion}
               </span>
