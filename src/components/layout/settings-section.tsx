@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
 
-import { Card } from "@/components/ui/card";
-
 interface SettingsSectionProps {
   children: ReactNode;
   description?: string;
@@ -11,8 +9,12 @@ interface SettingsSectionProps {
 }
 
 /**
- * A titled block of settings rows: a heading, a line saying why, and the card
- * the rows stand in.
+ * A titled block of settings rows: a heading, a line saying why, and one sheet
+ * holding the rows.
+ *
+ * One sheet for the whole group, so a long page of decisions reads as a handful
+ * of things rather than as thirty lines. Nothing inside it may draw a frame of
+ * its own: rows are told apart by a hairline and that is all.
  *
  * Shared by the settings page and the AI page rather than written twice. The
  * two screens are the same kind of screen - a column of decisions, read down
@@ -26,14 +28,14 @@ export const SettingsSection = ({
   title,
 }: SettingsSectionProps) => (
   <section data-tour-step-id={tourStepId}>
-    <h2 className="font-heading text-foreground text-[1.05rem] leading-none font-medium">
-      {title}
-    </h2>
+    <h2 className="section-title">{title}</h2>
     {description ? (
-      <p className="text-muted-foreground mt-1.5 text-xs leading-snug">
+      <p className="text-body-sm text-muted-foreground mt-0.5 max-w-prose text-pretty">
         {description}
       </p>
     ) : null}
-    <Card className="divide-hairline mt-3 divide-y">{children}</Card>
+    <div className="divide-hairline border-border bg-card mt-3.5 divide-y rounded-xl border px-5">
+      {children}
+    </div>
   </section>
 );

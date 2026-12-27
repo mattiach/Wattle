@@ -1,15 +1,17 @@
+import { Radio } from "@base-ui/react/radio";
+import { RadioGroup } from "@base-ui/react/radio-group";
 import { invoke } from "@tauri-apps/api/core";
 import { open } from "@tauri-apps/plugin-dialog";
 import { Info } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { PageHeader } from "@/components/layout/page-header";
 import { PageIntro } from "@/components/layout/page-intro";
 import { SettingsSection } from "@/components/layout/settings-section";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import {
   Dialog,
   DialogClose,
@@ -22,6 +24,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Segmented } from "@/components/ui/segmented";
+import { Switch } from "@/components/ui/switch";
 import {
   Tooltip,
   TooltipContent,
@@ -34,13 +37,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuFieldTrigger,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-} from "@/components/ui/dropdown-menu";
 import { AiPanel } from "@/features/ai/ai-panel";
 import { EditorScaleField } from "@/features/editor/editor-scale-field";
 import { exportJournal } from "@/features/entries/functions/export";
@@ -75,22 +71,20 @@ import { paths } from "@/routing/paths";
 import { knownPalette, PALETTES, provisionalName } from "@/theme/palettes";
 import { useTheme } from "@/theme/theme-provider";
 
-/** A boolean, spelled as a choice so it matches the other settings controls. */
-type ToggleChoice = "on" | "off";
-
 /**
- * Every control in this page is the same box, so the column lines up.
+ * Every control in this page that holds a word is the same box, so the column
+ * lines up. A switch holds none, and sits against the same right edge.
  *
  * Not just the pickers: a row of buttons each as wide as its own label made
  * the right edge of the page a ragged line, and a settings page is read down
- * that edge. Buttons take `size="lg"` alongside it, which is the 36px the
- * pickers and the name field already stand at.
+ * that edge. A button at its default size is the 36px the pickers and the name
+ * field already stand at.
  */
 const CONTROL_WIDTH = "w-44";
 
 /**
  * The segmented control, stretched into the same box: the group fills the
- * width and its two halves split it, rather than shrinking to "On"/"Off".
+ * width and its two halves split it, rather than shrinking to their labels.
  *
  * `p-1` rather than a height: the padding is on the group itself, so
  * `tailwind-merge` resolves it against the component's own `p-0.5` and the
@@ -117,8 +111,10 @@ const SettingsHint = ({ hint, label }: { hint: string; label: string }) => (
     <TooltipTrigger
       render={
         <button
-          aria-label={label}
-          className="text-faint hover:text-foreground focus-visible:ring-ring/60 rounded-full duration-150 outline-none focus-visible:ring-2"
+          // The explanation itself, not only what it explains: a tooltip is
+          // drawn, and whoever cannot see it would be left with the label.
+          aria-label={`${label}: ${hint}`}
+          className="text-muted-foreground/80 group-hover/setting:text-muted-foreground hover:text-foreground focus-visible:ring-ring relative rounded-full transition-colors duration-150 outline-none after:absolute after:-inset-2 focus-visible:ring-2"
           type="button"
         />
       }
@@ -130,88 +126,93 @@ const SettingsHint = ({ hint, label }: { hint: string; label: string }) => (
 );
 
 /**
- * A palette, as itself.
+ * A palette, as itself: a scrap of its page with its own letters on it.
  *
- * The dots carry `data-wattle-palette` and paint with the ordinary utilities,
- * so they are coloured by the very rule the application uses rather than by a
- * copy of the values - a preview here cannot drift from the result. It is also
- * why the blocks in `globals.css` are not `:root`-scoped.
+ * The scrap carries `data-wattle-palette` and paints with the ordinary
+ * utilities, so it is coloured, lettered *and cornered* by the very rule the
+ * application uses rather than by a copy of the values - a preview here cannot
+ * drift from the result. It is also why the blocks in `globals.css` are not
+ * `:root`-scoped.
  *
- * Four dots, in the order the eye meets them on a page: the paper, a card on
- * it, the ink, and the accent.
+ * Paper, ink, typeface, corners, the action and the mark: everything a theme
+ * decides.
  */
-const PALETTE_TONES = [
-  "bg-background",
-  "bg-card",
-  "bg-foreground",
-  "bg-wattle",
-];
+const PaletteTile = ({ palette }: { palette: Settings["palette"] }) => {
+  const { t } = useTranslation();
 
-const PaletteDots = ({ palette }: { palette: Settings["palette"] }) => (
-  <span
-    className="flex shrink-0 items-center -space-x-1"
-    data-wattle-palette={palette}
-  >
-    {PALETTE_TONES.map((tone) => (
-      <span
-        className={cn("ring-foreground/15 size-3.5 rounded-full ring-1", tone)}
-        key={tone}
-      />
-    ))}
-  </span>
-);
+  return (
+    <Radio.Root
+      className="group outline-none"
+      nativeButton
+      render={<button type="button" />}
+      value={palette}
+    >
+      <span className="group-focus-visible:ring-ring group-data-checked:ring-foreground group-hover:not-group-data-checked:ring-input block rounded-[calc(var(--radius-lg)+0.25rem)] p-1 ring-1 ring-transparent transition-shadow duration-150 group-focus-visible:ring-2 group-data-checked:ring-2">
+        <span
+          aria-hidden="true"
+          className="border-border bg-background text-foreground flex h-22 flex-col justify-between overflow-hidden rounded-lg border text-left"
+          data-wattle-palette={palette}
+        >
+          <span className="px-3 pt-3 font-serif text-[1.75rem] leading-none font-semibold">
+            Aa
+          </span>
+          {/* The strip along the foot of a paint card: the action, the mark,
+              the ink and the second surface, in the proportions the screens
+              spend them in. */}
+          <span className="flex h-5">
+            <span className="bg-primary flex-4" />
+            <span className="bg-wattle flex-2" />
+            <span className="bg-foreground flex-1" />
+            <span className="bg-muted flex-3" />
+          </span>
+        </span>
+      </span>
+      <span className="text-muted-foreground group-hover:text-foreground group-data-checked:text-foreground mt-1 block truncate px-1.5 text-left text-sm transition-colors duration-150 group-data-checked:font-medium">
+        {t(`paletteName.${palette}`, {
+          defaultValue: provisionalName(palette),
+        })}
+      </span>
+    </Radio.Root>
+  );
+};
 
 interface PalettePickerProps {
   onChange: (palette: Settings["palette"]) => void;
   value: Settings["palette"];
 }
 
-/** A menu rather than a row of swatches: each theme is named as well as shown. */
+/**
+ * Every theme at once, named and shown. Choosing one by eye is comparing them,
+ * and a menu that closes on every choice makes that a feat of memory.
+ */
 const PalettePicker = ({ onChange, value }: PalettePickerProps) => {
   const { t } = useTranslation();
-  // A name in the database that no longer answers to anything is not the
-  // picker's to display: the stylesheet already falls back to the default, and
-  // this is what makes the control agree with the screen.
-  const chosen = knownPalette(value);
 
   const handleValueChange = (next: unknown) => {
     onChange(next as Settings["palette"]);
   };
 
   return (
-    <DropdownMenu>
-      <DropdownMenuFieldTrigger className={CONTROL_WIDTH} size="sm">
-        <span className="flex min-w-0 items-center gap-2">
-          <PaletteDots palette={chosen} />
-          <span className="truncate">
-            {t(`paletteName.${chosen}`, {
-              defaultValue: provisionalName(chosen),
-            })}
-          </span>
-        </span>
-      </DropdownMenuFieldTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuRadioGroup
-          onValueChange={handleValueChange}
-          value={chosen}
-        >
-          {PALETTES.map((palette) => (
-            <DropdownMenuRadioItem key={palette} value={palette}>
-              <PaletteDots palette={palette} />
-              {t(`paletteName.${palette}`, {
-                defaultValue: provisionalName(palette),
-              })}
-            </DropdownMenuRadioItem>
-          ))}
-        </DropdownMenuRadioGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <RadioGroup
+      aria-label={t("palette")}
+      className="grid grid-cols-2 gap-x-2 gap-y-3 sm:grid-cols-4"
+      onValueChange={handleValueChange}
+      // A name in the database that no longer answers to anything is not the
+      // picker's to display: the stylesheet already falls back to the default,
+      // and this is what makes the control agree with the screen.
+      value={knownPalette(value)}
+    >
+      {PALETTES.map((palette) => (
+        <PaletteTile key={palette} palette={palette} />
+      ))}
+    </RadioGroup>
   );
 };
 
-interface SettingsRowProps {
-  control: ReactNode;
+interface SettingsLabelProps {
   description?: string;
+  /** Lets the control beside it point back at the line under its name. */
+  descriptionId?: string;
   /** Replaces the description while the value is not acceptable. */
   error?: string;
   /** Extra explanation, shown behind an info control rather than inline. */
@@ -219,30 +220,43 @@ interface SettingsRowProps {
   label: string;
 }
 
-const SettingsRow = ({
-  control,
+/** What a setting is called and what it does, wherever its control sits. */
+const SettingsLabel = ({
   description,
+  descriptionId,
   error,
   hint,
   label,
-}: SettingsRowProps) => (
-  <div className="flex items-center justify-between gap-6 px-5 py-4">
-    <div className="min-w-0">
-      <div className="flex items-center gap-1.5">
-        <p className="text-body-sm text-foreground leading-tight">{label}</p>
-        {hint ? <SettingsHint hint={hint} label={label} /> : null}
-      </div>
-      {error || description ? (
-        <p
-          className={cn(
-            "mt-1 text-sm leading-snug",
-            error ? "text-destructive" : "text-muted-foreground"
-          )}
-        >
-          {error ?? description}
-        </p>
-      ) : null}
+}: SettingsLabelProps) => (
+  <div className="min-w-0">
+    <div className="flex items-center gap-1.5">
+      <p className="text-body-sm text-foreground leading-tight font-medium">
+        {label}
+      </p>
+      {hint ? <SettingsHint hint={hint} label={label} /> : null}
     </div>
+    {error || description ? (
+      <p
+        aria-live="polite"
+        className={cn(
+          "mt-1 text-sm leading-snug text-pretty wrap-break-word",
+          error ? "text-destructive" : "text-muted-foreground"
+        )}
+        id={descriptionId}
+      >
+        {error ?? description}
+      </p>
+    ) : null}
+  </div>
+);
+
+interface SettingsRowProps extends SettingsLabelProps {
+  control: ReactNode;
+}
+
+const SettingsRow = ({ control, ...label }: SettingsRowProps) => (
+  <div className="group/setting flex items-center justify-between gap-6 py-4">
+    <SettingsLabel {...label} />
     <div className="shrink-0">{control}</div>
   </div>
 );
@@ -325,7 +339,6 @@ const NewProfileDialog = ({
           <Button
             className={CONTROL_WIDTH}
             disabled={disabled}
-            size="lg"
             type="button"
             variant="destructive"
           />
@@ -391,7 +404,11 @@ const NewProfileDialog = ({
               {t("newProfileContinueAnyway")}
             </Button>
           ) : (
-            <Button onClick={handleConfirm} type="button" variant="destructive">
+            <Button
+              onClick={handleConfirm}
+              type="button"
+              variant="destructiveFill"
+            >
               {t("newProfileConfirmAction")}
             </Button>
           )}
@@ -449,20 +466,20 @@ export const SettingsPage = () => {
     dispatch(saveSettingsThunk());
   };
 
-  const handleEntryLockChange = (value: ToggleChoice) => {
-    dispatch(setEntryLock(value === "on"));
+  const handleEntryLockChange = (value: boolean) => {
+    dispatch(setEntryLock(value));
     dispatch(saveSettingsThunk());
   };
 
-  const handleOnThisDayChange = (value: ToggleChoice) => {
-    dispatch(setOnThisDay(value === "on"));
+  const handleOnThisDayChange = (value: boolean) => {
+    dispatch(setOnThisDay(value));
     dispatch(saveSettingsThunk());
   };
 
   // Its own switch, deliberately: turning off memories must not silence the
   // echo, and turning off the echo must not silence memories.
-  const handleSparkEchoChange = (value: ToggleChoice) => {
-    dispatch(setSparkEcho(value === "on"));
+  const handleSparkEchoChange = (value: boolean) => {
+    dispatch(setSparkEcho(value));
     dispatch(saveSettingsThunk());
   };
 
@@ -619,7 +636,7 @@ export const SettingsPage = () => {
     <main className="max-w-column mx-auto w-full flex-1 px-6 pb-28">
       <PageHeader description={t("settingsSubtitle")} title={t("settings")} />
 
-      <PageIntro className="mt-8 flex flex-col gap-10" delay={0.05}>
+      <PageIntro className="mt-9 flex flex-col gap-12">
         <SettingsSection
           title={t("profileSection")}
           tourStepId="settings-profile"
@@ -627,6 +644,7 @@ export const SettingsPage = () => {
           <SettingsRow
             control={
               <Input
+                aria-describedby="settings-name-description"
                 aria-invalid={Boolean(nameField.error)}
                 aria-label={t("name")}
                 className={cn("h-9", CONTROL_WIDTH)}
@@ -641,6 +659,7 @@ export const SettingsPage = () => {
               max: NAME_MAX_LENGTH,
               min: NAME_MIN_LENGTH,
             })}
+            descriptionId="settings-name-description"
             error={nameField.error}
             hint={t("nameHint")}
             label={t("name")}
@@ -654,17 +673,20 @@ export const SettingsPage = () => {
           {/* First in the section, and the reason the row under it is named
               what it is: this is the whole surface, that is which of its two
               faces you are reading. */}
-          <SettingsRow
-            control={
+          <div className="py-4">
+            <SettingsLabel
+              description={t("paletteDescription")}
+              hint={t("paletteHint")}
+              label={t("palette")}
+            />
+            <div className="-mx-1 mt-4">
               <PalettePicker onChange={handlePaletteChange} value={palette} />
-            }
-            description={t("paletteDescription")}
-            hint={t("paletteHint")}
-            label={t("palette")}
-          />
+            </div>
+          </div>
           <SettingsRow
             control={
               <Segmented<Settings["theme"]>
+                aria-label={t("theme")}
                 className={SEGMENTED_CONTROL}
                 onValueChange={setTheme}
                 options={[
@@ -685,7 +707,11 @@ export const SettingsPage = () => {
                 onValueChange={handleNavigationChange}
                 value={navigation}
               >
-                <SelectTrigger className={CONTROL_WIDTH} size="sm">
+                <SelectTrigger
+                  aria-label={`${t("navigation")}: ${navigationLabels[navigation]}`}
+                  className={CONTROL_WIDTH}
+                  size="sm"
+                >
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -713,7 +739,11 @@ export const SettingsPage = () => {
                 onValueChange={handleLayoutWidthChange}
                 value={layoutWidth}
               >
-                <SelectTrigger className={CONTROL_WIDTH} size="sm">
+                <SelectTrigger
+                  aria-label={`${t("layoutWidth")}: ${layoutWidthLabels[layoutWidth]}`}
+                  className={CONTROL_WIDTH}
+                  size="sm"
+                >
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -741,7 +771,11 @@ export const SettingsPage = () => {
                 onValueChange={handleLanguageChange}
                 value={language}
               >
-                <SelectTrigger className={CONTROL_WIDTH} size="sm">
+                <SelectTrigger
+                  aria-label={`${t("language")}: ${LANGUAGE_LABELS[language]}`}
+                  className={CONTROL_WIDTH}
+                  size="sm"
+                >
                   {/* Beside the value rather than inside it: `SelectValue`
                       renders a label from `items`, and a flag is not one. */}
                   <LanguageFlag code={language} />
@@ -775,17 +809,15 @@ export const SettingsPage = () => {
         >
           <SettingsRow
             control={
-              <Segmented<ToggleChoice>
-                className={SEGMENTED_CONTROL}
-                onValueChange={handleEntryLockChange}
-                options={[
-                  { label: t("on"), value: "on" },
-                  { label: t("off"), value: "off" },
-                ]}
-                value={entryLock ? "on" : "off"}
+              <Switch
+                aria-describedby="settings-entryLock-description"
+                aria-label={t("entryLock")}
+                checked={entryLock}
+                onCheckedChange={handleEntryLockChange}
               />
             }
             description={t("entryLockDescription")}
+            descriptionId="settings-entryLock-description"
             hint={t("entryLockHint")}
             label={t("entryLock")}
           />
@@ -803,15 +835,13 @@ export const SettingsPage = () => {
               the journal - the pages in it are one click from being back. */}
           <SettingsRow
             control={
-              <Button
+              <ButtonLink
                 className={CONTROL_WIDTH}
-                nativeButton={false}
-                render={<Link to={paths.settings.trash.getHref()} />}
-                size="lg"
+                to={paths.settings.trash.getHref()}
                 variant="outline"
               >
                 {t("trashAction")}
-              </Button>
+              </ButtonLink>
             }
             description={t("trashDescription")}
             hint={t("trashHint")}
@@ -837,33 +867,29 @@ export const SettingsPage = () => {
         >
           <SettingsRow
             control={
-              <Segmented<ToggleChoice>
-                className={SEGMENTED_CONTROL}
-                onValueChange={handleOnThisDayChange}
-                options={[
-                  { label: t("on"), value: "on" },
-                  { label: t("off"), value: "off" },
-                ]}
-                value={onThisDay ? "on" : "off"}
+              <Switch
+                aria-describedby="settings-onThisDay-description"
+                aria-label={t("onThisDay")}
+                checked={onThisDay}
+                onCheckedChange={handleOnThisDayChange}
               />
             }
             description={t("onThisDayDescription")}
+            descriptionId="settings-onThisDay-description"
             hint={t("onThisDayHint")}
             label={t("onThisDay")}
           />
           <SettingsRow
             control={
-              <Segmented<ToggleChoice>
-                className={SEGMENTED_CONTROL}
-                onValueChange={handleSparkEchoChange}
-                options={[
-                  { label: t("on"), value: "on" },
-                  { label: t("off"), value: "off" },
-                ]}
-                value={sparkEcho ? "on" : "off"}
+              <Switch
+                aria-describedby="settings-sparkEcho-description"
+                aria-label={t("sparkEchoSetting")}
+                checked={sparkEcho}
+                onCheckedChange={handleSparkEchoChange}
               />
             }
             description={t("sparkEchoDescription")}
+            descriptionId="settings-sparkEcho-description"
             hint={t("sparkEchoHint")}
             label={t("sparkEchoSetting")}
           />
@@ -890,7 +916,6 @@ export const SettingsPage = () => {
                 trigger={
                   <Button
                     className={CONTROL_WIDTH}
-                    size="lg"
                     type="button"
                     variant="outline"
                   />
@@ -908,7 +933,6 @@ export const SettingsPage = () => {
               <Button
                 className={CONTROL_WIDTH}
                 onClick={handleBackup}
-                size="lg"
                 type="button"
                 variant="outline"
               >
@@ -928,7 +952,6 @@ export const SettingsPage = () => {
                 className={CONTROL_WIDTH}
                 disabled={!hasEntries}
                 onClick={handleExportHtml}
-                size="lg"
                 type="button"
                 variant="outline"
               >
@@ -952,7 +975,6 @@ export const SettingsPage = () => {
                   <Button
                     className={CONTROL_WIDTH}
                     disabled={restoreStatus === "restoring"}
-                    size="lg"
                     type="button"
                     variant="outline"
                   />
@@ -990,7 +1012,6 @@ export const SettingsPage = () => {
                 trigger={
                   <Button
                     className={CONTROL_WIDTH}
-                    size="lg"
                     type="button"
                     variant="outline"
                   />
@@ -1010,7 +1031,6 @@ export const SettingsPage = () => {
               <Button
                 className={CONTROL_WIDTH}
                 onClick={handleReplayTours}
-                size="lg"
                 type="button"
                 variant="outline"
               >
