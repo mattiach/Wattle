@@ -1,11 +1,10 @@
 import { SquarePen, Trash2 } from "lucide-react";
-import { useCallback } from "react";
+import { useCallback, useId } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { ConfirmDialog } from "@/components/confirm-dialog";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { fromCalendarDate } from "@/lib/dates";
 import type { EntrySummary } from "@/redux/slices/entries/entries.types";
 import { paths } from "@/routing/paths";
@@ -18,9 +17,10 @@ interface SparkCardProps {
 /**
  * A spark as it is read back: a fragment, not a miniature entry.
  *
- * No title row, because a spark has no title. The rail down the leading edge
- * is the identity marker - the same one a spark carries in search results and
- * in a calendar day - and the whole card opens the spark's own page.
+ * No title row, because a spark has no title, and no frame, because one line
+ * does not need a box to hold it: the words in the slanted hand every spark is
+ * read back in, and under them the day they were caught. The whole of it opens
+ * the spark's own page, and lights up whole to say so.
  *
  * The lock that used to sit on past sparks is gone. It implied an immutability
  * nothing in the database enforced, and it sat beside an Edit button, which is
@@ -28,6 +28,7 @@ interface SparkCardProps {
  */
 export const SparkCard = ({ onDelete, spark }: SparkCardProps) => {
   const { i18n, t } = useTranslation();
+  const textId = useId();
 
   const handleConfirmDelete = useCallback(() => {
     onDelete(spark);
@@ -39,35 +40,36 @@ export const SparkCard = ({ onDelete, spark }: SparkCardProps) => {
   // surface needs - a plain `li` in the archive, an animated one on the sparks
   // page - without this component knowing about either.
   return (
-    <div className="group/row relative">
+    <div className="group/row relative h-full">
       <Link
-        className="group block rounded-xl outline-none"
+        className="hover:bg-muted focus-visible:ring-ring -mx-3 block h-full rounded-lg px-3 py-3.5 transition-colors duration-150 outline-none focus-visible:ring-2"
         to={paths.sparks.detail.getHref(spark.id)}
       >
-        <Card className="spark-rail ease-out-soft group-hover:border-border group-hover:shadow-raise group-focus-visible:border-border group-focus-visible:ring-ring/60 flex h-full flex-col rounded-l-sm p-5 pl-4 transition-all duration-200 group-focus-visible:ring-2">
-          <p className="eyebrow text-faint">
-            {new Intl.DateTimeFormat(i18n.language, {
-              day: "numeric",
-              month: "short",
-            }).format(fromCalendarDate(spark.entryDate))}
-          </p>
-          <p className="text-body-sm text-foreground/90 mt-2.5 flex-1 pr-16 font-serif leading-relaxed italic">
-            {spark.preview}
-          </p>
-        </Card>
+        <p
+          className="text-body text-foreground font-serif leading-relaxed text-pretty italic"
+          id={textId}
+        >
+          {spark.preview}
+        </p>
+        <p className="caption mt-1">
+          {new Intl.DateTimeFormat(i18n.language, {
+            day: "numeric",
+            month: "short",
+          }).format(fromCalendarDate(spark.entryDate))}
+        </p>
       </Link>
 
-      <div className="ease-out-soft absolute top-3 right-3 flex items-center gap-0.5 opacity-0 transition-opacity duration-200 group-focus-within/row:opacity-100 group-hover/row:opacity-100 focus-within:opacity-100">
-        <Button
+      <div className="ease-out-soft absolute right-0 bottom-2 flex items-center gap-0.5 opacity-0 transition-opacity duration-200 group-focus-within/row:opacity-100 group-hover/row:opacity-100 focus-within:opacity-100">
+        <ButtonLink
+          aria-describedby={textId}
           aria-label={t("edit")}
           className="text-muted-foreground"
-          nativeButton={false}
-          render={<Link to={paths.sparks.detail.getHref(spark.id, true)} />}
           size="icon-sm"
+          to={paths.sparks.detail.getHref(spark.id, true)}
           variant="ghost"
         >
           <SquarePen />
-        </Button>
+        </ButtonLink>
         <ConfirmDialog
           confirmLabel={t("delete")}
           description={t("deleteSparkConfirm")}
@@ -75,6 +77,7 @@ export const SparkCard = ({ onDelete, spark }: SparkCardProps) => {
           title={t("deleteSpark")}
           trigger={
             <Button
+              aria-describedby={textId}
               aria-label={t("deleteSpark")}
               className="text-muted-foreground hover:text-destructive"
               size="icon-sm"

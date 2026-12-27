@@ -114,7 +114,7 @@ export const SparkComposer = ({
         rows={1}
         value={text}
       />
-      <div className="border-hairline mt-4 flex items-center justify-between gap-3 border-t pt-3">
+      <div className="border-hairline mt-3 flex items-center justify-between gap-3 border-t pt-3">
         <p className="text-faint text-meta tabular-nums">
           {showCounter ? (
             <span aria-live="polite">
@@ -183,7 +183,7 @@ export const SparkCapture = ({ className, onSaved }: SparkCaptureProps) => {
 
   return (
     <Card className={cn("p-5", className)}>
-      <p className="eyebrow text-faint">
+      <p className="caption">
         {new Intl.DateTimeFormat(i18n.language, {
           day: "numeric",
           month: "long",

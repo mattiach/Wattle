@@ -1,9 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
-import { ArrowRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
 
 import { EmptyState } from "@/components/empty-state";
 import { PageIntro } from "@/components/layout/page-intro";
@@ -11,7 +9,7 @@ import { SparkCard } from "@/features/sparks/spark-card";
 import { SparkCapture } from "@/features/sparks/spark-composer";
 import { SparkEcho } from "@/features/sparks/spark-echo";
 import { SparkPageHeader } from "@/features/sparks/spark-page-header";
-import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 import { todayCalendarDate } from "@/lib/dates";
 import { springTransition } from "@/lib/motion";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
@@ -87,39 +85,38 @@ export const SparksPage = () => {
       />
 
       {/* Today's sheet, the same one the archive carries. */}
-      <PageIntro delay={0.05}>
+      <PageIntro>
         <SparkCapture className="mt-8" onSaved={refresh} />
       </PageIntro>
 
       {/* The last handful, and a way through to all of them. Browsing month by
           month made the reader navigate before they could read anything. */}
-      <PageIntro className="mt-12" delay={0.1}>
+      <PageIntro className="mt-12">
         <section>
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <h2 className="eyebrow text-faint">{t("pastSparks")}</h2>
-            <Button
-              className="text-muted-foreground"
+          <div className="mb-2 flex items-center justify-between gap-3">
+            <h2 className="section-title">{t("pastSparks")}</h2>
+            <ButtonLink
+              className="text-muted-foreground -mr-3"
               data-tour-step-id="sparks-archive"
-              nativeButton={false}
-              render={<Link to={paths.sparks.all.getHref()} />}
               size="sm"
+              to={paths.sparks.all.getHref()}
               variant="ghost"
             >
               {t("allSparks")}
-              <ArrowRight />
-            </Button>
+            </ButtonLink>
           </div>
           {sparks.length > 0 ? (
             // Six items at most, so the layout animation stays cheap - the
             // archive deliberately does not do this.
             <ul
-              className="grid gap-3 sm:grid-cols-2"
+              className="grid gap-x-10 sm:grid-cols-2"
               data-tour-step-id="sparks-recent"
             >
               <AnimatePresence initial={false}>
                 {sparks.map((spark) => (
                   <motion.li
                     animate={listItemAnimate}
+                    className="border-hairline border-t py-1"
                     exit={listItemExit}
                     initial={listItemInitial}
                     key={spark.id}
@@ -137,7 +134,7 @@ export const SparksPage = () => {
             // rather than as a page waiting to be written on.
             <EmptyState
               body={t("emptySparksBody")}
-              className="mt-16"
+              className="mt-8"
               title={t("emptySparksTitle")}
             />
           )}
