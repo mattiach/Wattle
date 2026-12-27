@@ -10,10 +10,14 @@ import {
   LockOpen,
   Trash2,
 } from "lucide-react";
-import type { ChangeEvent, KeyboardEvent as ReactKeyboardEvent } from "react";
+import type {
+  ChangeEvent,
+  KeyboardEvent as ReactKeyboardEvent,
+  ReactNode,
+} from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useLocation, useNavigate, useParams } from "react-router";
+import { useLocation, useNavigate, useParams } from "react-router";
 
 import { TitleSuggestion } from "@/features/ai/title-suggestion";
 import { useAttachments } from "@/hooks/use-attachments";
@@ -21,7 +25,7 @@ import { ConfirmDialog } from "@/components/confirm-dialog";
 import { DateField } from "@/components/date-field";
 import { indexEntry } from "@/features/ai/functions/memories";
 import { exportEntry } from "@/features/entries/functions/export";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import type { EditorHandle } from "@/features/editor/editor";
 import { Editor } from "@/features/editor/editor";
 import { EditorScalePopover } from "@/features/editor/editor-scale-popover";
@@ -36,6 +40,7 @@ import {
   removeEntry,
   saveEntry,
 } from "@/redux/slices/entries/entries.slice";
+import { usePageTitle } from "@/hooks/use-page-title";
 import { paths } from "@/routing/paths";
 
 interface AdjacentEntries {
@@ -52,6 +57,38 @@ const ATTACHMENT_DIALOG_FILTERS: Partial<
   },
   video: { extensions: ["mp4", "webm", "mov", "avi", "mkv"], name: "Video" },
 };
+
+/**
+ * One step through the journal in time.
+ *
+ * A link while there is somewhere to go and a disabled button at either end of
+ * the journal: a link with nowhere to lead cannot be told apart from one that
+ * works until it has been followed.
+ */
+const NeighbourLink = ({
+  icon,
+  label,
+  to,
+}: {
+  icon: ReactNode;
+  label: string;
+  to: number | null;
+}) =>
+  to === null ? (
+    <Button aria-label={label} disabled size="icon-sm" variant="ghost">
+      {icon}
+    </Button>
+  ) : (
+    <ButtonLink
+      aria-label={label}
+      className="text-muted-foreground"
+      size="icon-sm"
+      to={paths.entries.detail.getHref(to)}
+      variant="ghost"
+    >
+      {icon}
+    </ButtonLink>
+  );
 
 export const EntryPage = () => {
   const { t } = useTranslation();
@@ -70,6 +107,7 @@ export const EntryPage = () => {
   const entryLock = useAppSelector((state) => state.settings.entryLock);
 
   const [title, setTitle] = useState("");
+  usePageTitle(title || t("untitled"));
   const titleRef = useRef(title);
   titleRef.current = title;
 
@@ -328,16 +366,15 @@ export const EntryPage = () => {
   };
 
   const backButton = (
-    <Button
+    <ButtonLink
       aria-label={t("allEntries")}
       className="text-muted-foreground -ml-1.5 shrink-0"
-      nativeButton={false}
-      render={<Link to={paths.app.path} />}
       size="icon-sm"
+      to={paths.app.path}
       variant="ghost"
     >
       <ArrowLeft />
-    </Button>
+    </ButtonLink>
   );
 
   if (!activeEntry || activeEntry.id !== entryId) {
@@ -354,6 +391,9 @@ export const EntryPage = () => {
 
   return (
     <main className="max-w-reading mx-auto w-full flex-1 px-6 pt-14 pb-28">
+      {/* The title is a field, and a field is not a heading: this is the one
+          somebody moving through the page by its headings lands on. */}
+      <h1 className="sr-only">{title || t("untitled")}</h1>
       {/* Entry actions sit with the entry, not in the navigation bar. */}
       <div className="flex items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-2">
@@ -363,45 +403,27 @@ export const EntryPage = () => {
               last Tuesday belongs on last Tuesday. */}
           <DateField
             aria-label={t("entryDate")}
-            className="eyebrow"
+            className="text-body-sm text-muted-foreground"
             disabled={locked}
             onChange={handleDateChange}
             value={entryDate}
           />
         </div>
         <div
-          className="flex shrink-0 items-center gap-1"
+          className="-mr-2 flex shrink-0 items-center gap-0.5"
           data-tour-step-id="entry-actions"
         >
           {/* Step through the journal in time without returning to a list. */}
-          <Button
-            aria-label={t("previousEntry")}
-            className="text-muted-foreground"
-            disabled={neighbours.previous === null}
-            nativeButton={false}
-            render={
-              <Link
-                to={paths.entries.detail.getHref(neighbours.previous ?? 0)}
-              />
-            }
-            size="icon-sm"
-            variant="ghost"
-          >
-            <ChevronLeft />
-          </Button>
-          <Button
-            aria-label={t("nextEntry")}
-            className="text-muted-foreground"
-            disabled={neighbours.next === null}
-            nativeButton={false}
-            render={
-              <Link to={paths.entries.detail.getHref(neighbours.next ?? 0)} />
-            }
-            size="icon-sm"
-            variant="ghost"
-          >
-            <ChevronRight />
-          </Button>
+          <NeighbourLink
+            icon={<ChevronLeft />}
+            label={t("previousEntry")}
+            to={neighbours.previous}
+          />
+          <NeighbourLink
+            icon={<ChevronRight />}
+            label={t("nextEntry")}
+            to={neighbours.next}
+          />
           {/* The lock is a statement about this entry right now, not a
               setting: it says whether a keystroke would land, and one click
               changes the answer. The preference decides only how it starts. */}
@@ -447,6 +469,7 @@ export const EntryPage = () => {
             trigger={
               <Button
                 aria-label={t("deleteEntry")}
+                className="text-muted-foreground hover:text-destructive"
                 size="icon-sm"
                 variant="destructiveGhost"
               />
@@ -457,7 +480,8 @@ export const EntryPage = () => {
         </div>
       </div>
       <textarea
-        className="font-heading text-display text-foreground placeholder:text-placeholder mt-5 w-full resize-none overflow-hidden bg-transparent font-medium outline-none"
+        aria-label={t("entryTitlePlaceholder")}
+        className="text-display text-foreground placeholder:text-placeholder mt-6 w-full resize-none overflow-hidden bg-transparent pb-1.5 font-serif font-semibold outline-none"
         data-tour-step-id="entry-title"
         onChange={handleTitleChange}
         onKeyDown={handleTitleKeyDown}
@@ -475,11 +499,7 @@ export const EntryPage = () => {
         onAccept={handleAcceptTitle}
       />
 
-      {/* The same hairline the home masthead uses: the title is a heading for
-          what follows, not the first line of it. */}
-      <div className="border-hairline mt-4 border-b" />
-
-      <div className="mt-8" data-tour-step-id="entry-editor">
+      <div className="mt-5" data-tour-step-id="entry-editor">
         <Editor
           content={activeEntry.content}
           editable={!locked}
