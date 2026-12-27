@@ -3,7 +3,7 @@ import { Component } from "lucide-react";
 import { CalendarDaysIcon } from "@/components/icons/calendar-days";
 import { HomeIcon } from "@/components/icons/home";
 import { SettingsIcon } from "@/components/icons/settings";
-import { SparklesIcon } from "@/components/icons/sparkles";
+import { SparkIcon } from "@/components/icons/spark";
 import { MailIcon } from "@/components/icons/mail";
 
 import { paths } from "./paths";
@@ -54,7 +54,7 @@ export const navItems: NavItem[] = [
   },
   {
     animated: true,
-    icon: SparklesIcon,
+    icon: SparkIcon,
     labelKey: "dailySparks",
     to: paths.sparks.path,
   },

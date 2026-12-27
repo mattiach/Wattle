@@ -7,4 +7,4 @@ export * from "./calendar-days";
 export * from "./home";
 export * from "./mail";
 export * from "./settings";
-export * from "./sparkles";
+export * from "./spark";
