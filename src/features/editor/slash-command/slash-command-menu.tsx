@@ -17,7 +17,7 @@ interface SlashCommandMenuProps {
 }
 
 const menuClassName =
-  "w-[19rem] overflow-hidden rounded-xl border border-hairline bg-popover p-1 shadow-float duration-150 animate-in fade-in zoom-in-95";
+  "w-[19rem] overflow-hidden rounded-lg border border-border bg-popover p-1 shadow-float duration-150 animate-in fade-in zoom-in-95";
 
 export const SlashCommandMenu = ({
   command,
@@ -73,7 +73,10 @@ export const SlashCommandMenu = ({
   if (items.length === 0) {
     return (
       <div className={menuClassName}>
-        <p className="text-muted-foreground px-3 py-2.5 text-sm">
+        <p
+          aria-live="polite"
+          className="text-muted-foreground px-3 py-2.5 text-sm"
+        >
           {t("slashNoResults")}
         </p>
       </div>
@@ -82,6 +85,11 @@ export const SlashCommandMenu = ({
 
   return (
     <div className={menuClassName}>
+      {/* The caret stays in the document while this is open, so nothing here is
+          ever focused: the choice has to be said out loud instead. */}
+      <p aria-live="assertive" className="sr-only">
+        {items[selectedIndex]?.title}
+      </p>
       <div
         className="max-h-[19rem] overflow-y-auto overscroll-contain"
         ref={listRef}
@@ -89,7 +97,7 @@ export const SlashCommandMenu = ({
         {items.map((item, index) => (
           <div key={item.title}>
             {items[index - 1]?.category === item.category ? null : (
-              <p className="eyebrow text-faint px-2.5 pt-2.5 pb-1">
+              <p className="caption px-2.5 pt-2.5 pb-1">
                 {t(`slashCategory.${item.category}`)}
               </p>
             )}
@@ -134,8 +142,9 @@ const SlashCommandMenuItem = ({
 
   return (
     <button
+      aria-current={isSelected}
       className={cn(
-        "flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors duration-100",
+        "flex w-full items-center gap-2 rounded-md px-1.5 py-1.5 text-left",
         isSelected && "bg-accent"
       )}
       data-index={index}
@@ -145,11 +154,11 @@ const SlashCommandMenuItem = ({
     >
       <span
         className={cn(
-          "border-hairline bg-card flex size-8 shrink-0 items-center justify-center rounded-lg border transition-colors duration-100",
-          isSelected && "border-wattle/40 text-wattle-ink"
+          "text-muted-foreground flex size-7 shrink-0 items-center justify-center",
+          isSelected && "text-wattle-ink"
         )}
       >
-        <Icon className="size-[0.95rem]" />
+        <Icon className="size-4" />
       </span>
       <span className="flex min-w-0 flex-col">
         <span className="text-foreground truncate text-[0.875rem] leading-tight font-medium">
