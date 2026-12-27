@@ -16,6 +16,8 @@ interface SegmentedOption<Value extends string> {
 }
 
 interface SegmentedProps<Value extends string> {
+  /** What is being chosen. The options only say what the answers are. */
+  "aria-label": string;
   className?: string;
   /** Holds the whole group, for when the choice is not the user's to make yet. */
   disabled?: boolean;
@@ -27,6 +29,7 @@ interface SegmentedProps<Value extends string> {
 }
 
 function Segmented<Value extends string>({
+  "aria-label": ariaLabel,
   className,
   disabled,
   itemClassName,
@@ -46,8 +49,9 @@ function Segmented<Value extends string>({
 
   return (
     <ToggleGroup
+      aria-label={ariaLabel}
       className={cn(
-        "bg-muted inline-flex items-center gap-0.5 rounded-lg p-0.5 data-disabled:opacity-50",
+        "bg-muted dark:bg-foreground/7 inline-flex items-center gap-0.5 rounded-lg p-0.5 data-disabled:opacity-50",
         className
       )}
       data-slot="segmented"
@@ -58,7 +62,7 @@ function Segmented<Value extends string>({
       {options.map((option) => (
         <Toggle
           className={cn(
-            "text-muted-foreground hover:text-foreground focus-visible:ring-ring/60 data-pressed:bg-card data-pressed:text-foreground inline-flex h-7 items-center justify-center rounded-[calc(var(--radius-lg)-0.25rem)] px-3 text-sm font-medium outline-none select-none focus-visible:ring-2 data-pressed:shadow-[0_1px_2px_oklch(0_0_0/0.06)]",
+            "text-muted-foreground hover:text-foreground focus-visible:ring-ring data-pressed:border-border data-pressed:bg-card data-pressed:text-foreground dark:data-pressed:bg-foreground/14 inline-flex h-7 items-center justify-center rounded-[calc(var(--radius-lg)-0.25rem)] border border-transparent px-3 text-sm font-medium transition-colors duration-150 outline-none select-none focus-visible:ring-2",
             itemClassName
           )}
           key={option.value}

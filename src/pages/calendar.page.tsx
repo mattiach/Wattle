@@ -206,51 +206,53 @@ export const CalendarPage = () => {
 
   return (
     <main className="max-w-column mx-auto w-full flex-1 px-6 pb-28">
-      <PageHeader description={t("calendarIntro")} title={t("calendar")} />
-
-      {/* The home screen's button, unchanged: same variant, same size, same
-          icon. Starting to write is one action wherever it is offered, so it
-          should not look like two. Only the label changes, and only when a day
-          is picked - here it can mean a day that has already passed. */}
-      <div className="mt-4 flex justify-end">
-        <Button onClick={handleWrite} type="button">
-          <PenLine />
-          {selected ? t("writeOnThisDay") : t("newEntry")}
-        </Button>
-      </div>
+      {/* The action sits where the letters page keeps its own: in the header,
+          against the title. Only the label changes, and only when a day is
+          picked - here it can mean a day that has already passed. */}
+      <PageHeader
+        actions={
+          <Button onClick={handleWrite} size="lg" type="button">
+            <PenLine />
+            {selected ? t("writeOnThisDay") : t("newEntry")}
+          </Button>
+        }
+        description={t("calendarIntro")}
+        title={t("calendar")}
+      />
 
       {/* Everything that points the grid at something, on one line: which month
           is being looked at on the left, and on the right what is being shown in
           it - the kinds first, then the span. Both are questions about the same
           grid, and they were a screen apart, which made the filter read as a
           property of the page rather than of the calendar under it. */}
-      <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-0.5">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+        {/* The arrows lead and the name follows, so they stay under the pointer
+            while the months change length. */}
+        <div className="flex items-center gap-1">
           <Button
             aria-label={t("previous")}
-            className="text-muted-foreground"
+            className="text-muted-foreground -ml-2"
             onClick={handlePrevious}
-            size="icon-sm"
+            size="icon"
             variant="ghost"
           >
             <ChevronLeft />
           </Button>
-          {/* Wide enough for the longest month name in either language and no
-              wider: the arrows sit against the name rather than a hand's width
-              away from it, and still do not shuffle sideways as the months
-              change length. */}
-          <h2 className="font-heading text-foreground min-w-36 text-center text-[1.15rem] capitalize">
-            {heading}
-          </h2>
           <Button
             aria-label={t("next")}
             className="text-muted-foreground"
             onClick={handleNext}
-            size="icon-sm"
+            size="icon"
             variant="ghost"
           >
             <ChevronRight />
           </Button>
+          <h2
+            aria-live="polite"
+            className="font-heading text-foreground text-section ml-1.5 font-semibold tabular-nums first-letter:uppercase"
+          >
+            {heading}
+          </h2>
         </div>
         {/* Two questions, not one: what is being shown, and over how long.
             Set apart by a gap and a rule between them, because sitting flush
@@ -258,6 +260,7 @@ export const CalendarPage = () => {
         <div className="flex flex-wrap items-center gap-3">
           <div data-tour-step-id="calendar-kinds">
             <Segmented<CalendarKinds>
+              aria-label={t("tours.calendar.kinds.title")}
               onValueChange={setKinds}
               options={[
                 { label: t("calendarBoth"), value: "both" },
@@ -273,6 +276,7 @@ export const CalendarPage = () => {
           />
           <div data-tour-step-id="calendar-view">
             <Segmented<CalendarView>
+              aria-label={t("tours.calendar.view.title")}
               onValueChange={setView}
               options={[
                 { label: t("month"), value: "month" },
@@ -287,7 +291,7 @@ export const CalendarPage = () => {
       {/* Close under its own controls: the month header and the grid it names
           are one block, and the gap above them is what separates that block
           from the page-level row further up. */}
-      <PageIntro className="mt-4" delay={0.05}>
+      <PageIntro className="mt-4">
         <div data-tour-step-id="calendar-grid">
           {view === "month" ? (
             <MonthGrid
@@ -342,15 +346,12 @@ export const CalendarPage = () => {
             transition={arrivalTransition}
             variants={dayVariants}
           >
-            {/* The home screen's rows: same date rail, same card, same
-                `gap-4` between them. A day's entries are the same entries, so
-                finding them here should not look like a different journal.
-                `uniform` is the one departure - here a spark is shaped like
-                an entry and says what it is in a word, because this list is
-                one answer to "what did I write that day" rather than two. */}
-            <ul className="mt-4 flex flex-col gap-4">
+            {/* The home screen's rows: same date rail, same surface under the pointer.
+                A day's entries are the same entries, so finding them here
+                should not look like a different journal. */}
+            <ul className="flex flex-col">
               {dayEntries.map((entry) => (
-                <EntryResultRow entry={entry} key={entry.id} uniform />
+                <EntryResultRow entry={entry} key={entry.id} />
               ))}
             </ul>
           </motion.section>

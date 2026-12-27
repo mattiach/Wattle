@@ -21,7 +21,7 @@ export const Wordmark = () => {
 
   return (
     <Link
-      className="focus-visible:ring-ring/50 flex items-center gap-1.5 rounded-lg outline-none focus-visible:ring-3"
+      className="focus-visible:ring-ring flex items-center gap-1.5 rounded-lg outline-none focus-visible:ring-2"
       to={paths.app.path}
     >
       {/* The file's own dimensions, so the bar reserves the right shape before
@@ -33,7 +33,7 @@ export const Wordmark = () => {
         src={logo}
         width={770}
       />
-      <span className="bg-wattle relative top-1.5 right-1 size-1.5 rounded-full" />
+      <span className="bg-primary relative top-1.5 right-1 size-1.5 rounded-full" />
     </Link>
   );
 };

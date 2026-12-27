@@ -1,5 +1,4 @@
 import { PenLine, Search } from "lucide-react";
-import { motion } from "motion/react";
 import type { ChangeEvent, Ref } from "react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -23,8 +22,6 @@ import { EntryList } from "@/features/entries/entry-list";
 import { LetterArrival } from "@/features/letters/letter-arrival";
 import { SealedLetterCard } from "@/features/letters/sealed-letter-card";
 import { partOfDay, todayCalendarDate } from "@/lib/dates";
-import { springTransition } from "@/lib/motion";
-import { cn } from "@/lib/utils";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import {
   createEntry,
@@ -37,14 +34,6 @@ import {
 } from "@/redux/slices/entries/entries.slice";
 import type { EntrySummary } from "@/redux/slices/entries/entries.types";
 import { paths } from "@/routing/paths";
-
-/** The two widths the search field lives at, in pixels rather than classes.
- * A class swap can only be animated by measuring the box and interpolating it
- * with a transform, which scales the icon and the placeholder along with it -
- * the squashing this replaces. A width is a value, and a value can just be
- * animated. */
-const CLOSED_WIDTH = 240;
-const OPEN_WIDTH = 320;
 
 /** Long enough to swallow a burst of typing, short enough to feel live. */
 const SEARCH_DEBOUNCE_MS = 220;
@@ -59,110 +48,53 @@ const GREETING_KEYS = {
   morning: "greetingMorning",
 } as const;
 
-interface HomeToolbarProps {
-  onCreate: () => void;
+interface HomeSearchProps {
+  /** True while there is nothing written to search through yet. */
+  disabled: boolean;
   onQueryChange: (event: ChangeEvent<HTMLInputElement>) => void;
   query: string;
-  /** True while there is nothing written to search through yet. */
-  searchDisabled: boolean;
 }
 
 /**
- * One row instead of two full-width blocks.
+ * The way into everything already written, as wide as the list it filters.
  *
- * Searching and starting to write are both things you do to the list below, so
- * they share its width rather than each taking a band of the page. The field
- * grows into the row while it is in use and gives the space back when it is
- * not - the enlargement is the affordance, so nothing else has to signal it.
+ * It holds still. A field that grows when it is clicked moves the thing the
+ * reader is reaching for, and there is nothing beside it to make room for:
+ * starting to write lives in the header, where every other screen keeps the
+ * one thing it is for.
  */
-const HomeToolbar = ({
-  onCreate,
-  onQueryChange,
-  query,
-  searchDisabled,
-}: HomeToolbarProps) => {
+const HomeSearch = ({ disabled, onQueryChange, query }: HomeSearchProps) => {
   const { t } = useTranslation();
-  const [focused, setFocused] = useState(false);
-  // Still open while a query stands: collapsing the field out from under a
-  // live search would hide what the list is being filtered by.
-  const isOpen = focused || query !== "";
-
-  const handleFocus = () => setFocused(true);
-  const handleBlur = () => setFocused(false);
 
   const field = (
-    <motion.div
-      // Wider while in use, not the whole row: the field only needs room for
-      // a query, and the action stays anchored to the right edge either way.
-      //
-      // The width is animated, not laid out. `layout` would project the change
-      // as a transform and take the icon and the placeholder with it; nothing
-      // here is ever scaled, so nothing here can ever be distorted. The cap
-      // stays in the class, where `max-width` still beats an inline width on a
-      // narrow window.
-      animate={{ width: isOpen ? OPEN_WIDTH : CLOSED_WIDTH }}
-      className="relative max-w-full min-w-0"
-      data-tour-step-id="home-search"
-      // Nothing to animate from on the first paint: without this the field
-      // widens into place on arrival, which reads as the page still loading.
-      initial={false}
-      // The application's one spring. `bounce: 0` is the point - a field that
-      // overshoots its open width and settles back looks like it was thrown
-      // rather than opened.
-      transition={springTransition}
-    >
-      <Search
-        className={cn(
-          "pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 transition-colors duration-200",
-          isOpen ? "text-foreground" : "text-faint"
-        )}
-      />
+    <div className="group/search relative" data-tour-step-id="home-search">
+      <Search className="text-muted-foreground group-focus-within/search:text-foreground pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 transition-colors duration-150" />
       <Input
         aria-label={t("search")}
-        className="bg-muted/60 hover:bg-muted focus-visible:bg-card h-10 rounded-full border-transparent pl-9 shadow-none transition-colors duration-200 focus-visible:border-transparent"
-        disabled={searchDisabled}
-        onBlur={handleBlur}
+        className="h-11 pl-10.5"
+        disabled={disabled}
         onChange={onQueryChange}
-        onFocus={handleFocus}
         placeholder={t("searchPlaceholder")}
         type="search"
         value={query}
       />
-    </motion.div>
+    </div>
   );
 
-  return (
-    <div className="mt-5 flex items-center gap-3">
-      {/* The tooltip hangs on a wrapper, not on the field: a disabled input
-          emits no pointer events, so a trigger on it would never fire - which
-          is exactly when the explanation is needed. The cursor has to live here
-          for the same reason: the input's own `disabled:cursor-not-allowed`
-          cannot apply to a pointer it is not receiving. */}
-      {searchDisabled ? (
-        <Tooltip>
-          <TooltipTrigger
-            render={<div className="min-w-0 cursor-not-allowed" />}
-          >
-            {field}
-          </TooltipTrigger>
-          <TooltipContent className="max-w-72 leading-relaxed">
-            {t("searchDisabledHint")}
-          </TooltipContent>
-        </Tooltip>
-      ) : (
-        field
-      )}
-
-      <Button
-        className="ml-auto shrink-0"
-        data-tour-step-id="home-write"
-        onClick={onCreate}
-        type="button"
-      >
-        <PenLine />
-        {t("newEntry")}
-      </Button>
-    </div>
+  // The tooltip hangs on a wrapper, not on the field: a disabled input emits no
+  // pointer events, so a trigger on it would never fire - which is exactly when
+  // the explanation is needed. The cursor has to live here for the same reason.
+  return disabled ? (
+    <Tooltip>
+      <TooltipTrigger render={<div className="cursor-not-allowed" />}>
+        {field}
+      </TooltipTrigger>
+      <TooltipContent className="max-w-72 leading-relaxed">
+        {t("searchDisabledHint")}
+      </TooltipContent>
+    </Tooltip>
+  ) : (
+    field
   );
 };
 
@@ -183,7 +115,11 @@ const TimelineSentinel = ({ loading, ref }: TimelineSentinelProps) => {
   const { t } = useTranslation();
 
   return (
-    <div className="text-muted-foreground pt-8 text-center text-sm" ref={ref}>
+    <div
+      className="text-muted-foreground pt-8 text-center text-sm"
+      ref={ref}
+      role="status"
+    >
       {loading ? t("loading") : null}
     </div>
   );
@@ -343,12 +279,22 @@ export const HomePage = () => {
 
   return (
     <main className="max-w-column mx-auto w-full flex-1 px-6 pb-28">
-      {/* The masthead: the greeting, the day under it, and a hairline that
-          separates reading the header from acting on the toolbar below.
+      {/* The greeting, the day under it, and the one thing this screen is for.
           The one screen with no description - an application explaining its
           front door to someone already standing in it is the application
           talking over the journal. */}
       <PageHeader
+        actions={
+          <Button
+            data-tour-step-id="home-write"
+            onClick={handleCreate}
+            size="lg"
+            type="button"
+          >
+            <PenLine />
+            {t("newEntry")}
+          </Button>
+        }
         subtitle={new Intl.DateTimeFormat(i18n.language, {
           day: "numeric",
           month: "long",
@@ -357,17 +303,21 @@ export const HomePage = () => {
         title={greeting}
       />
 
-      <PageIntro delay={0.05}>
-        <HomeToolbar
-          onCreate={handleCreate}
+      <PageIntro className="mt-7">
+        <HomeSearch
+          disabled={hasNothingToSearch}
           onQueryChange={handleQueryChange}
           query={query}
-          searchDisabled={hasNothingToSearch}
         />
       </PageIntro>
 
-      {/* Before the three blocks that look backwards, because it does not look
-          backwards: it is the same thing as the button beside it - starting to
+      {/* First of everything under the search, because it is not an offer: it is
+          something that arrived today. The one block on this screen that cannot
+          be dismissed. */}
+      <LetterArrival browsing={canResurface} />
+
+      {/* Before the blocks that look backwards, because it does not look
+          backwards: it is the same thing as the button above it - starting to
           write. Every rule about when it may appear lives inside it. */}
       <WritingNudge browsing={canResurface} onWrite={handleWriteAbout} />
 
@@ -375,11 +325,6 @@ export const HomePage = () => {
           opens, and nothing about how far away that is. It can be set aside for
           the session. Every rule lives inside it. */}
       <SealedLetterCard browsing={canResurface} />
-
-      {/* Above everything that looks backwards, because it is not looking
-          backwards - it is something that arrived today. The one block on this
-          screen that cannot be dismissed. */}
-      <LetterArrival browsing={canResurface} />
 
       {/* Above the list, and only while browsing: a memory offered in the
           middle of a search would be an interruption, not a gift. */}
@@ -408,7 +353,7 @@ export const HomePage = () => {
             </Button>
           }
           body={t("listErrorBody")}
-          className="mt-24"
+          className="mt-14"
           title={t("listErrorTitle")}
         />
       ) : null}
@@ -416,13 +361,13 @@ export const HomePage = () => {
       {isEmpty ? (
         <EmptyState
           body={isSearching ? undefined : t("emptyBody")}
-          className="mt-24"
+          className="mt-14"
           title={isSearching ? t("noResults") : t("emptyTitle")}
         />
       ) : null}
 
       {isError || isEmpty ? null : (
-        <PageIntro className="mt-10" delay={0.1}>
+        <PageIntro className="mt-12">
           {/* Searching answers a different question from browsing, so it gets
               its own presentation: ranked, with the match shown in context. */}
           <div data-tour-step-id="home-timeline">

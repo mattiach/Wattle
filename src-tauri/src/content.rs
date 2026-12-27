@@ -277,7 +277,14 @@ impl Html<'_> {
             "taskList" => wrap_block("<ul class=\"tasks\">", &self.items(kids, depth), "</ul>"),
             "imageAttachment" => self
                 .attachment(node)
-                .map(|(alt, src)| {
+                .map(|(label, src)| {
+                    // What somebody wrote about the picture, and failing that the
+                    // file's own name, which at least says there is one.
+                    let alt = attr(node, "alt")
+                        .and_then(Value::as_str)
+                        .map(str::trim)
+                        .filter(|description| !description.is_empty())
+                        .map_or(label, escape_html);
                     format!(
                         "<p class=\"figure\"{}><img alt=\"{alt}\" src=\"{src}\"{}></p>",
                         align(node),
@@ -649,6 +656,21 @@ mod tests {
         );
         assert!(rendered.contains("<video controls src=\"../../attachments/1/8.mp4\">"));
         assert!(rendered.contains("<a href=\"attachments/1/9.pdf\">9.pdf</a>"));
+    }
+
+    #[test]
+    fn an_image_is_exported_with_the_description_it_was_given() {
+        let described = |alt: &str| {
+            html(&format!(
+                r#"{{"type":"doc","content":[{{"type":"imageAttachment","attrs":{{
+                    "alt":{alt},"attachmentId":9,"path":"attachments/1/9.png"}}}}]}}"#
+            ))
+        };
+
+        assert!(described(r#""The \"old\" pier <at dusk>""#)
+            .contains("alt=\"The &quot;old&quot; pier &lt;at dusk&gt;\""));
+        assert!(described(r#""  ""#).contains("alt=\"9.png\""));
+        assert!(described("null").contains("alt=\"9.png\""));
     }
 
     #[test]

@@ -1,12 +1,11 @@
 import { Trash2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useCallback } from "react";
+import { useCallback, useId } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { fromCalendarDate } from "@/lib/dates";
 import { springTransition } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -55,13 +54,14 @@ export const groupByMonth = (entries: EntrySummary[]) => {
 export const EntryDateRail = ({
   entry,
   repeated = false,
+  showMonth = false,
 }: {
   entry: EntrySummary;
   /**
    * True when the row above this one is already filed under the same day. A day
    * is written once and then held: repeating "19 / Tuesday" down a column of
    * entries written on the same afternoon is the list saying the same thing
-   * three times. The rail keeps its width, so the cards stay in one line.
+   * three times. The rail keeps its width, so the writing stays in one line.
    */
   repeated?: boolean;
   /**
@@ -82,29 +82,44 @@ export const EntryDateRail = ({
   // No clock. The hour an entry was last touched is not how anyone finds it
   // again, and it made a second entry on the same day look like a different
   // day at a glance.
-  const caption = new Intl.DateTimeFormat(i18n.language, {
-    month: "long",
-  }).format(date);
+  const caption = new Intl.DateTimeFormat(
+    i18n.language,
+    showMonth ? { month: "short", year: "numeric" } : { weekday: "long" }
+  ).format(date);
 
   return (
-    <div className="pt-4">
-      <p className="font-heading text-foreground text-title pr-4 font-light tabular-nums">
+    <div>
+      <p className="font-heading text-foreground text-title leading-none font-semibold tabular-nums">
         {new Intl.DateTimeFormat(i18n.language, { day: "numeric" }).format(
           date
         )}
       </p>
-      {/* The date rail never wraps: a two-line weekday would push the card out
-          of alignment with the ones above and below it. */}
-      <p className="text-meta text-muted-foreground mt-2 truncate leading-tight whitespace-nowrap capitalize">
+      {/* The date rail never wraps: a two-line weekday would make a row taller
+          than the writing in it. */}
+      <p className="caption mt-1.5 truncate first-letter:uppercase">
         {caption}
       </p>
     </div>
   );
 };
 
-/** The grid a row is laid out on: the date rail, then the card. */
+/** The grid a row is laid out on: the date rail, then the writing. */
 export const ENTRY_ROW_GRID =
-  "grid grid-cols-[5.5rem_minmax(0,1fr)] gap-5 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-6";
+  "grid grid-cols-[4.75rem_minmax(0,1fr)] gap-4 sm:grid-cols-[6rem_minmax(0,1fr)]";
+
+/**
+ * A row of the journal, wherever it is listed.
+ *
+ * Neither boxed nor ruled: a page of a diary is one sheet with days written
+ * down it, and the numerals in the rail already say where each one starts. The
+ * row lights up whole under the pointer, because the whole of it is the link;
+ * its surface reaches past the column so the writing never moves off the edge.
+ */
+export const ENTRY_ROW_LINK =
+  "group -mx-3 rounded-lg px-3 py-4 outline-none transition-colors duration-150 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring";
+
+export const ENTRY_ROW_TITLE =
+  "font-serif font-semibold text-foreground text-section text-pretty";
 
 interface EntryRowProps {
   entry: EntrySummary;
@@ -115,14 +130,15 @@ interface EntryRowProps {
 
 const EntryRow = ({ entry, onDelete, repeated }: EntryRowProps) => {
   const { t } = useTranslation();
+  const titleId = useId();
 
   const handleConfirmDelete = useCallback(() => {
     onDelete(entry);
   }, [entry, onDelete]);
 
   // The delete control is a sibling of the link, never a child: an interactive
-  // element cannot be nested inside an anchor. It sits in the card's top-right
-  // corner, which the heading keeps clear with its own right padding.
+  // element cannot be nested inside an anchor. It sits in the row's top-right
+  // corner, which the writing keeps clear with its own right padding.
   return (
     <motion.li
       animate={rowAnimate}
@@ -136,23 +152,23 @@ const EntryRow = ({ entry, onDelete, repeated }: EntryRowProps) => {
       transition={springTransition}
     >
       <Link
-        className={cn("group rounded-xl outline-none", ENTRY_ROW_GRID)}
+        className={cn(ENTRY_ROW_LINK, ENTRY_ROW_GRID)}
         to={paths.entries.detail.getHref(entry.id)}
       >
         <EntryDateRail entry={entry} repeated={repeated} />
 
-        <Card className="ease-out-soft group-hover:border-border group-hover:shadow-raise group-focus-visible:border-border group-focus-visible:ring-ring/60 p-5 transition-all duration-200 group-focus-visible:ring-2">
-          <h3 className="font-heading text-foreground pr-10 text-[1.125rem] leading-snug font-medium">
+        <div className="min-w-0 pr-10">
+          <h3 className={ENTRY_ROW_TITLE} id={titleId}>
             {entry.title || (
               <span className="text-faint italic">{t("untitled")}</span>
             )}
           </h3>
           {entry.preview ? (
-            <p className="text-body-sm text-muted-foreground mt-2 line-clamp-2 leading-relaxed">
+            <p className="text-body-sm text-muted-foreground mt-1 line-clamp-2">
               {entry.preview}
             </p>
           ) : null}
-        </Card>
+        </div>
       </Link>
 
       <ConfirmDialog
@@ -162,8 +178,9 @@ const EntryRow = ({ entry, onDelete, repeated }: EntryRowProps) => {
         title={t("deleteEntry")}
         trigger={
           <Button
+            aria-describedby={titleId}
             aria-label={t("deleteEntry")}
-            className="text-muted-foreground ease-out-soft hover:text-destructive absolute top-3 right-3 opacity-0 transition-opacity duration-200 group-focus-within/row:opacity-100 group-hover/row:opacity-100 focus-visible:opacity-100"
+            className="text-muted-foreground ease-out-soft hover:text-destructive absolute top-3 right-0 opacity-0 transition-opacity duration-200 group-focus-within/row:opacity-100 group-hover/row:opacity-100 focus-visible:opacity-100"
             size="icon-sm"
             type="button"
             variant="destructiveGhost"
@@ -188,13 +205,13 @@ export const EntryList = ({ entries, onDelete }: EntryListProps) => {
     <div className="flex flex-col gap-10">
       {groupByMonth(entries).map((group) => (
         <section key={group.key}>
-          <h2 className="eyebrow text-faint mb-3 px-0">
+          <h2 className="section-title mb-2 first-letter:uppercase">
             {new Intl.DateTimeFormat(i18n.language, {
               month: "long",
               year: "numeric",
             }).format(new Date(`${group.key}-01T00:00:00`))}
           </h2>
-          <ul className="flex flex-col gap-4">
+          <ul className="flex flex-col">
             {/* `initial={false}`: a page of entries that was already there
                 does not animate in. Only what actually arrives or leaves
                 afterwards moves, which is the only thing worth saying. */}

@@ -6,9 +6,13 @@ import { useTranslation } from "react-i18next";
 
 import { useWattleDir } from "../wattle-dir-context";
 import { AttachmentFrame } from "./attachment-frame";
+import { ImageDescription } from "./image-description";
+import { useIsEditable } from "../hooks/use-is-editable";
 import { useMediaResize } from "../hooks/use-media-resize";
 
 interface ImageAttachmentAttrs {
+  /** What the picture shows, once somebody has said. */
+  alt: string | null;
   attachmentId: number | null;
   mimeType: string | null;
   path: string | null;
@@ -18,6 +22,7 @@ interface ImageAttachmentAttrs {
 }
 
 export const ImageAttachmentView = ({
+  editor,
   node,
   selected,
   updateAttributes,
@@ -25,13 +30,19 @@ export const ImageAttachmentView = ({
 }: NodeViewProps) => {
   const { t } = useTranslation();
   const wattleDir = useWattleDir();
-  const { path, attachmentId, textAlign, width } =
+  const { alt, path, attachmentId, textAlign, width } =
     node.attrs as ImageAttachmentAttrs;
   const imageRef = useRef<HTMLImageElement>(null);
-  const { draggingWidth, handleResizeStart } = useMediaResize(
+  const { draggingWidth, handleResizeKey, handleResizeStart } = useMediaResize(
     imageRef,
     (next) => updateAttributes({ width: next })
   );
+
+  const isEditable = useIsEditable(editor);
+
+  const handleDescribe = (description: string) => {
+    updateAttributes({ alt: description || null });
+  };
 
   if (!(wattleDir && path)) {
     return <NodeViewWrapper as="div" data-attachment-id={attachmentId} />;
@@ -50,15 +61,22 @@ export const ImageAttachmentView = ({
       style={textAlign ? { textAlign } : undefined}
     >
       <AttachmentFrame
+        actions={
+          <ImageDescription onChange={handleDescribe} value={alt ?? ""} />
+        }
+        editable={isEditable}
         onRemove={deleteNode}
+        onResizeKey={handleResizeKey}
         onResizeStart={handleResizeStart}
         resizeLabel={t("resizeImage")}
         selected={selected}
       >
         {/* biome-ignore lint/correctness/useImageSize: attachment images have unknown natural dimensions ahead of load; width/height aren't part of the persisted attachment schema */}
         <img
-          alt=""
-          className="ring-hairline block max-w-full rounded-xl ring-1 transition-shadow duration-200 group-hover:shadow-[0_4px_24px_oklch(0_0_0/0.1)]"
+          // Never empty: an empty one means "decoration", and a listener would
+          // not learn that there is a picture here at all.
+          alt={alt?.trim() || t("imageUndescribed")}
+          className="ring-hairline block max-w-full rounded-lg ring-1"
           ref={imageRef}
           src={src}
           style={shown ? { width: shown } : undefined}

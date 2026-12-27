@@ -204,7 +204,7 @@ export const AiRewritePopover = ({
     // one pattern, two menus, and room for a fourth action without a redesign.
     return shell(
       <div className="flex w-64 flex-col gap-0.5 px-1 py-1">
-        <p className="eyebrow text-assist-ink px-2 pt-1 pb-1">
+        <p className="caption text-assist-ink px-2 pt-1 pb-1">
           {t("aiSection")}
         </p>
         {ACTIONS.map((action) => (
@@ -228,10 +228,10 @@ export const AiRewritePopover = ({
   return shell(
     <div className="flex max-w-md flex-col gap-2 px-1.5 py-1">
       {/* The suggestion, still outside the document - and visibly so: the
-          interface font and a dotted edge, never the page's own surface. */}
+          interface font and a tinted edge, never the page's own surface. */}
       <p
         aria-live="polite"
-        className="border-assist/30 bg-assist/5 text-foreground max-h-40 overflow-y-auto rounded-md border border-dashed p-2 font-sans text-sm leading-relaxed whitespace-pre-wrap"
+        className="border-assist/30 bg-assist/5 text-foreground max-h-40 overflow-y-auto rounded-md border p-2 font-sans text-sm leading-relaxed whitespace-pre-wrap"
         role="status"
       >
         {suggestion}
@@ -268,7 +268,7 @@ const RewriteActionButton = ({
   const handleClick = () => onRun(action);
   return (
     <button
-      className="hover:bg-accent focus-visible:ring-ring/60 rounded-md px-2 py-1.5 text-left transition-colors duration-150 outline-none focus-visible:ring-2"
+      className="hover:bg-accent focus-visible:ring-ring rounded-md px-2 py-1.5 text-left transition-colors duration-150 outline-none focus-visible:ring-2"
       onClick={handleClick}
       type="button"
     >

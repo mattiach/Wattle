@@ -20,12 +20,12 @@ interface SparkPageHeaderProps {
 }
 
 /**
- * `PageHeader`, with the three things the spark screens always say.
+ * `PageHeader`, with the one thing the spark screens always share.
  *
  * A shell rather than a header of its own: the shape, the spacing and the
- * hairline all live in `PageHeader` now, and what is left here is the subtitle
- * and the destination of the way back - the two facts that would otherwise be
- * repeated at four call sites. Moving between the sparks page, the archive and
+ * hairline all live in `PageHeader` now, and what is left here is the
+ * destination of the way back - the fact that would otherwise be repeated at
+ * four call sites. Moving between the sparks page, the archive and
  * a single spark should barely read as a page change, and this is what keeps
  * the three from drifting apart or from the rest of the application.
  */
@@ -43,7 +43,6 @@ export const SparkPageHeader = ({
       backLabel={back ? t("dailySparks") : undefined}
       backTo={back ? paths.sparks.getHref() : undefined}
       description={description}
-      subtitle={t("sparksEyebrow")}
       title={title}
     />
   );

@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { SparklesIcon } from "@/components/icons/sparkles";
+import { BotIcon } from "@/components/icons/bot";
 import { partOfDay, todayCalendarDate } from "@/lib/dates";
 import {
   arrivalAnimate,
@@ -20,7 +20,7 @@ import { useAppSelector } from "@/redux/hooks";
 import { pickNudge } from "./functions/writing-nudges";
 import { useAiReady } from "./hooks/use-ai-ready";
 
-import type { SparklesIconHandle } from "@/components/icons/sparkles";
+import type { BotIconHandle } from "@/components/icons/bot";
 
 /** How many themes back the picker refuses to repeat. */
 const RECENT_LIMIT = 5;
@@ -102,13 +102,13 @@ export const WritingNudge = ({ browsing, onWrite }: WritingNudgeProps) => {
     };
   }, []);
 
-  // The eyebrow's glyph, played once each time a new suggestion lands. Tied to
+  // The cue's glyph, played once each time a new suggestion lands. Tied to
   // the arrival rather than to hover: this card appears on its own, and the one
   // moment worth marking is the moment it has something to say.
-  const sparkleRef = useRef<SparklesIconHandle>(null);
+  const cueRef = useRef<BotIconHandle>(null);
   useEffect(() => {
     if (text !== null) {
-      sparkleRef.current?.startAnimation();
+      cueRef.current?.startAnimation();
     }
   }, [text]);
 
@@ -199,33 +199,35 @@ export const WritingNudge = ({ browsing, onWrite }: WritingNudgeProps) => {
               type="button"
               variant="ghost"
             >
-              <SparklesIcon />
+              <BotIcon />
               {thinking ? t("nudgeThinking") : t("nudgeOffer")}
             </Button>
           ) : (
-            <Card className="border-assist/30 bg-assist/5 ease-out-soft hover:border-assist/50 border-dashed p-5 transition-colors duration-200">
-              {/* Read top to bottom now, rather than left to right: what this
-                  is, what it suggests, what you can do about it. The suggestion
-                  and the controls used to share a row - which set the question
-                  in the smallest type on the card and stood three buttons of
-                  equal weight beside it, so the one thing worth doing was the
-                  hardest thing to find. */}
-              <p className="eyebrow text-assist-ink flex items-center gap-1.5">
-                <SparklesIcon className="size-3.5" ref={sparkleRef} />
-                {t("nudgeCue")}
-              </p>
-              {/* Inter, not Literata: this is the application speaking, and it
+            <Card className="border-assist/30 bg-assist/6 p-5">
+              {/* The interface face, not the writing one: this is the application speaking, and it
                   must never look like something already written. A step up in
                   size is all the emphasis it gets, and all it needs - nothing
                   else on the card competes with it now. */}
-              <p className="text-body text-foreground mt-2 font-sans leading-snug">
-                {text}
+              <p className="text-section text-foreground flex items-start gap-3 font-sans font-medium text-pretty">
+                {/* The glyph says whose question this is, in line with it, and
+                    its name is kept for whoever cannot see it. */}
+                <BotIcon
+                  className="text-assist-ink mt-0.5 size-5 shrink-0"
+                  ref={cueRef}
+                />
+                <span className="sr-only">{t("nudgeCue")}</span>
+                <span>{text}</span>
               </p>
-              <div className="mt-4 flex flex-wrap items-center gap-2">
+              <div className="mt-4 flex flex-wrap items-center gap-2 pl-8">
                 {/* The one action the card exists for, and the only one on it
-                    painted as such. Asking again is a second attempt at the
-                    same thing, and putting it away is not an action at all. */}
-                <Button onClick={write} size="sm" type="button">
+                    with an edge. Not filled: the header already holds the
+                    button this is a second way into. */}
+                <Button
+                  onClick={write}
+                  size="sm"
+                  type="button"
+                  variant="outline"
+                >
                   {t("nudgeWrite")}
                 </Button>
                 <Button

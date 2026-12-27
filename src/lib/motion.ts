@@ -59,53 +59,35 @@ export const resizeTransition = {
  * Something that kept the reader waiting before it could appear.
  *
  * `arrivalTransition` is a quick fade, which is right for a surface that is
- * already there when the screen paints - a memory, a letter's arrival, the
- * card under a picked day. The writing nudge is not one of those: it lands
- * seconds later, whenever a local model has finished thinking, and a 0.24s fade
- * arriving out of nowhere reads as a snap rather than an offer. It gets the
- * page intro's treatment instead - the blur lifting as it settles, over long
- * enough to look like it resolved rather than switched on.
- *
- * Still nothing travels, for the reason written under `pageIntroInitial`.
+ * already there when the screen paints. The writing nudge is not one of those:
+ * it lands seconds later, whenever a local model has finished thinking, and a
+ * 0.24s fade arriving out of nowhere reads as a snap rather than an offer. So
+ * it takes longer over the same thing.
  */
-export const settleInitial = {
-  filter: "blur(6px)",
-  opacity: 0,
-} as const;
-
-export const settleAnimate = {
-  filter: "blur(0px)",
-  opacity: 1,
-} as const;
+export const settleInitial = { opacity: 0 } as const;
+export const settleAnimate = { opacity: 1 } as const;
 
 export const settleTransition = {
-  duration: 0.55,
+  duration: 0.45,
   ease: EXPO_OUT,
 } as const;
 
 /**
- * A screen arriving: a block resolving into focus, and staying put while it
- * does.
+ * A screen arriving.
  *
- * **Nothing travels.** A screen that slides up as it appears is the house
- * style of every framework template, and it competes with the one thing on
- * screen that is *meant* to move - a row being added or removed. So the intro
- * is the fade alone, with the blur lifting as it lands to keep it from being a
- * flat dissolve. The easing is a strong expo-out, so almost all of it happens
- * in the first third.
+ * **Nothing travels, nothing is staged, and nothing comes into focus.** This is
+ * a place somebody opens to write one sentence, and a masthead, a toolbar and a
+ * list resolving one after another is a performance standing between them and
+ * the page. A single short fade takes the edge off the cut between two screens;
+ * that is all of it.
  *
  * Mount-only: nothing animates on the way *out*, so navigating away is never
  * delayed.
  */
-export const pageIntroInitial = {
-  filter: "blur(4px)",
-  opacity: 0,
-} as const;
+export const pageIntroInitial = { opacity: 0 } as const;
+export const pageIntroAnimate = { opacity: 1 } as const;
 
-export const pageIntroAnimate = {
-  filter: "blur(0px)",
-  opacity: 1,
+export const pageIntroTransition = {
+  duration: 0.16,
+  ease: EXPO_OUT,
 } as const;
-
-export const pageIntroTransition = (delay = 0) =>
-  ({ delay, duration: 0.5, ease: EXPO_OUT }) as const;

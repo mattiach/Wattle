@@ -38,7 +38,7 @@ interface ConfirmDialogProps {
 export const ConfirmDialog = ({
   children,
   confirmLabel,
-  confirmVariant = "destructive",
+  confirmVariant = "destructiveFill",
   description,
   onConfirm,
   title,

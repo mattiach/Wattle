@@ -49,6 +49,26 @@ const ATTACHMENT_NODE_TYPES = {
   video: "videoAttachment",
 } as const;
 
+/**
+ * What the writing surface is, to whoever is being told rather than shown.
+ *
+ * A field with a name while it can be written in. While it cannot it is a
+ * document: a locked entry left as a text box is read out as one unbroken value,
+ * and its headings and lists - the whole reason to have written them - vanish.
+ */
+const surfaceAttributes = (
+  editable: boolean,
+  label: string
+): Record<string, string> =>
+  editable
+    ? {
+        "aria-label": label,
+        "aria-multiline": "true",
+        role: "textbox",
+        spellcheck: "false",
+      }
+    : { role: "document", spellcheck: "false" };
+
 export const Editor = ({
   content,
   editable = true,
@@ -65,6 +85,8 @@ export const Editor = ({
   // offering them halfway through a session, and the slash menu is built once.
   const canAttach = useRef(onRequestAttachment !== undefined).current;
 
+  const label = placeholder ?? t("entryContentPlaceholder");
+
   const editor = useEditor({
     content,
     editable,
@@ -74,9 +96,9 @@ export const Editor = ({
     // page red and said nothing true. The browser has no per-language answer to
     // give here, so the honest setting is off. `false` as a string because this
     // is a DOM attribute, not a React prop.
-    editorProps: { attributes: { spellcheck: "false" } },
+    editorProps: { attributes: surfaceAttributes(editable, label) },
     extensions: [
-      ...createEditorExtensions(placeholder ?? t("entryContentPlaceholder")),
+      ...createEditorExtensions(label),
       createSlashCommandExtension(
         canAttach ? (kind) => onRequestAttachmentRef.current?.(kind) : undefined
       ),
@@ -90,7 +112,10 @@ export const Editor = ({
   // prop is applied on change as well as at creation.
   useEffect(() => {
     editor?.setEditable(editable);
-  }, [editor, editable]);
+    editor?.setOptions({
+      editorProps: { attributes: surfaceAttributes(editable, label) },
+    });
+  }, [editor, editable, label]);
 
   // Tiptap builds its view on a detached element, which `EditorContent` only
   // puts in the document afterwards - so the `autofocus` option focuses a node

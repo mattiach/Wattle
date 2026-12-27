@@ -11,6 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
+import { useIsEditable } from "../hooks/use-is-editable";
 import { CODE_LANGUAGES, NO_LANGUAGE } from "./code-languages";
 
 interface CodeBlockAttrs {
@@ -34,8 +35,13 @@ interface CodeBlockAttrs {
  * appears. Editor chrome that reveals itself under different rules in different
  * places reads as several editors.
  */
-export const CodeBlockView = ({ node, updateAttributes }: NodeViewProps) => {
+export const CodeBlockView = ({
+  editor,
+  node,
+  updateAttributes,
+}: NodeViewProps) => {
   const { t } = useTranslation();
+  const isEditable = useIsEditable(editor);
   const { language } = node.attrs as CodeBlockAttrs;
   const current = language ?? NO_LANGUAGE;
   const label =
@@ -57,35 +63,45 @@ export const CodeBlockView = ({ node, updateAttributes }: NodeViewProps) => {
         className="absolute top-2 right-2 opacity-0 transition-opacity duration-150 group-hover:opacity-100 focus-within:opacity-100"
         contentEditable={false}
       >
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            render={
-              <Button
-                aria-label={t("codeLanguage")}
-                className="bg-background/85 text-muted-foreground hover:text-foreground h-7 px-2 font-sans text-xs backdrop-blur-sm"
-                type="button"
-                variant="ghost"
-              />
-            }
-          >
-            {label}
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="max-h-72 overflow-y-auto">
-            <DropdownMenuRadioGroup
-              onValueChange={handleChange}
-              value={current}
+        {isEditable ? (
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={
+                <Button
+                  aria-label={t("codeLanguage")}
+                  className="bg-popover text-muted-foreground hover:text-foreground h-7 px-2 font-sans text-xs"
+                  type="button"
+                  variant="ghost"
+                />
+              }
             >
-              <DropdownMenuRadioItem value={NO_LANGUAGE}>
-                {t("codeLanguagePlain")}
-              </DropdownMenuRadioItem>
-              {CODE_LANGUAGES.map((entry) => (
-                <DropdownMenuRadioItem key={entry.id} value={entry.id}>
-                  {entry.label}
+              {label}
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              align="end"
+              className="max-h-72 overflow-y-auto"
+            >
+              <DropdownMenuRadioGroup
+                onValueChange={handleChange}
+                value={current}
+              >
+                <DropdownMenuRadioItem value={NO_LANGUAGE}>
+                  {t("codeLanguagePlain")}
                 </DropdownMenuRadioItem>
-              ))}
-            </DropdownMenuRadioGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
+                {CODE_LANGUAGES.map((entry) => (
+                  <DropdownMenuRadioItem key={entry.id} value={entry.id}>
+                    {entry.label}
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ) : (
+          // Still said on a locked page, as a fact rather than as a choice.
+          <span className="text-muted-foreground bg-popover rounded-md px-2 py-1 font-sans text-xs">
+            {label}
+          </span>
+        )}
       </div>
       <pre>
         <NodeViewContent<"code"> as="code" />

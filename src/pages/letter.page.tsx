@@ -168,7 +168,7 @@ export const LetterPage = () => {
         titleTourId="letter-read"
       />
 
-      <PageIntro className="mt-8" delay={0.05} tourStepId="letter-keep">
+      <PageIntro className="mt-8" tourStepId="letter-keep">
         {/* Read-only, so no attachment can be added - but the nodes are still
             in the model, which is what lets an opened letter show the pictures
             it was written with. */}

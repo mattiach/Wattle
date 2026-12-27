@@ -3,7 +3,7 @@ import { listen } from "@tauri-apps/api/event";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { SettingsSection } from "@/components/layout/settings-section";
-import { Segmented } from "@/components/ui/segmented";
+import { Switch } from "@/components/ui/switch";
 import {
   Select,
   SelectContent,
@@ -46,12 +46,6 @@ interface Busy {
 
 /** What the panel is doing about the runtime, as opposed to about a model. */
 type RuntimeTask = "idle" | "starting" | "installing";
-
-/** A boolean, spelled as a choice so it matches the other settings controls. */
-type ToggleChoice = "on" | "off";
-
-/** The same box every control in the settings column stands in. */
-const SEGMENTED_CONTROL = "w-44 p-1 *:flex-1";
 
 /** The frame Rust sends once a download is over, however it ended. */
 const PULL_FINISHED = "done";
@@ -242,8 +236,7 @@ export const AiPanel = () => {
   // On shows the models and wakes a runtime that is already here. It installs
   // nothing: the switch is a decision about this screen, and a reader who only
   // wanted to see what is on offer has not asked for anything to be downloaded.
-  const handleAiChange = async (value: ToggleChoice) => {
-    const on = value === "on";
+  const handleAiChange = async (on: boolean) => {
     setFailure(null);
     dispatch(setAiEnabled(on));
     await dispatch(saveSettingsThunk());
@@ -349,9 +342,9 @@ export const AiPanel = () => {
             />
           ) : null}
 
-          <div className="px-5 py-4">
+          <div>
             {isRunning && installedModels.length === 0 ? (
-              <p className="text-muted-foreground mb-4 text-xs leading-relaxed">
+              <p className="text-muted-foreground pt-4 text-sm leading-relaxed">
                 {t("aiNoModelsYet")}
               </p>
             ) : null}
@@ -381,7 +374,7 @@ interface AssistantSwitchProps {
   /** Held while a download or a setup is in flight: neither survives being
    *  switched off half way through. */
   locked: boolean;
-  onChange: (value: ToggleChoice) => void;
+  onChange: (enabled: boolean) => void;
 }
 
 /** The one decision this section is about. */
@@ -393,23 +386,25 @@ const AssistantSwitch = ({
   const { t } = useTranslation();
 
   return (
-    <div className="flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+    <div className="flex items-center justify-between gap-6 py-4">
       <div className="min-w-0">
-        <p className="text-body-sm text-foreground leading-tight">{t("ai")}</p>
-        <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
+        <p className="text-body-sm text-foreground leading-tight font-medium">
+          {t("ai")}
+        </p>
+        <p
+          className="text-muted-foreground mt-1 text-sm leading-relaxed"
+          id="settings-ai-description"
+        >
           {enabled ? t("aiOnDescription") : t("aiDescription")}
         </p>
       </div>
       <div className="shrink-0">
-        <Segmented<ToggleChoice>
-          className={SEGMENTED_CONTROL}
+        <Switch
+          aria-describedby="settings-ai-description"
+          aria-label={t("ai")}
+          checked={enabled}
           disabled={locked}
-          onValueChange={onChange}
-          options={[
-            { label: t("on"), value: "on" },
-            { label: t("off"), value: "off" },
-          ]}
-          value={enabled ? "on" : "off"}
+          onCheckedChange={onChange}
         />
       </div>
     </div>
@@ -435,7 +430,7 @@ const SetupNotice = ({ failure, working }: SetupNoticeProps) => {
 
   if (working) {
     return (
-      <div aria-live="polite" className="px-5 py-4" role="status">
+      <div aria-live="polite" className="py-4" role="status">
         <p className="text-muted-foreground text-sm leading-relaxed">
           {t("aiPreparing")}
         </p>
@@ -455,7 +450,7 @@ const SetupNotice = ({ failure, working }: SetupNoticeProps) => {
   const isSentence = typeof failure === "string";
 
   return (
-    <div aria-live="polite" className="px-5 py-4" role="status">
+    <div aria-live="polite" className="py-4" role="status">
       <p className="text-destructive text-sm leading-relaxed">
         {isSentence ? failure : t(failure.messageKey)}
       </p>
@@ -486,9 +481,9 @@ const ActiveModelRow = ({
   );
 
   return (
-    <div className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+    <div className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
       <div className="min-w-0">
-        <p className="text-body-sm text-foreground leading-tight">
+        <p className="text-body-sm text-foreground leading-tight font-medium">
           {t("aiActiveModel")}
         </p>
         {/* Assistance is on but nothing is chosen yet: said here, where the
@@ -506,7 +501,11 @@ const ActiveModelRow = ({
         onValueChange={onChange}
         value={activeModel || null}
       >
-        <SelectTrigger className="w-44 shrink-0" size="sm">
+        <SelectTrigger
+          aria-label={`${t("aiActiveModel")}: ${labels[activeModel] ?? t("aiNoModel")}`}
+          className="w-44 shrink-0"
+          size="sm"
+        >
           <SelectValue placeholder={t("aiNoModel")} />
         </SelectTrigger>
         <SelectContent>

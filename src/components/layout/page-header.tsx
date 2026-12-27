@@ -1,14 +1,14 @@
 import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
-import { Link } from "react-router";
 
+import { usePageTitle } from "@/hooks/use-page-title";
 import { PageIntro } from "@/components/layout/page-intro";
-import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 
 interface PageHeaderProps {
   /** Controls for the screen itself, pulled to the right of the title. */
   actions?: ReactNode;
-  /** Accessible name for the way back. Required whenever `backTo` is given. */
+  /** Where the way back leads, in words. Required whenever `backTo` is given. */
   backLabel?: string;
   /** Where the way back leads. Absent on a screen that is its own root. */
   backTo?: string;
@@ -31,20 +31,14 @@ interface PageHeaderProps {
 /**
  * The masthead every screen in the application opens with.
  *
- * There were three of these. The home screen and the spark screens put a line
- * of small caps *above* the title, settings set its title two steps smaller
- * than everyone else's and spaced its description differently, and the
- * calendar had neither. Same block, same job, three shapes - which is what made
- * moving between screens feel like moving between applications.
+ * What this is, then where it sits, then what it is for - and beside the title,
+ * always in the same corner, the one thing the screen is for doing. The action
+ * shares the title's line rather than the block's, so it stays level with the
+ * heading however long the description under it runs in a given language.
  *
- * The order here is the one the archive pages already used, and it is the order that
- * reads: **what this is**, then where it sits, then what it is for. A subtitle
- * above a title is a label on a box; a subtitle under one is a second thought
- * about it.
- *
- * The hairline is part of the header rather than the page: it separates reading
- * the header from acting on whatever is under it, and every screen wants that
- * separation in the same place.
+ * No rule underneath. The size of the title and the space below it already say
+ * where the header ends, and a line drawn under every heading in an application
+ * stops meaning anything by the third one.
  */
 export const PageHeader = ({
   actions,
@@ -54,50 +48,49 @@ export const PageHeader = ({
   subtitle,
   title,
   titleTourId,
-}: PageHeaderProps) => (
-  <PageIntro className="border-hairline border-b pt-14 pb-6">
-    <div className="flex items-start justify-between gap-4">
-      <div className="min-w-0">
-        {/* Beside the title rather than above it: one line, read the way it is
-            used - the way back, then where you are. Pulled left out of the
-            column so the row's first ink still lands on the column edge. */}
-        <div className="flex items-center gap-2.5">
-          {backTo ? (
-            <Button
-              aria-label={backLabel}
-              className="text-muted-foreground -ml-1.5 shrink-0"
-              nativeButton={false}
-              render={<Link to={backTo} />}
-              size="icon-sm"
-              variant="ghost"
-            >
-              <ArrowLeft />
-            </Button>
-          ) : null}
-          {title ? (
-            <h1
-              className="font-heading text-display text-foreground min-w-0 font-medium text-balance"
-              data-tour-step-id={titleTourId}
-            >
-              {title}
-            </h1>
-          ) : null}
-        </div>
-        {subtitle ? (
-          <p className="eyebrow text-faint mt-2">{subtitle}</p>
+}: PageHeaderProps) => {
+  usePageTitle(typeof title === "string" ? title : undefined);
+
+  return (
+    <PageIntro className={backTo ? "pt-7" : "pt-12"}>
+      {/* Above the title and named, so that everything under it - title, date,
+        description, page - starts on the one edge. An arrow on the title's own
+        line pushed the title off it and left the reader to guess where it led.
+        Pulled left by its own padding, so the arrow is what lands there. */}
+      {backTo ? (
+        <ButtonLink
+          className="text-muted-foreground mb-3 -ml-3"
+          size="sm"
+          to={backTo}
+          variant="ghost"
+        >
+          <ArrowLeft />
+          {backLabel}
+        </ButtonLink>
+      ) : null}
+      <div className="flex items-center justify-between gap-6">
+        {title ? (
+          <h1
+            className="font-heading text-display text-foreground min-w-0 font-semibold text-balance wrap-break-word"
+            data-tour-step-id={titleTourId}
+          >
+            {title}
+          </h1>
         ) : null}
-        {description ? (
-          <p className="text-meta text-muted-foreground mt-3 max-w-prose leading-relaxed">
-            {description}
-          </p>
+        {actions ? (
+          <div className="ml-auto flex shrink-0 items-center gap-1">
+            {actions}
+          </div>
         ) : null}
       </div>
-      {/* Pulled back out of the line's height: the controls are taller than the
-          first line of a title, and letting them set the row would push the
-          title below where the other screens put theirs. */}
-      {actions ? (
-        <div className="-my-1 flex shrink-0 items-center gap-1">{actions}</div>
+      {subtitle ? (
+        <p className="text-body-sm text-muted-foreground mt-1">{subtitle}</p>
       ) : null}
-    </div>
-  </PageIntro>
-);
+      {description ? (
+        <p className="text-body-sm text-muted-foreground mt-2 max-w-prose text-pretty">
+          {description}
+        </p>
+      ) : null}
+    </PageIntro>
+  );
+};

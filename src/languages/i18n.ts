@@ -94,6 +94,7 @@ export const initializeI18n = async (lang: string): Promise<void> => {
 
   await Promise.all([loadCatalogue("en"), loadCatalogue(lang)]);
 
+  document.documentElement.lang = lang;
   initialized = true;
 };
 
@@ -107,6 +108,9 @@ export const initializeI18n = async (lang: string): Promise<void> => {
 export const changeAppLanguage = async (lang: string): Promise<void> => {
   await loadCatalogue(lang);
   await i18nextInstance.changeLanguage(lang);
+  // What a screen reader picks its voice by, and what hyphenation, quotation
+  // marks and `:lang()` read: it has to say what is actually on the page.
+  document.documentElement.lang = lang;
 };
 
 export { default } from "i18next";

@@ -188,7 +188,7 @@ function CarouselItem({ className, ...props }: ComponentProps<"div">) {
 
 function CarouselPrevious({
   className,
-  variant = "outline",
+  variant = "ghost",
   size = "icon-sm",
   ...props
 }: ComponentProps<typeof Button>) {
@@ -197,7 +197,7 @@ function CarouselPrevious({
   return (
     <Button
       className={cn(
-        "absolute touch-manipulation rounded-full",
+        "absolute touch-manipulation rounded-md",
         orientation === "horizontal"
           ? "inset-y-0 -left-12 my-auto"
           : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -218,7 +218,7 @@ function CarouselPrevious({
 
 function CarouselNext({
   className,
-  variant = "outline",
+  variant = "ghost",
   size = "icon-sm",
   ...props
 }: ComponentProps<typeof Button>) {
@@ -227,7 +227,7 @@ function CarouselNext({
   return (
     <Button
       className={cn(
-        "absolute touch-manipulation rounded-full",
+        "absolute touch-manipulation rounded-md",
         orientation === "horizontal"
           ? "inset-y-0 -right-12 my-auto"
           : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",

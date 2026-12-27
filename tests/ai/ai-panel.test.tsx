@@ -86,7 +86,7 @@ describe("AI settings panel", () => {
     renderPanel();
 
     await screen.findByText("aiDescription");
-    fireEvent.click(screen.getByRole("button", { name: "on" }));
+    fireEvent.click(screen.getByRole("switch", { name: "ai" }));
 
     expect(await screen.findByText("aiError.unknown")).toBeTruthy();
     expect(invoke).not.toHaveBeenCalledWith("ai_install_ollama");
@@ -109,7 +109,7 @@ describe("AI settings panel", () => {
     });
     const store = renderPanel();
     await screen.findByText("aiDescription");
-    fireEvent.click(screen.getByRole("button", { name: "on" }));
+    fireEvent.click(screen.getByRole("switch", { name: "ai" }));
     const install = await screen.findByRole("button", { name: "aiInstall" });
     fireEvent.click(install);
 

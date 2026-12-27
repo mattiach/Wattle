@@ -56,4 +56,37 @@ describe("entry editor surface", () => {
     expect(screen.queryByText("A gentle prompt")).toBeNull();
     expect(document.querySelector(".ProseMirror")).toBeTruthy();
   });
+
+  it("is a named text field while it can be written in, and a document while it cannot", () => {
+    const page = (editable: boolean) => (
+      <Editor
+        content={{
+          content: [
+            {
+              attrs: { level: 2 },
+              content: [{ text: "A heading", type: "text" }],
+              type: "heading",
+            },
+          ],
+          type: "doc",
+        }}
+        editable={editable}
+      />
+    );
+    const store = configureStore({
+      reducer: { entries: entriesReducer, settings: settingsReducer },
+    });
+    const { rerender } = render(
+      <Provider store={store}>{page(false)}</Provider>
+    );
+
+    expect(screen.queryByRole("textbox")).toBeNull();
+    expect(screen.getByRole("document")).toBeTruthy();
+
+    rerender(<Provider store={store}>{page(true)}</Provider>);
+
+    expect(
+      screen.getByRole("textbox", { name: "entryContentPlaceholder" })
+    ).toBeTruthy();
+  });
 });

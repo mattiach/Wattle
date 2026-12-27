@@ -1,7 +1,7 @@
 /* Wattle export stylesheet.
    Self-contained by requirement: every font is a file in this folder, there is
    no script, and nothing here reaches the network. The palette is the app's own
-   warm paper and ink, and it follows the reader's light or dark preference
+   blossom and leaf, and it follows the reader's light or dark preference
    because an archive is read on someone else's machine. */
 
 @font-face {
@@ -55,13 +55,13 @@
 }
 
 :root {
-  --background: oklch(0.982 0.004 85);
-  --foreground: oklch(0.235 0.008 65);
-  --muted: oklch(0.955 0.005 85);
-  --muted-foreground: oklch(0.545 0.012 68);
-  --hairline: oklch(0.235 0.008 65 / 7%);
-  --border: oklch(0.235 0.008 65 / 10%);
-  --wattle: oklch(0.68 0.13 82);
+  --background: oklch(0.986 0.004 125);
+  --foreground: oklch(0.24 0.032 158);
+  --muted: oklch(0.958 0.011 125);
+  --muted-foreground: oklch(0.49 0.024 152);
+  --hairline: oklch(0.24 0.032 158 / 9%);
+  --border: oklch(0.24 0.032 158 / 14%);
+  --wattle: oklch(0.5 0.112 153);
   --serif: "Literata Export", ui-serif, Georgia, "Times New Roman", serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --reading: 42rem;
@@ -69,13 +69,13 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: oklch(0.185 0.005 70);
-    --foreground: oklch(0.925 0.006 85);
-    --muted: oklch(0.26 0.006 70);
-    --muted-foreground: oklch(0.68 0.011 78);
-    --hairline: oklch(0.93 0.006 85 / 8%);
-    --border: oklch(0.93 0.006 85 / 11%);
-    --wattle: oklch(0.78 0.13 84);
+    --background: oklch(0.196 0.013 162);
+    --foreground: oklch(0.95 0.008 120);
+    --muted: oklch(0.248 0.0184 162);
+    --muted-foreground: oklch(0.735 0.014 140);
+    --hairline: oklch(0.95 0.008 120 / 8%);
+    --border: oklch(0.95 0.008 120 / 13%);
+    --wattle: oklch(0.81 0.128 152);
   }
 }
 
@@ -148,11 +148,8 @@ a:hover {
 }
 
 blockquote {
-  padding-left: 1.25em;
-  margin: 1.15em 0;
+  margin: 1.35em 1.75em;
   font-style: italic;
-  color: var(--muted-foreground);
-  border-left: 2px solid color-mix(in oklch, var(--wattle) 45%, transparent);
 }
 
 blockquote p:last-child {
@@ -237,14 +234,10 @@ ul.tasks li.done {
   margin-bottom: 0.5rem;
   font-size: 0.8125rem;
   color: var(--muted-foreground);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
 }
 
 .kind {
-  padding: 0.1em 0.5em;
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  font-style: italic;
 }
 
 .back {

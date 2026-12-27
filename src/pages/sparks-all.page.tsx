@@ -1,7 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { Search, Trash2 } from "lucide-react";
 import type { ChangeEvent } from "react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useId, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
@@ -44,11 +44,11 @@ interface SparkRowProps {
 
 /**
  * Denser than a card, because the archive is for reading many at once. The
- * date sits on its own rail to the left and the fragment keeps the spark
- * marker, so a month scans as a column of days with thoughts beside them.
+ * date sits on its own rail to the left and the fragment beside it, so a month scans as a column of days with thoughts beside them.
  */
 const SparkRow = ({ onDelete, spark }: SparkRowProps) => {
   const { i18n, t } = useTranslation();
+  const textId = useId();
   const date = fromCalendarDate(spark.entryDate);
 
   const handleConfirmDelete = useCallback(() => {
@@ -56,31 +56,31 @@ const SparkRow = ({ onDelete, spark }: SparkRowProps) => {
   }, [onDelete, spark]);
 
   return (
-    <li className="group/row border-hairline relative border-b last:border-b-0">
+    <li className="group/row relative">
       <Link
-        className="group focus-visible:ring-ring/60 grid grid-cols-[3.5rem_minmax(0,1fr)] gap-4 rounded-lg py-4 outline-none focus-visible:ring-2"
+        className="hover:bg-muted focus-visible:ring-ring -mx-3 grid grid-cols-[3.5rem_minmax(0,1fr)] gap-4 rounded-lg px-3 py-3.5 transition-colors duration-150 outline-none focus-visible:ring-2"
         to={paths.sparks.detail.getHref(spark.id)}
       >
         <div className="pt-0.5">
-          <p className="font-heading text-foreground text-[1.35rem] leading-none font-light tabular-nums">
+          <p className="font-heading text-foreground text-[1.375rem] leading-none font-semibold tabular-nums">
             {new Intl.DateTimeFormat(i18n.language, { day: "numeric" }).format(
               date
             )}
           </p>
-          <p className="text-muted-foreground mt-1.5 text-[0.75rem] leading-tight capitalize">
+          <p className="caption mt-1 first-letter:uppercase">
             {new Intl.DateTimeFormat(i18n.language, {
               weekday: "short",
             }).format(date)}
           </p>
         </div>
-        <div className="spark-rail min-w-0 pr-9 pl-4">
+        <div className="min-w-0 pr-9" id={textId}>
           {spark.snippet ? (
             <Snippet
-              className="text-body-sm text-foreground/90 font-serif leading-relaxed italic"
+              className="text-body text-foreground font-serif leading-relaxed italic"
               snippet={spark.snippet}
             />
           ) : (
-            <p className="text-body-sm text-foreground/90 font-serif leading-relaxed italic">
+            <p className="text-body text-foreground font-serif leading-relaxed italic">
               {spark.preview}
             </p>
           )}
@@ -94,6 +94,7 @@ const SparkRow = ({ onDelete, spark }: SparkRowProps) => {
         title={t("deleteSpark")}
         trigger={
           <Button
+            aria-describedby={textId}
             aria-label={t("deleteSpark")}
             className="text-muted-foreground ease-out-soft hover:text-destructive absolute top-3 right-0 opacity-0 transition-opacity duration-200 group-focus-within/row:opacity-100 group-hover/row:opacity-100 focus-visible:opacity-100"
             size="icon-sm"
@@ -197,10 +198,10 @@ export const SparksAllPage = () => {
 
   const searchField = (
     <div className="relative">
-      <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
+      <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2" />
       <Input
         aria-label={t("searchSparks")}
-        className="h-10 pl-9"
+        className="h-11 pl-10.5"
         disabled={searchDisabled}
         onChange={handleQueryChange}
         placeholder={t("searchSparksPlaceholder")}
@@ -221,14 +222,14 @@ export const SparksAllPage = () => {
       {/* The same sheet the sparks page opens with: reading the archive is the
           most likely moment for the next thought to arrive, and having to
           navigate back to write it down is how thoughts get lost. */}
-      <PageIntro delay={0.05}>
+      <PageIntro>
         <SparkCapture className="mt-8" onSaved={handleCaptured} />
       </PageIntro>
 
       {/* `mt-12`, the gap the sparks page leaves between the sheet and what
           follows it: the two screens keep the same vertical rhythm, so only
           what fills the third block tells them apart. */}
-      <PageIntro className="mt-12" delay={0.1}>
+      <PageIntro className="mt-12">
         {/* The tooltip hangs on a wrapper, not on the field: a disabled input
             emits no pointer events, so a trigger on it would never fire -
             which is exactly when the explanation is needed. */}
@@ -249,12 +250,12 @@ export const SparksAllPage = () => {
       {sparks.length === 0 ? (
         <EmptyState
           body={isSearching ? undefined : t("emptySparksBody")}
-          className="mt-24"
+          className="mt-12"
           title={isSearching ? t("noSparkResults") : t("emptySparksTitle")}
         />
       ) : (
         <div className="mt-10">
-          <p aria-live="polite" className="eyebrow text-faint mb-4">
+          <p aria-live="polite" className="caption mb-6">
             {t("sparkCount", { count: sparks.length })}
           </p>
           {/* Searching answers a different question from browsing: the best
@@ -273,7 +274,7 @@ export const SparksAllPage = () => {
             <div className="flex flex-col gap-10">
               {groupByMonth(sparks).map((group) => (
                 <section key={group.key}>
-                  <h2 className="eyebrow text-faint mb-1">
+                  <h2 className="section-title mb-2 first-letter:uppercase">
                     {monthLabel.format(new Date(`${group.key}-01T00:00:00`))}
                   </h2>
                   <ul className="flex flex-col">

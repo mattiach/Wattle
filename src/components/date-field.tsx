@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Calendar } from "@/components/ui/calendar";
@@ -7,6 +7,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { useCalendarLocale } from "@/hooks/use-calendar-locale";
 import { fromCalendarDate, toCalendarDate } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 
@@ -25,7 +26,7 @@ interface DateFieldProps {
   "aria-label": string;
   /**
    * How the date is set, which is the only thing that differs between the two
-   * places it appears: an entry wears it as a small-caps line above its title,
+   * places it appears: an entry wears it as a quiet line above its title,
    * a spark wears it *as* its title. The affordances - the caret, the focus
    * ring, the truncation - are the same either way and are not this prop's
    * business, so every caller says only what it wants said differently.
@@ -75,27 +76,7 @@ export const DateField = ({
       }).format(selected)
     : "";
 
-  // `Intl` rather than a date library's locale objects: the language picker
-  // offers sixteen codes and only two have catalogues, so a locale import would
-  // put fourteen of them into English months. `Intl` speaks all of them, and it
-  // is what every other date in Wattle is already written with.
-  const formatters = useMemo(() => {
-    const month = new Intl.DateTimeFormat(i18n.language, { month: "long" });
-    const monthShort = new Intl.DateTimeFormat(i18n.language, {
-      month: "short",
-    });
-    const weekday = new Intl.DateTimeFormat(i18n.language, {
-      weekday: "short",
-    });
-    const year = new Intl.DateTimeFormat(i18n.language, { year: "numeric" });
-    return {
-      formatCaption: (date: Date) =>
-        `${month.format(date)} ${year.format(date)}`,
-      formatMonthDropdown: (date: Date) => monthShort.format(date),
-      formatWeekdayName: (date: Date) => weekday.format(date),
-      formatYearDropdown: (date: Date) => year.format(date),
-    };
-  }, [i18n.language]);
+  const { formatters, labels } = useCalendarLocale();
 
   const thisYear = new Date().getFullYear();
 
@@ -114,12 +95,13 @@ export const DateField = ({
       <PopoverTrigger
         render={
           <button
-            aria-label={ariaLabel}
+            // Named after the field *and* what is in it: a label on its own
+            // replaces the date for anybody listening to it.
+            aria-label={`${ariaLabel}: ${formatted}`}
             className={cn(
-              // Opacity rather than a colour, so the same hover reads at both
-              // sizes: a title is already `text-foreground` and has nowhere
-              // darker to go.
-              "focus-visible:ring-ring/60 min-w-0 cursor-pointer truncate rounded-sm text-left transition-opacity duration-150 outline-none hover:opacity-70 focus-visible:ring-2 disabled:cursor-default disabled:hover:opacity-100",
+              // An underline rather than a fade: it reads the same at both sizes,
+              // and a date being pointed at is no moment to take ink off it.
+              "focus-visible:ring-ring decoration-muted-foreground -my-1 min-w-0 cursor-pointer truncate rounded-sm py-1 text-left underline-offset-4 outline-none hover:underline hover:decoration-1 focus-visible:ring-2 disabled:cursor-default disabled:no-underline",
               className
             )}
             disabled={disabled}
@@ -136,6 +118,7 @@ export const DateField = ({
           defaultMonth={selected}
           endMonth={new Date(thisYear + YEARS_FORWARD, 11)}
           formatters={formatters}
+          labels={labels}
           mode="single"
           onSelect={handleSelect}
           selected={selected}

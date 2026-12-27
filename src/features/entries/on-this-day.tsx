@@ -20,6 +20,7 @@ import {
   arrivalInitial,
   arrivalTransition,
 } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 import { paths } from "@/routing/paths";
 
 import type { ReactNode } from "react";
@@ -47,36 +48,41 @@ const MemoryCard = ({ memory }: MemoryCardProps) => {
 
   return (
     <Link
-      className="group block rounded-xl outline-none"
+      className="group focus-visible:ring-ring block h-full rounded-lg outline-none focus-visible:ring-2"
       to={paths.entries.detail.getHref(memory.id)}
     >
-      <Card className="bg-memory-surface ease-out-soft group-hover:border-border group-focus-visible:border-border group-focus-visible:ring-ring/60 flex items-start gap-4 p-5 transition-all duration-200 group-focus-visible:ring-2">
+      <Card className="bg-memory-surface group-hover:bg-accent flex h-full items-start gap-4 border-transparent p-5 transition-colors duration-150">
         {thumbnail ? (
           // biome-ignore lint/correctness/useImageSize: an attachment's natural dimensions are not stored, and the thumbnail is cropped to a fixed box
           <img
             alt=""
-            className="ring-hairline size-14 shrink-0 rounded-lg object-cover ring-1"
+            className="ring-hairline size-14 shrink-0 rounded-md object-cover ring-1"
             loading="lazy"
             src={thumbnail}
           />
         ) : null}
-        <div className="min-w-0">
-          <p className="eyebrow text-wattle-ink">
-            {t("yearsAgo", { count: memory.yearsAgo })}
-          </p>
+        <div className="flex h-full min-w-0 flex-col">
           {/* Set in the reading face, one step down and muted: a memory
               recedes rather than announces. */}
-          <h3 className="text-body-sm text-foreground mt-1.5 font-serif leading-snug font-medium">
+          <h3 className="text-section text-foreground font-serif font-semibold text-pretty">
             {memory.title || (
               <span className="text-memory italic">{t("untitled")}</span>
             )}
           </h3>
           {memory.preview ? (
-            <p className="text-memory text-meta mt-1.5 line-clamp-2 font-serif leading-relaxed">
+            <p className="text-memory text-body-sm mt-1 line-clamp-2 font-serif">
               {memory.preview}
             </p>
           ) : null}
-          <p className="text-memory mt-2 text-[0.75rem]">{date}</p>
+          {/* The distance first, because it is why the page is here; the date
+              after it, because it is only which one. Under the writing, never
+              over it: a label above a title is read before the title is. */}
+          <p className="caption mt-auto flex flex-wrap gap-x-3 pt-3">
+            <span className="text-foreground font-medium">
+              {t("yearsAgo", { count: memory.yearsAgo })}
+            </span>
+            <span>{date}</span>
+          </p>
         </div>
       </Card>
     </Link>
@@ -129,8 +135,8 @@ const MemoriesHeader = ({
 
   return (
     <div className="mb-3 flex items-center justify-between gap-4">
-      <h2 className="eyebrow text-faint">{title}</h2>
-      <div className="flex items-center gap-1">
+      <h2 className="section-title">{title}</h2>
+      <div className="-mr-2 flex items-center gap-1">
         {children}
         <Button
           aria-label={t("dismiss")}
@@ -168,7 +174,7 @@ export const OnThisDay = ({ memories, onDismiss }: OnThisDayProps) => {
 
   const title = allFallOnToday(memories) ? t("onThisDay") : t("aroundThisTime");
 
-  // One or two stay as they were: a list that short is read at a glance, and
+  // One or two are simply there, side by side: that few are read at a glance, and
   // putting it behind a control would be asking for a gesture to see what is
   // already visible.
   //
@@ -177,7 +183,7 @@ export const OnThisDay = ({ memories, onDismiss }: OnThisDayProps) => {
   // the next card is what says there are others. Deliberately not a count -
   // "1 of 5" turns remembering into a queue to get through.
   const body =
-    memories.length >= MEMORIES_SHOWN_PLAIN ? (
+    memories.length > MEMORIES_SHOWN_PLAIN ? (
       <Carousel opts={{ align: "start" }}>
         <MemoriesHeader onDismiss={onDismiss} title={title}>
           <CarouselPrevious
@@ -200,7 +206,12 @@ export const OnThisDay = ({ memories, onDismiss }: OnThisDayProps) => {
     ) : (
       <>
         <MemoriesHeader onDismiss={onDismiss} title={title} />
-        <ul className="flex flex-col gap-3">
+        <ul
+          className={cn(
+            "grid gap-3",
+            memories.length === MEMORIES_SHOWN_PLAIN && "sm:grid-cols-2"
+          )}
+        >
           {memories.map((memory) => (
             <li key={memory.id}>
               <MemoryCard memory={memory} />

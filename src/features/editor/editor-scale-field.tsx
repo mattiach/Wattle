@@ -55,7 +55,7 @@ export const EditorScaleField = () => {
         >
           Aa
         </span>
-        <span className="text-[0.65rem] leading-none">
+        <span className="text-[0.6875rem] leading-tight">
           {t(EDITOR_SCALE_LABEL_KEYS[scale])}
         </span>
       </>
@@ -65,7 +65,8 @@ export const EditorScaleField = () => {
 
   return (
     <Segmented<EditorScale>
-      className="w-56 p-1 *:flex-1"
+      aria-label={t("editorScale")}
+      className="w-68 p-1 *:flex-1"
       itemClassName="h-auto flex-col justify-end gap-1.5 px-0 py-2"
       onValueChange={handleValueChange}
       options={options}

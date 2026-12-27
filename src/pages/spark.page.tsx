@@ -3,7 +3,7 @@ import type { JSONContent } from "@tiptap/core";
 import { SquarePen, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router";
+import { useNavigate, useParams, useSearchParams } from "react-router";
 
 import { indexEntry } from "@/features/ai/functions/memories";
 import { ConfirmDialog } from "@/components/confirm-dialog";
@@ -12,10 +12,11 @@ import { EmptyState } from "@/components/empty-state";
 import { PageIntro } from "@/components/layout/page-intro";
 import { SparkComposer } from "@/features/sparks/spark-composer";
 import { SparkPageHeader } from "@/features/sparks/spark-page-header";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { docToText, isPlainSpark, textToDoc } from "@/lib/spark-content";
 import { useAppDispatch } from "@/redux/hooks";
 import { removeEntry, saveEntry } from "@/redux/slices/entries/entries.slice";
+import { usePageTitle } from "@/hooks/use-page-title";
 import { paths } from "@/routing/paths";
 
 /** `get_entry` as it comes off the wire: the document is still a string. */
@@ -52,6 +53,8 @@ export const SparkPage = () => {
   const [entryDate, setEntryDate] = useState("");
   const [status, setStatus] = useState<LoadStatus>("loading");
   const [editing, setEditing] = useState(searchParams.has("edit"));
+  // Its heading is a date and a control, so the header cannot name the page.
+  usePageTitle(t("dailySparks"));
 
   useEffect(() => {
     if (Number.isNaN(sparkId)) {
@@ -179,14 +182,15 @@ export const SparkPage = () => {
         title={
           <DateField
             aria-label={t("sparkDate")}
+            className="first-letter:uppercase"
             onChange={handleDateChange}
             value={entryDate}
           />
         }
       />
 
-      <PageIntro delay={0.05}>
-        <article className="spark-rail mt-8 pl-6">
+      <PageIntro>
+        <article className="mt-8">
           {editing ? (
             <SparkComposer
               autoFocus
@@ -196,7 +200,7 @@ export const SparkPage = () => {
               submitLabel={t("save")}
             />
           ) : (
-            <p className="text-foreground font-serif text-[1.25rem] leading-relaxed whitespace-pre-wrap italic">
+            <p className="text-foreground max-w-reading font-serif text-[1.5rem] leading-relaxed text-pretty whitespace-pre-wrap italic">
               {text}
             </p>
           )}
@@ -206,20 +210,21 @@ export const SparkPage = () => {
       {/* Written with the full editor, before sparks were plain text. Nothing
           about it is invalid; it simply needs the editor that can open it. */}
       {isPlain ? null : (
-        <div className="border-hairline bg-muted/40 mt-8 rounded-xl border p-5">
-          <p className="eyebrow text-faint">{t("sparkRichBadge")}</p>
-          <p className="text-body-sm text-muted-foreground mt-2 leading-relaxed">
+        <div className="bg-muted mt-8 rounded-lg p-5">
+          <p className="text-body-sm text-foreground font-medium">
+            {t("sparkRichBadge")}
+          </p>
+          <p className="text-body-sm text-muted-foreground mt-1">
             {t("sparkRichBody")}
           </p>
-          <Button
+          <ButtonLink
             className="mt-4"
-            nativeButton={false}
-            render={<Link to={paths.entries.detail.getHref(sparkId)} />}
             size="sm"
+            to={paths.entries.detail.getHref(sparkId)}
             variant="outline"
           >
             {t("sparkOpenAsEntry")}
-          </Button>
+          </ButtonLink>
         </div>
       )}
 

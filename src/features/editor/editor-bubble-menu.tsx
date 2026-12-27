@@ -4,13 +4,13 @@ import {
   AlignLeft,
   AlignRight,
   Bold,
+  Bot,
   Check,
   Code,
   Heading1,
   Heading2,
   Italic,
   Link as LinkIcon,
-  Sparkles,
   Strikethrough,
   Underline as UnderlineIcon,
 } from "lucide-react";
@@ -32,7 +32,10 @@ interface EditorBubbleMenuProps {
 }
 
 const menuClassName =
-  "flex items-center gap-0.5 rounded-xl bg-popover p-2 shadow-float duration-150 animate-in fade-in zoom-in-95 z-100";
+  "flex items-center gap-0.5 rounded-lg border border-border bg-popover p-1 shadow-float duration-150 animate-in fade-in zoom-in-95 z-100";
+
+/** Kept off the window's edge, where it would read as cut rather than placed. */
+const menuOptions = { shift: { padding: 8 } } as const;
 
 interface MarkButtonProps {
   icon: ComponentType<{ className?: string }>;
@@ -171,7 +174,11 @@ export const EditorBubbleMenu = ({ editor }: EditorBubbleMenuProps) => {
 
   if (rewriting) {
     return (
-      <BubbleMenu className={menuClassName} editor={editor}>
+      <BubbleMenu
+        className={menuClassName}
+        editor={editor}
+        options={menuOptions}
+      >
         <AiRewritePopover
           editor={editor}
           onClose={stopRewriting}
@@ -183,7 +190,11 @@ export const EditorBubbleMenu = ({ editor }: EditorBubbleMenuProps) => {
 
   if (isEditingLink) {
     return (
-      <BubbleMenu className={menuClassName} editor={editor}>
+      <BubbleMenu
+        className={menuClassName}
+        editor={editor}
+        options={menuOptions}
+      >
         <form className="flex items-center gap-1" onSubmit={handleLinkSubmit}>
           <input
             className="placeholder:text-placeholder w-56 bg-transparent px-2.5 py-1 text-sm outline-none"
@@ -201,7 +212,7 @@ export const EditorBubbleMenu = ({ editor }: EditorBubbleMenuProps) => {
   }
 
   return (
-    <BubbleMenu className={menuClassName} editor={editor}>
+    <BubbleMenu className={menuClassName} editor={editor} options={menuOptions}>
       <MarkButton
         icon={Bold}
         isActive={editor.isActive("bold")}
@@ -284,7 +295,7 @@ export const EditorBubbleMenu = ({ editor }: EditorBubbleMenuProps) => {
             size="icon-sm"
             variant="ghost"
           >
-            <Sparkles />
+            <Bot />
           </Button>
         </>
       ) : null}

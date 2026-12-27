@@ -13,13 +13,31 @@ vi.mock("react-i18next", () => ({
 
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
   vi.useRealTimers();
 });
 
 beforeEach(() => {
+  stubLayoutObservers();
   vi.useFakeTimers();
   vi.setSystemTime(new Date(2026, 5, 15));
 });
+
+/** What the carousel measures itself with, none of which jsdom has. */
+const stubLayoutObservers = () => {
+  class Observer {
+    disconnect = vi.fn();
+    observe = vi.fn();
+    unobserve = vi.fn();
+  }
+  vi.stubGlobal("IntersectionObserver", Observer);
+  vi.stubGlobal("ResizeObserver", Observer);
+  vi.stubGlobal("matchMedia", () => ({
+    addEventListener: vi.fn(),
+    matches: false,
+    removeEventListener: vi.fn(),
+  }));
+};
 
 const memory = {
   entryDate: "2024-06-15",
@@ -68,5 +86,27 @@ describe("On This Day memories", () => {
     );
 
     expect(container.innerHTML).toBe("");
+  });
+
+  it("shows two memories at once, and adds controls only from the third", () => {
+    const memories = [
+      memory,
+      { ...memory, entryDate: "2023-06-15", id: 9, title: "Another" },
+      { ...memory, entryDate: "2022-06-15", id: 10, title: "A third" },
+    ];
+    const block = (count: number) => (
+      <MemoryRouter>
+        <OnThisDay memories={memories.slice(0, count)} onDismiss={vi.fn()} />
+      </MemoryRouter>
+    );
+    const { rerender } = render(block(2));
+
+    expect(screen.getAllByRole("link")).toHaveLength(2);
+    expect(screen.queryByRole("button", { name: "memoryNext" })).toBeNull();
+
+    rerender(block(3));
+
+    expect(screen.getAllByRole("link")).toHaveLength(3);
+    expect(screen.getByRole("button", { name: "memoryNext" })).toBeTruthy();
   });
 });

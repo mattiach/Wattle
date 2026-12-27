@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { useAppSelector } from "@/redux/hooks";
 
 import { useAttachmentOwner } from "../attachment-owner-context";
+import { useIsEditable } from "../hooks/use-is-editable";
 import { useWattleDir } from "../wattle-dir-context";
 import { attachmentRemoveClassName } from "./attachment-frame";
 
@@ -20,11 +21,16 @@ interface FileAttachmentAttrs {
 
 /** Both trailing controls, so they cannot drift apart from each other. */
 const chipControlClassName =
-  "shrink-0 rounded-full p-1.5 text-muted-foreground opacity-0 transition-opacity duration-150 focus-visible:opacity-100 group-hover:opacity-100";
+  "shrink-0 rounded-md p-1.5 text-muted-foreground opacity-0 transition-opacity duration-150 focus-visible:opacity-100 group-hover:opacity-100";
 
-export const FileAttachmentView = ({ node, deleteNode }: NodeViewProps) => {
+export const FileAttachmentView = ({
+  editor,
+  node,
+  deleteNode,
+}: NodeViewProps) => {
   const { t } = useTranslation();
   const wattleDir = useWattleDir();
+  const isEditable = useIsEditable(editor);
   const { path, attachmentId } = node.attrs as FileAttachmentAttrs;
   // Both are read unconditionally - a hook cannot be skipped - and the owner
   // wins when there is one. With no provider above it this is an entry, and
@@ -78,22 +84,25 @@ export const FileAttachmentView = ({ node, deleteNode }: NodeViewProps) => {
         >
           <Download className="size-3.5" />
         </button>
-        <button
-          aria-label={t("removeAttachment")}
-          className={cn(
-            "shrink-0",
-            attachmentRemoveClassName,
-            // Flat against the chip rather than the raised pill the media
-            // nodes wear: there it floats over a picture, here it sits on a
-            // surface that is already a control - and recedes to match the
-            // control beside it until it is hovered.
-            "text-muted-foreground bg-transparent shadow-none backdrop-blur-none"
-          )}
-          onClick={deleteNode}
-          type="button"
-        >
-          <X className="size-3.5" />
-        </button>
+        {/* Opening and saving a copy are reading; only this one is a change. */}
+        {isEditable ? (
+          <button
+            aria-label={t("removeAttachment")}
+            className={cn(
+              "shrink-0",
+              attachmentRemoveClassName,
+              // Flat against the chip rather than the raised pill the media
+              // nodes wear: there it floats over a picture, here it sits on a
+              // surface that is already a control - and recedes to match the
+              // control beside it until it is hovered.
+              "text-muted-foreground border-transparent bg-transparent"
+            )}
+            onClick={deleteNode}
+            type="button"
+          >
+            <X className="size-3.5" />
+          </button>
+        ) : null}
       </span>
     </NodeViewWrapper>
   );

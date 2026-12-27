@@ -7,6 +7,7 @@ import { PageTour } from "@/components/widgets/guidance/page-tour";
 import { TopNav } from "@/components/widgets/navigation/top-nav";
 import { cn } from "@/lib/utils";
 import { useAppSelector } from "@/redux/hooks";
+import { useRouteFocus } from "@/routing/hooks/use-route-focus";
 
 /**
  * Setting up a journal happens once, and never again.
@@ -29,6 +30,7 @@ const Onboarding = lazy(async () => ({
 export const AppLayout = () => {
   const navigation = useAppSelector((state) => state.settings.navigation);
   const onboarded = useAppSelector((state) => state.settings.onboarded);
+  useRouteFocus();
 
   // Instead of the application rather than over it: a journal that has never
   // been set up has no screen worth showing behind a dialog, and rendering the

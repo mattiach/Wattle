@@ -1,7 +1,8 @@
+/* Hallmark · v2.0.0 · redesign: restyle · scope: app · shape: app screen · theme: brand (Wattle) · modes: light+dark */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/commissioner";
 @import "@fontsource-variable/literata";
 /* Every palette there is, and the families they ask for: one generated file,
    written by `scripts/generate-themes.js` from whatever sits in `themes/`.
@@ -17,6 +18,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Headings are the application talking, so they are set in its own face.
+     Serif is kept for what somebody wrote: an entry's title, a spark, a
+     letter. That is the whole difference between the two on screen, and it
+     only works while neither borrows the other's. */
   /* Indirected, exactly as the reading widths further down are, and for the
      same reason: `inline` bakes the value into the utility, so a family named
      here could never be moved at runtime. Named here, chosen in `:root`, and
@@ -24,7 +29,7 @@
   --font-sans: var(--sans);
   --font-serif: var(--serif);
   --font-mono: var(--mono);
-  --font-heading: var(--serif);
+  --font-heading: var(--sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -67,21 +72,22 @@
   --color-assist-ink: var(--assist-ink);
   --color-faint: var(--faint);
   --color-placeholder: var(--placeholder);
+  --color-scrim: var(--scrim);
   --radius-sm: calc(var(--radius) * 0.5);
   --radius-md: calc(var(--radius) * 0.75);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.5);
   --radius-2xl: calc(var(--radius) * 2);
   --radius-3xl: calc(var(--radius) * 3);
-  --text-display: 2.5rem;
-  --text-display--line-height: 1.1;
-  --text-display--letter-spacing: -0.02em;
-  --text-title: 2rem;
-  --text-title--line-height: 1.2;
-  --text-title--letter-spacing: -0.02em;
-  --text-eyebrow: 0.6875rem;
-  --text-eyebrow--line-height: 1rem;
-  --text-eyebrow--letter-spacing: 0.08em;
+  --text-display: 2.125rem;
+  --text-display--line-height: 1.2;
+  --text-display--letter-spacing: -0.022em;
+  --text-title: 1.625rem;
+  --text-title--line-height: 1.25;
+  --text-title--letter-spacing: -0.018em;
+  --text-section: 1.125rem;
+  --text-section--line-height: 1.35;
+  --text-section--letter-spacing: -0.01em;
   /* The three sizes everything below a title is set in. They replace the
      ad-hoc `text-[0.9375rem]` / `text-[1.05rem]` values that had drifted
      apart across screens. */
@@ -97,116 +103,139 @@
   --spacing-reading: var(--width-reading);
   --spacing-column: var(--width-column);
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  /* Three elevations by role, so a hover, a popover and the floating bar stop
-     inventing their own one-off shadows. */
-  --shadow-raise: 0 1px 2px oklch(0 0 0 / 0.05);
-  --shadow-float: 0 8px 30px oklch(0 0 0 / 0.12);
+  /* Two elevations by role: what opens over the page, and the bar that lives
+     over it. Nothing *on* the page casts a shadow - a row is separated by a
+     rule, a sheet by its surface. */
+  --shadow-float:
+    0 1px 2px oklch(from var(--shadow) l c h / 0.08),
+    0 12px 32px -4px oklch(from var(--shadow) l c h / 0.18);
   --shadow-bar:
-    0 1px 2px oklch(0 0 0 / 0.04), 0 10px 36px -8px oklch(0 0 0 / 0.18);
+    0 1px 2px oklch(from var(--shadow) l c h / 0.08),
+    0 8px 20px -4px oklch(from var(--shadow) l c h / 0.14);
 }
 
-/* Warm "paper & ink" palette: a quiet neutral base with a single wattle
-   accent used only for focus, active nav and the saved indicator.
+/* Wattle: the tree the application is named after. Yellow blossom against a
+   green leaf, by day and by night.
 
-   **The paper is paper, not white.** It used to sit at 0.982 with the card at
-   1.0 - a difference of under two per cent, which on a bright screen is no
-   difference at all. Every raised surface in the application depends on that
-   gap: a card, a popover, and above all the floating bar, which is a pale
-   translucent surface and had nothing to be pale *against*. In dark mode the
-   same design worked because the gap there was real. So the ground moved down
-   and the raised surfaces moved up, and the separations everything is built on
-   exist in both themes now instead of one. */
+   Two colours with two jobs. The blossom is a fill, spent on the action a
+   screen is for and on the days that have been written. The leaf is a line:
+   where you are, what is focused, what is a link. A yellow has to be browned
+   before it can be read on paper, so it is never asked to be text.
+
+   Every colour here and in `themes/` is measured, not judged: ink holds 7:1 and
+   muted text 4.5:1 on *every* surface of the palette, the hover fill included,
+   and a mark holds 3:1 on the page. Night is the same hue as day, never a grey
+   that every theme shares.
+
+   The page itself stays close to white, or close to black: a tinted ground is
+   a filter over somebody's writing. What makes a palette recognisable is the
+   layer above it - the surfaces, the ink, the mark and the one filled action -
+   so that is where the colour is spent. */
 :root {
-  --background: oklch(0.967 0.005 85);
-  --foreground: oklch(0.235 0.008 65);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.235 0.008 65);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.235 0.008 65);
-  --primary: oklch(0.28 0.011 65);
-  --primary-foreground: oklch(0.985 0.003 85);
-  --secondary: oklch(0.932 0.007 85);
-  --secondary-foreground: oklch(0.3 0.01 65);
-  --muted: oklch(0.94 0.006 85);
-  --muted-foreground: oklch(0.522 0.012 68);
-  --accent: oklch(0.918 0.009 82);
-  --accent-foreground: oklch(0.28 0.011 65);
-  --destructive: oklch(0.55 0.19 25);
-  /* Ink at a low alpha, as before, but enough of it to be seen on paper this
-     bright. At 10% a hairline between two cards was a rumour. */
-  --border: oklch(0.235 0.008 65 / 15%);
-  --hairline: oklch(0.235 0.008 65 / 10%);
-  --input: oklch(0.235 0.008 65 / 17%);
-  --ring: oklch(0.63 0.11 78);
-  --wattle: oklch(0.68 0.13 82);
+  --background: oklch(0.986 0.004 125);
+  --foreground: oklch(0.24 0.032 158);
+  --card: oklch(0.998 0.0013 125);
+  --popover: oklch(0.999 0.0006 125);
+  /* The blossom, as a fill: the one action a screen exists for, with ink on it
+     and never white. */
+  --primary: oklch(0.86 0.172 92);
+  --primary-foreground: oklch(0.24 0.04 120);
+  --secondary: oklch(0.944 0.0137 125);
+  --muted: oklch(0.958 0.011 125);
+  --muted-foreground: oklch(0.49 0.024 152);
+  --accent: oklch(0.926 0.0175 125);
+  --destructive: oklch(0.515 0.19 27);
+  /* The leaf. A mark, a ring or a rule needs 3:1 against the page, which the
+     blossom above does not have by day. */
+  --ring: oklch(0.5 0.112 153);
+  --wattle: oklch(0.5 0.112 153);
   /* Cool and low-chroma, deliberately not the accent: an AI surface must never
      look like the journal's own. */
-  --assist: oklch(0.52 0.06 250);
+  --assist: oklch(0.48 0.105 262);
+  --border: oklch(0.24 0.032 158 / 14%);
+  --hairline: oklch(0.24 0.032 158 / 9%);
+  --input: oklch(0.24 0.032 158 / 34%);
   /* Resurfaced writing recedes through size, weight and surface - never
-     through contrast. Its lightness matches `--muted-foreground`, which
-     already passes AA here, so recession costs no legibility. */
-  --memory: oklch(0.522 0.012 68);
-  --memory-surface: oklch(0.235 0.008 65 / 4%);
+     through contrast. */
+  --memory: oklch(0.49 0.024 152);
+  --memory-surface: oklch(0.958 0.011 125);
+  --chart-1: oklch(0.5 0.112 153);
+  --chart-2: oklch(0.55 0.11 262);
+  --chart-3: oklch(0.55 0.11 322);
+  --chart-4: oklch(0.55 0.11 132);
+  /* What dims the page under a dialog or a tour: the ink, never a flat black. */
+  --scrim: oklch(from var(--foreground) l c h / 38%);
+  /* The page with the scrim already on it, for the one strip it cannot reach. */
+  --scrimmed: color-mix(in srgb, var(--background) 62%, var(--foreground));
+  /* Shadow is the ink too, so it belongs to the paper it falls on. */
+  --shadow: var(--foreground);
+  --chart-5: oklch(0.55 0.11 22);
+
+  /* Said once and followed by every palette: text on a surface is the ink, and
+     the parts shadcn names separately are parts this application does not tell
+     apart. A theme that wants one to differ may still declare it. */
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--hairline);
+  --sidebar-ring: var(--ring);
+
   /* Code, in the same voice as everything else. A highlight.js theme would
      arrive with its own palette and ignore all of this, so the grammar's
      classes are mapped onto six low-chroma hues instead - near the charts in
      saturation, nowhere near a terminal. A comment recedes rather than
      colours: it is the one token that is meant to be skipped. */
-  --code-keyword: oklch(0.5 0.11 300);
-  --code-string: oklch(0.5 0.09 145);
-  --code-number: oklch(0.55 0.12 40);
-  --code-function: oklch(0.5 0.1 250);
-  --code-type: oklch(0.5 0.09 195);
-  --code-punctuation: oklch(0.5 0.012 68);
-  --chart-1: oklch(0.68 0.13 82);
-  --chart-2: oklch(0.6 0.1 120);
-  --chart-3: oklch(0.55 0.09 220);
-  --chart-4: oklch(0.5 0.11 300);
-  --chart-5: oklch(0.6 0.14 30);
-  --radius: 0.75rem;
+  --code-keyword: oklch(0.47 0.12 300);
+  --code-string: oklch(0.46 0.09 150);
+  --code-number: oklch(0.49 0.12 40);
+  --code-function: oklch(0.47 0.11 250);
+  --code-type: oklch(0.46 0.08 200);
+  --code-punctuation: oklch(0.47 0.012 140);
+  --radius: 0.625rem;
 
   /* The default typography, which a whole theme is free to replace. Serif is
      what you wrote and sans is the application talking - the one distinction no
      theme may collapse, which is why every one of them names two families. */
-  --sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --sans: "Commissioner Variable", ui-sans-serif, system-ui, sans-serif;
   --serif: "Literata Variable", ui-serif, Georgia, serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-  --sidebar: oklch(0.97 0.005 85);
-  --sidebar-foreground: oklch(0.235 0.008 65);
-  --sidebar-primary: oklch(0.28 0.011 65);
-  --sidebar-primary-foreground: oklch(0.985 0.003 85);
-  --sidebar-accent: oklch(0.936 0.008 82);
-  --sidebar-accent-foreground: oklch(0.28 0.011 65);
-  --sidebar-border: oklch(0.235 0.008 65 / 10%);
-  --sidebar-ring: oklch(0.63 0.11 78);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 .dark {
-  --background: oklch(0.185 0.005 70);
-  --foreground: oklch(0.925 0.006 85);
-  --card: oklch(0.222 0.006 70);
-  --card-foreground: oklch(0.925 0.006 85);
-  --popover: oklch(0.235 0.006 70);
-  --popover-foreground: oklch(0.925 0.006 85);
-  --primary: oklch(0.925 0.006 85);
-  --primary-foreground: oklch(0.205 0.006 70);
-  --secondary: oklch(0.27 0.007 70);
-  --secondary-foreground: oklch(0.925 0.006 85);
-  --muted: oklch(0.26 0.006 70);
-  --muted-foreground: oklch(0.68 0.011 78);
-  --accent: oklch(0.295 0.008 72);
-  --accent-foreground: oklch(0.945 0.006 85);
-  --destructive: oklch(0.68 0.17 25);
-  --border: oklch(0.93 0.006 85 / 11%);
-  --hairline: oklch(0.93 0.006 85 / 8%);
-  --input: oklch(0.93 0.006 85 / 14%);
-  --ring: oklch(0.72 0.11 80);
-  --wattle: oklch(0.78 0.13 84);
-  /* Kept below the foreground (0.925) on purpose: at night the assistant must
-     not be the brightest thing on the page. */
-  --assist: oklch(0.74 0.06 250);
-  --memory: oklch(0.68 0.008 78);
-  --memory-surface: oklch(0.93 0.006 85 / 4%);
+  --background: oklch(0.196 0.013 162);
+  --foreground: oklch(0.95 0.008 120);
+  --card: oklch(0.232 0.0179 162);
+  --popover: oklch(0.262 0.0187 162);
+  --primary: oklch(0.87 0.166 92);
+  --primary-foreground: oklch(0.23 0.04 110);
+  --secondary: oklch(0.278 0.0196 162);
+  --muted: oklch(0.248 0.0184 162);
+  --muted-foreground: oklch(0.735 0.014 140);
+  --accent: oklch(0.304 0.0213 162);
+  --destructive: oklch(0.73 0.16 27);
+  --ring: oklch(0.81 0.128 152);
+  --wattle: oklch(0.81 0.128 152);
+  --assist: oklch(0.79 0.088 262);
+  --border: oklch(0.95 0.008 120 / 13%);
+  --hairline: oklch(0.95 0.008 120 / 8%);
+  --input: oklch(0.95 0.008 120 / 26%);
+  --memory: oklch(0.735 0.014 140);
+  --memory-surface: oklch(0.248 0.0184 162);
+  --chart-1: oklch(0.81 0.128 152);
+  --chart-2: oklch(0.78 0.1 262);
+  --chart-3: oklch(0.78 0.1 322);
+  --chart-4: oklch(0.78 0.1 132);
+  --scrim: oklch(0.1 0.01 160 / 62%);
+  --scrimmed: color-mix(in srgb, var(--background) 38%, oklch(0.1 0.01 160));
+  --shadow: oklch(0.05 0.006 160);
+  --chart-5: oklch(0.78 0.1 22);
   /* Lighter and a shade less saturated than by day: on a dark surface the same
      chroma reads as neon, which is the look this palette exists to avoid. */
   --code-keyword: oklch(0.76 0.1 300);
@@ -214,41 +243,29 @@
   --code-number: oklch(0.78 0.1 45);
   --code-function: oklch(0.76 0.09 250);
   --code-type: oklch(0.76 0.08 195);
-  --code-punctuation: oklch(0.7 0.012 78);
-  --sidebar: oklch(0.205 0.006 70);
-  --sidebar-foreground: oklch(0.925 0.006 85);
-  --sidebar-primary: oklch(0.925 0.006 85);
-  --sidebar-primary-foreground: oklch(0.205 0.006 70);
-  --sidebar-accent: oklch(0.295 0.008 72);
-  --sidebar-accent-foreground: oklch(0.945 0.006 85);
-  --sidebar-border: oklch(0.93 0.006 85 / 11%);
-  --sidebar-ring: oklch(0.72 0.11 80);
+  --code-punctuation: oklch(0.72 0.012 120);
 }
 
 /* ── Text contrast ───────────────────────────────────────────────────────
    Derived from whichever palette is in force, so every theme gets them.
 
-   `--faint` and `--placeholder` replace `text-muted-foreground/NN`. On paper,
-   a muted colour at 50-70% alpha fell to 2-3:1 and stopped being readable; by
-   day the muted ink is already as quiet as text can be, so only the night
-   keeps the fade.
+   `--faint` and `--placeholder` are the muted ink itself. They used to fade it
+   further, which took a label or a hint to 2-3:1; the muted ink is already as
+   quiet as text can be while it can still be read.
 
-   `--wattle-ink` and `--assist-ink` are the accents when they are *text*. A
-   theme's accent is its button colour, and a pale one (Candy, the default's
-   0.68) is fine as a fill and illegible as a letter. Capped at 0.5 lightness
-   by day, which holds 4.5:1 on every light ground we ship. */
+   `--wattle-ink` and `--assist-ink` are the accents when they are *text*.
+   Capped at 0.47 lightness by day, which holds 4.5:1 on every light surface we
+   ship, down to the hover fill of the deepest-toned palette. */
 /* biome-ignore lint/suspicious/noDuplicateSelectors: Keep text contrast tokens beside their section documentation. */
 :root {
   --faint: var(--muted-foreground);
-  --placeholder: color-mix(in oklab, var(--muted-foreground) 85%, transparent);
-  --wattle-ink: oklch(from var(--wattle) min(l, 0.5) c h);
+  --placeholder: var(--muted-foreground);
+  --wattle-ink: oklch(from var(--wattle) min(l, 0.47) c h);
   --assist-ink: oklch(from var(--assist) min(l, 0.5) c h);
 }
 
 /* biome-ignore lint/suspicious/noDuplicateSelectors: Keep text contrast tokens beside their section documentation. */
 .dark {
-  --faint: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
-  --placeholder: color-mix(in oklab, var(--muted-foreground) 50%, transparent);
   --wattle-ink: var(--wattle);
   --assist-ink: var(--assist);
 }
@@ -324,7 +341,7 @@
    the `:root` and `.dark` blocks above, which is why it has nothing to declare
    - except that a swatch in Settings previewing it from inside a page wearing
    another theme has to show *these* colours rather than the ones around it. So
-   the four a swatch draws are said again here, and only those.
+   the few a swatch draws are said again here, and only those.
 
    Not `:root`-prefixed for that same reason: the attribute normally sits on
    <html>, but any element carrying it gets the variables, which is what lets a
@@ -333,23 +350,37 @@
    outweighs the blocks above when the attribute is on <html>. */
 [data-wattle-palette="wattle"],
 :root[data-wattle-palette="wattle"] {
-  --background: oklch(0.967 0.005 85);
-  --card: oklch(1 0 0);
-  --foreground: oklch(0.235 0.008 65);
-  --wattle: oklch(0.68 0.13 82);
+  --background: oklch(0.986 0.004 125);
+  --card: oklch(0.998 0.0013 125);
+  --foreground: oklch(0.24 0.032 158);
+  --muted: oklch(0.958 0.011 125);
+  --primary: oklch(0.86 0.172 92);
+  --wattle: oklch(0.5 0.112 153);
+  --border: oklch(0.24 0.032 158 / 14%);
+  --serif: "Literata Variable", ui-serif, Georgia, serif;
+  --radius: 0.625rem;
 }
 
 :root[data-wattle-palette="wattle"].dark,
 .dark [data-wattle-palette="wattle"] {
-  --background: oklch(0.185 0.005 70);
-  --card: oklch(0.222 0.006 70);
-  --foreground: oklch(0.925 0.006 85);
-  --wattle: oklch(0.78 0.13 84);
+  --background: oklch(0.196 0.013 162);
+  --card: oklch(0.232 0.0179 162);
+  --foreground: oklch(0.95 0.008 120);
+  --muted: oklch(0.248 0.0184 162);
+  --primary: oklch(0.87 0.166 92);
+  --wattle: oklch(0.81 0.128 152);
+  --border: oklch(0.95 0.008 120 / 13%);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
+  }
+  /* `clip` rather than `hidden`, which would make each of them a scroll
+     container and take the fixed bars with it. */
+  html,
+  body {
+    overflow-x: clip;
   }
   body {
     font-synthesis-weight: none;
@@ -366,14 +397,41 @@
   .ProseMirror {
     @apply select-text;
   }
-  button:not(:disabled),
-  [role="button"]:not(:disabled) {
-    cursor: pointer;
-  }
   html {
     /* biome-ignore lint/suspicious/useBaseline: Wattle targets the evergreen Windows WebView. */
     scrollbar-gutter: stable;
     @apply font-sans;
+  }
+
+  /* Whatever answers to a click says so under the pointer. By role as well as
+     by tag, because half of these are drawn by a library out of a `div`. */
+  a[href],
+  summary,
+  button:not(:disabled),
+  input:is([type="checkbox"], [type="radio"]):not(:disabled),
+  :is(
+    [role="button"],
+    [role="switch"],
+    [role="radio"],
+    [role="option"],
+    [role="combobox"],
+    [role="menuitem"],
+    [role="menuitemradio"],
+    [role="menuitemcheckbox"]
+  ):not([data-disabled], [aria-disabled="true"], input) {
+    cursor: pointer;
+  }
+
+  /* Focused by the application when a screen changes, never by a person. */
+  main:focus {
+    outline: none;
+  }
+
+  /* The strip kept free for the scrollbar is outside every fixed layer, so a
+     scrim cannot reach it: the page dimmed and one bright line of it did not.
+     The root paints that strip, so the root is dimmed along with the page. */
+  html:has([data-slot="dialog-overlay"], [data-slot="tour-overlay"]) {
+    background-color: var(--scrimmed);
   }
 
   /* Every scrollbar, not only the page's.
@@ -391,28 +449,40 @@
     /* biome-ignore lint/suspicious/useBaseline: Wattle targets the evergreen Windows WebView. */
     scrollbar-width: thin;
   }
+  /* The one glyph in a search field the engine draws for itself, in its own
+     blue. Masked, so it is the palette's muted ink like every other icon. */
+  input[type="search"]::-webkit-search-cancel-button {
+    appearance: none;
+    mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    @apply size-4 cursor-pointer bg-muted-foreground hover:bg-foreground;
+  }
   /* biome-ignore lint/suspicious/useBaseline: Wattle targets the evergreen Windows WebView. */
   ::selection {
-    @apply bg-wattle/25;
+    @apply bg-primary/30;
   }
 }
 
-@utility eyebrow {
-  @apply font-medium text-eyebrow text-muted-foreground uppercase;
+/* A heading inside a screen: a month, a group of letters, a set of settings.
+   Weight and size carry it, in the application's own face; it needs no rule
+   drawn under it to be read as a heading. */
+@utility section-title {
+  @apply font-heading font-semibold text-foreground text-section text-balance;
+}
+
+/* A line that places something - its date, its kind, how many there are. It
+   sits under or beside what it describes and never shouts over it. */
+@utility caption {
+  @apply font-normal font-sans text-meta text-muted-foreground;
 }
 
 /* The floating layer: the bottom navigation and the back-to-top control.
-   One definition rather than the same eleven classes copied into both, so the
-   two go on reading as one layer over the page.
-
-   **The border is ink in light and light in dark.** It used to be `white/15`
-   in both, which on a pale page is a white line on a white surface - the bar
-   had no edge at all, and with the ground and the surface a couple of per cent
-   apart it had no fill either. Dark mode never showed the problem because a
-   white edge on a dark surface is exactly right there. */
-@utility glass-bar {
-  @apply border border-border bg-popover/80 shadow-bar backdrop-blur-lg backdrop-saturate-150;
-  @apply dark:border-white/10 dark:bg-popover/50;
+   One definition, so the two go on reading as one layer over the page. Opaque,
+   because what is under it is somebody's writing and a line of text half
+   legible through a control is worse than one that is simply covered. */
+@utility floating-bar {
+  @apply border border-border bg-popover shadow-bar;
 }
 
 /* One letter of writing, drawn at the size it is offering. The control that
@@ -423,13 +493,6 @@
 @utility editor-scale-sample {
   font-size: calc(var(--reading-size) * var(--editor-scale-sample, 1));
   @apply font-serif leading-none;
-}
-
-/* The Spark identity marker: a rail down the leading edge. It is what makes a
-   spark recognisable at a glance in a search result, a calendar day list or
-   the archive, without a badge and without a second accent colour. */
-@utility spark-rail {
-  @apply border-wattle/45 border-l-2;
 }
 
 /* Editor surface: a reading-first typographic scale. Block spacing is
@@ -452,6 +515,12 @@
   letter-spacing: 0.003em;
   @apply font-serif text-foreground outline-none;
 
+  h1,
+  h2,
+  h3 {
+    @apply text-balance;
+  }
+
   /* Headings stay visually connected to the content that follows them. */
   > h1 + *,
   > h2 + *,
@@ -460,11 +529,11 @@
   }
 
   h1 {
-    @apply mt-[1.2em] font-heading font-semibold text-[1.6em]/[1.25] tracking-[-0.02em];
+    @apply mt-[1.2em] font-serif font-semibold text-[1.6em]/[1.25] tracking-[-0.02em];
   }
 
   h2 {
-    @apply mt-[1em] font-heading font-semibold text-[1.257em]/[1.3] tracking-[-0.015em];
+    @apply mt-[1em] font-serif font-semibold text-[1.257em]/[1.3] tracking-[-0.015em];
   }
 
   h3 {
@@ -478,6 +547,19 @@
   ul,
   ol {
     @apply pl-[1.35em];
+  }
+
+  /* A list is one thing said in several lines, so the paragraph after it
+     starts again rather than running on as another item. */
+  > ul + *,
+  > ol + * {
+    @apply mt-[0.85em];
+  }
+
+  /* And it is introduced by the line above it, so it sits near but not on it. */
+  > p + ul,
+  > p + ol {
+    @apply mt-[0.5em];
   }
 
   ul {
@@ -501,7 +583,7 @@
   }
 
   blockquote {
-    @apply my-[1.15em] border-wattle/45 border-l-2 pl-[1.25em] font-serif text-[0.96em]/[1.7] text-muted-foreground italic;
+    @apply mx-[1.75em] my-[1.35em] font-serif text-[1.03em]/[1.65] text-foreground italic;
   }
 
   pre {
@@ -608,12 +690,21 @@
       }
 
       input[type="checkbox"] {
-        @apply size-[1.05em] cursor-pointer appearance-none rounded-[0.3rem] border border-input bg-transparent transition-all;
+        @apply size-[1.05em] cursor-pointer appearance-none place-content-center rounded-[0.25rem] border border-input bg-transparent transition-colors;
 
+        /* Drawn as a mask, so the tick is whatever ink the theme puts on its
+           own accent. It was a white stroke, which at night sat on a pale fill
+           and could not be seen. */
         &:checked {
-          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-6'/%3E%3C/svg%3E");
-          background-size: 100%;
-          @apply border-wattle bg-wattle;
+          @apply grid border-primary bg-primary;
+
+          &::before {
+            content: "";
+            mask:
+              url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-6'/%3E%3C/svg%3E")
+              center / contain no-repeat;
+            @apply size-[0.95em] bg-primary-foreground;
+          }
         }
       }
 
@@ -630,5 +721,49 @@
 
   .ProseMirror-gapcursor::after {
     @apply border-t-foreground;
+  }
+}
+
+/* `MotionConfig` answers for everything Motion moves; this answers for what the
+   stylesheet does. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}
+
+/* Windows' contrast themes throw away every background and shadow here, which
+   is how focus, selection and a switch are drawn. Each is said again in the
+   only things left standing: an outline, and the system's own colours. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+  }
+
+  [aria-pressed="true"],
+  [aria-current]:not([aria-current="false"]),
+  [role="radio"][data-checked],
+  [data-highlighted] {
+    outline: 2px solid SelectedItem;
+    outline-offset: -2px;
+  }
+
+  [data-slot="switch-thumb"] {
+    background: ButtonText;
+  }
+
+  [data-slot="switch"][data-checked] {
+    forced-color-adjust: none;
+    background: SelectedItem;
+
+    [data-slot="switch-thumb"] {
+      background: SelectedItemText;
+    }
   }
 }

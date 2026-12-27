@@ -22,12 +22,10 @@ export const ComponentsPage = () => {
       />
 
       <div className="mt-8 flex flex-col gap-8">
-        {registry.map(({ name, component: Component }, index) => (
-          <PageIntro delay={0.04 * (index + 1)} key={name}>
+        {registry.map(({ name, component: Component }) => (
+          <PageIntro key={name}>
             <section>
-              <h2 className="font-heading text-foreground text-[1.05rem] leading-none font-medium">
-                {name}
-              </h2>
+              <h2 className="section-title">{name}</h2>
               <div className="border-hairline bg-card mt-3 rounded-xl border p-5">
                 <div className="flex flex-wrap items-center gap-3">
                   <Component />

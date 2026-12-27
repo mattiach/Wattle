@@ -1,4 +1,4 @@
-import { Check, Download, Sparkles } from "lucide-react";
+import { Check, Download } from "lucide-react";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -65,7 +65,7 @@ interface ModelCatalogProps {
 }
 
 /**
- * Every model, on one page, each in a card of its own.
+ * Every model, on one page, as rows of the sheet the section already is.
  *
  * It used to be five rows at a time behind a pager, which was inherited from
  * the dialog this list lived in and made no sense once it stopped living
@@ -131,7 +131,7 @@ ModelCatalogProps) => {
   );
 
   return (
-    <ul className="flex flex-col gap-2">
+    <ul className="divide-hairline flex flex-col divide-y">
       {rows.map((row) => (
         <ModelListRow
           activeModel={activeModel}
@@ -177,12 +177,10 @@ const ModelListRow = ({
   return (
     <li
       className={cn(
-        "border-hairline rounded-lg border px-4 py-3.5 duration-150",
-        // Two rows are worth finding without reading: the one in use, and -
-        // until something is in use - the one this machine was measured for.
-        isActive && "border-wattle/40 bg-wattle/[0.07]",
-        row.recommended && !isActive && "border-assist/45 bg-assist/6",
-        !(isActive || row.installed || row.recommended) && "bg-background/40"
+        "-mx-5 px-5 py-4",
+        // One row worth finding without reading: the one in use. The one this
+        // machine was measured for already leads the list and says so.
+        isActive && "bg-wattle/8"
       )}
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
@@ -195,10 +193,7 @@ const ModelListRow = ({
               </span>
             ) : null}
             {row.recommended ? (
-              <Badge tone="assist">
-                <Sparkles className="size-3" />
-                {t("aiRecommended")}
-              </Badge>
+              <Badge tone="assist">{t("aiRecommended")}</Badge>
             ) : null}
             {row.unmanaged ? (
               <Badge tone="muted">{t("aiUnmanaged")}</Badge>
@@ -222,7 +217,7 @@ const ModelListRow = ({
               does not say recommended *for what*, and the answer - this
               computer's own memory - is the whole reason the row is first. */}
           {row.recommended ? (
-            <p className="text-assist-ink mt-1.5 text-sm leading-relaxed">
+            <p className="text-foreground mt-1.5 text-sm leading-relaxed">
               {t("aiRecommendedHint")}
             </p>
           ) : null}
@@ -263,8 +258,8 @@ const ModelListRow = ({
         <div className="mt-3 flex items-center gap-3">
           <div className="bg-muted h-1 flex-1 overflow-hidden rounded-full">
             <div
-              className="bg-assist ease-out-soft h-full rounded-full transition-[width] duration-200"
-              style={{ width: `${busy.percent}%` }}
+              className="bg-assist ease-out-soft h-full origin-left rounded-full transition-transform duration-200"
+              style={{ transform: `scaleX(${busy.percent / 100})` }}
             />
           </div>
           <span className="text-meta text-muted-foreground shrink-0 tabular-nums">
@@ -277,9 +272,9 @@ const ModelListRow = ({
 };
 
 const BADGE_TONES = {
-  assist: "bg-assist/15 font-medium text-assist-ink",
-  muted: "bg-muted text-muted-foreground",
-  wattle: "bg-wattle/20 text-foreground",
+  assist: "bg-assist/16 font-medium text-foreground",
+  muted: "bg-foreground/7 text-muted-foreground",
+  wattle: "bg-primary font-medium text-primary-foreground",
 } as const;
 
 const Badge = ({
@@ -294,7 +289,7 @@ const Badge = ({
 }) => (
   <span
     className={cn(
-      "inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[0.6875rem] leading-none",
+      "inline-flex shrink-0 items-center gap-1 rounded-sm px-1.5 py-1 text-xs leading-none",
       BADGE_TONES[tone]
     )}
     title={title}
