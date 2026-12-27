@@ -12,144 +12,68 @@
    rule instead of with a copy of the colour that can drift from it. */
 [data-wattle-palette="crimson"],
 :root[data-wattle-palette="crimson"] {
-  --background: oklch(0.955 0.003 8);
-  --foreground: oklch(0.2178 0 0);
-  --card: oklch(0.985 0.002 8);
-  --card-foreground: oklch(0.2178 0 0);
-  --popover: oklch(0.995 0.001 8);
-  --popover-foreground: oklch(0.2178 0 0);
-  --primary: oklch(0.5848 0.2288 7.8042);
-  --primary-foreground: oklch(0.994 0 0);
-  --secondary: oklch(0.9696 0.0026 106.4486);
-  --secondary-foreground: oklch(0.2178 0 0);
-  --muted: oklch(94.05% 0.02766 106.987);
-  --muted-foreground: oklch(0.464 0 0);
-  --accent: oklch(0.9696 0.0026 106.4486);
-  --accent-foreground: oklch(0.52 0.2288 7.8042);
-  --destructive: oklch(0.5737 0.2238 28.1631);
-  --destructive-foreground: oklch(0.994 0 0);
-  --border: oklch(0.836 0 0);
-  --input: oklch(0.836 0 0);
-  --ring: oklch(0.5848 0.2288 7.8042);
-  --chart-1: oklch(0.5848 0.2288 7.8042);
-  --chart-2: oklch(0.5109 0.0861 186.3914);
-  --chart-3: oklch(0.5553 0.1455 48.9975);
-  --chart-4: oklch(0.4907 0.2412 292.5809);
-  --chart-5: oklch(0.5081 0.1049 165.6121);
-  --sidebar: oklch(0.994 0 0);
-  --sidebar-foreground: oklch(0.464 0 0);
-  --sidebar-primary: oklch(0.5848 0.2288 7.8042);
-  --sidebar-primary-foreground: oklch(0.994 0 0);
-  --sidebar-accent: oklch(0.9696 0.0026 106.4486);
-  --sidebar-accent-foreground: oklch(0.52 0.2288 7.8042);
-  --sidebar-border: oklch(0.937 0 0);
-  --sidebar-ring: oklch(0.5848 0.2288 7.8042);
-  --sans: Manrope;
-  --serif: Instrument Serif;
-  --mono: JetBrains Mono;
-  --radius: 4px;
-  --shadow-x: 0px;
-  --shadow-y: 1px;
-  --shadow-blur: 2px;
-  --shadow-spread: 0px;
-  --shadow-opacity: 0.01;
-  --shadow-color: 0 0 0;
-  --shadow-2xs: 0px 1px 2px 0px hsl(0 0 0 / 0.01);
-  --shadow-xs: 0px 1px 2px 0px hsl(0 0 0 / 0.01);
-  --shadow-sm:
-    0px 1px 2px 0px hsl(0 0 0 / 0.01), 0px 1px 2px -1px hsl(0 0 0 / 0.01);
-  --shadow:
-    0px 1px 2px 0px hsl(0 0 0 / 0.01), 0px 1px 2px -1px hsl(0 0 0 / 0.01);
-  --shadow-md:
-    0px 1px 2px 0px hsl(0 0 0 / 0.01), 0px 2px 4px -1px hsl(0 0 0 / 0.01);
-  --shadow-lg:
-    0px 1px 2px 0px hsl(0 0 0 / 0.01), 0px 4px 6px -1px hsl(0 0 0 / 0.01);
-  --shadow-xl:
-    0px 1px 2px 0px hsl(0 0 0 / 0.01), 0px 8px 10px -1px hsl(0 0 0 / 0.01);
-  --shadow-2xl: 0px 1px 2px 0px hsl(0 0 0 / 0.03);
-  --tracking-normal: 0em;
-
-  --wattle: var(--primary);
-  --assist: oklch(from var(--primary) l c calc(h + 150));
-  --memory: var(--muted-foreground);
-  --hairline: var(--border);
-  --memory-surface: var(--muted);
-
-  --select-hover: oklch(0.955 0.018 8);
+  --background: oklch(0.992 0.001 20);
+  --foreground: oklch(0.175 0.008 20);
+  --card: oklch(0.998 0.0003 20);
+  --popover: oklch(0.999 0.0002 20);
+  --primary: oklch(0.49 0.198 22);
+  --primary-foreground: oklch(0.99 0.004 20);
+  --secondary: oklch(0.95 0.0032 20);
+  --muted: oklch(0.964 0.0026 20);
+  --muted-foreground: oklch(0.475 0.01 20);
+  --accent: oklch(0.932 0.0041 20);
+  --destructive: oklch(0.515 0.169 38);
+  --ring: oklch(0.49 0.198 22);
+  --wattle: oklch(0.49 0.198 22);
+  --assist: oklch(0.48 0.105 255);
+  --border: oklch(0.175 0.008 20 / 14%);
+  --hairline: oklch(0.175 0.008 20 / 9%);
+  --input: oklch(0.175 0.008 20 / 34%);
+  --memory: oklch(0.475 0.01 20);
+  --memory-surface: oklch(0.964 0.0026 20);
+  --chart-1: oklch(0.49 0.198 22);
+  --chart-2: oklch(0.55 0.11 255);
+  --chart-3: oklch(0.55 0.11 315);
+  --chart-4: oklch(0.55 0.11 125);
+  --chart-5: oklch(0.55 0.11 15);
+  --serif: "Spectral", "Literata Variable", ui-serif, Georgia, serif;
+  --sans:
+    "Libre Franklin", "Commissioner Variable", ui-sans-serif, system-ui,
+    sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 0.25rem;
 }
 
 :root[data-wattle-palette="crimson"].dark,
 .dark [data-wattle-palette="crimson"] {
-  --background: oklch(0.1944 0.0053 39.3602);
-  --foreground: oklch(0.9639 0.0076 61.4527);
-  --card: oklch(0.2346 0.0073 48.3926);
-  --card-foreground: oklch(0.9639 0.0076 61.4527);
-  --popover: oklch(0.2346 0.0073 48.3926);
-  --popover-foreground: oklch(0.9639 0.0076 61.4527);
-  --primary: oklch(0.658 0.2062 2.7269);
-  --primary-foreground: oklch(0.1944 0.0053 39.3602);
-  --secondary: oklch(0.2346 0.0073 48.3926);
-  --secondary-foreground: oklch(0.9639 0.0076 61.4527);
-  --muted: oklch(27.248% 0.01331 41.548);
-  --muted-foreground: oklch(0.7768 0.0135 48.544);
-  --accent: oklch(0.2702 0.0515 356.5191);
-  --accent-foreground: oklch(0.658 0.2062 2.7269);
-  --destructive: oklch(0.673 0.2146 25.0397);
-  --destructive-foreground: oklch(0.9639 0.0076 61.4527);
-  --border: oklch(0.3576 0.0157 43.0512);
-  --input: oklch(0.3215 0.0053 39.3602);
-  --ring: oklch(0.658 0.2062 2.7269);
-  --chart-1: oklch(0.658 0.2062 2.7269);
-  --chart-2: oklch(0.7038 0.123 182.5025);
-  --chart-3: oklch(0.7686 0.1647 70.0804);
-  --chart-4: oklch(0.709 0.1592 293.5412);
-  --chart-5: oklch(0.6959 0.1491 162.4796);
-  --sidebar: oklch(0.1944 0.0053 39.3602);
-  --sidebar-foreground: oklch(0.7768 0.0135 48.544);
-  --sidebar-primary: oklch(0.658 0.2062 2.7269);
-  --sidebar-primary-foreground: oklch(0.1944 0.0053 39.3602);
-  --sidebar-accent: oklch(0.2346 0.0073 48.3926);
-  --sidebar-accent-foreground: oklch(0.658 0.2062 2.7269);
-  --sidebar-border: oklch(0.3576 0.0157 43.0512);
-  --sidebar-ring: oklch(0.658 0.2062 2.7269);
-  --sans: Manrope;
-  --serif: Instrument Serif;
-  --mono: JetBrains Mono;
-  --radius: 4px;
-  --shadow-x: 0px;
-  --shadow-y: 2px;
-  --shadow-blur: 6px;
-  --shadow-spread: 0px;
-  --shadow-opacity: 0.1;
-  --shadow-color: 0 0 0;
-  --shadow-2xs: 0px 2px 6px 0px hsl(0 0 0 / 0.05);
-  --shadow-xs: 0px 2px 6px 0px hsl(0 0 0 / 0.05);
-  --shadow-sm:
-    0px 2px 6px 0px hsl(0 0 0 / 0.1), 0px 1px 2px -1px hsl(0 0 0 / 0.1);
-  --shadow: 0px 2px 6px 0px hsl(0 0 0 / 0.1), 0px 1px 2px -1px hsl(0 0 0 / 0.1);
-  --shadow-md:
-    0px 2px 6px 0px hsl(0 0 0 / 0.1), 0px 2px 4px -1px hsl(0 0 0 / 0.1);
-  --shadow-lg:
-    0px 2px 6px 0px hsl(0 0 0 / 0.1), 0px 4px 6px -1px hsl(0 0 0 / 0.1);
-  --shadow-xl:
-    0px 2px 6px 0px hsl(0 0 0 / 0.1), 0px 8px 10px -1px hsl(0 0 0 / 0.1);
-  --shadow-2xl: 0px 2px 6px 0px hsl(0 0 0 / 0.25);
-
-  --wattle: var(--primary);
-  --assist: oklch(from var(--primary) l c calc(h + 150));
-  --memory: var(--muted-foreground);
-  --hairline: var(--border);
-  --memory-surface: var(--muted);
-
-  --select-hover: oklch(0.285 0.055 5);
-}
-
-/* One selector, unlike the variable blocks above. Those need the `:root` twin
-   to outweigh `globals.css`; this one sets a plain property, and the theme file
-   is imported unlayered, so it already beats the `dark:hover:bg-input/50`
-   utility sitting in `@layer utilities`. The `:root` twin was also a strict
-   subset of this selector, which is what made it a descending-specificity
-   pair. */
-[data-wattle-palette="crimson"] [data-slot="select-trigger"]:hover {
-  background-color: var(--select-hover);
+  --background: oklch(0.168 0.003 20);
+  --foreground: oklch(0.955 0.003 20);
+  --card: oklch(0.204 0.0042 20);
+  --popover: oklch(0.234 0.0044 20);
+  --primary: oklch(0.69 0.19 22);
+  --primary-foreground: oklch(0.155 0.03 20);
+  --secondary: oklch(0.25 0.0046 20);
+  --muted: oklch(0.22 0.0043 20);
+  --muted-foreground: oklch(0.715 0.007 20);
+  --accent: oklch(0.276 0.005 20);
+  --destructive: oklch(0.73 0.16 38);
+  --ring: oklch(0.69 0.19 22);
+  --wattle: oklch(0.69 0.19 22);
+  --assist: oklch(0.79 0.088 255);
+  --border: oklch(0.955 0.003 20 / 13%);
+  --hairline: oklch(0.955 0.003 20 / 8%);
+  --input: oklch(0.955 0.003 20 / 26%);
+  --memory: oklch(0.715 0.007 20);
+  --memory-surface: oklch(0.22 0.0043 20);
+  --chart-1: oklch(0.69 0.19 22);
+  --chart-2: oklch(0.78 0.1 255);
+  --chart-3: oklch(0.78 0.1 315);
+  --chart-4: oklch(0.78 0.1 125);
+  --chart-5: oklch(0.78 0.1 15);
+  --serif: "Spectral", "Literata Variable", ui-serif, Georgia, serif;
+  --sans:
+    "Libre Franklin", "Commissioner Variable", ui-sans-serif, system-ui,
+    sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 0.25rem;
 }

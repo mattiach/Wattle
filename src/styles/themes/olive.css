@@ -12,135 +12,66 @@
    rule instead of with a copy of the colour that can drift from it. */
 [data-wattle-palette="olive"],
 :root[data-wattle-palette="olive"] {
-  --background: oklch(1 0.01 40);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(0.99 0 120);
-  --card-foreground: oklch(0.345 0.05 120);
-  --popover: oklch(0.99 0 120);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.405 0.05 120);
-  --primary-foreground: oklch(0.985 0.05 120);
-  --secondary: oklch(0.94 0.05 120);
-  --secondary-foreground: oklch(0.405 0.05 120);
-  --muted: oklch(0.9 0.01 120);
-  --muted-foreground: oklch(0.5 0.01 120);
-  --accent: oklch(0.9 0.02 120);
-  --accent-foreground: oklch(0.205 0.02 120);
-  --destructive: oklch(0.477 0.245 27.325);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.922 0.01 120);
-  --input: oklch(0.822 0.01 120);
-  --ring: oklch(0.708 0.01 120);
-  --chart-1: oklch(0.81 0.1 120);
-  --chart-2: oklch(0.62 0.19 122);
-  --chart-3: oklch(0.55 0.22 124);
-  --chart-4: oklch(0.49 0.22 126);
-  --chart-5: oklch(0.42 0.18 128);
-  --sidebar: oklch(0.975 0.001 120);
-  --sidebar-foreground: oklch(0.245 0.001 120);
-  --sidebar-primary: oklch(0.405 0.05 120);
-  --sidebar-primary-foreground: oklch(0.985 0.05 120);
-  --sidebar-accent: oklch(0.9 0.02 120);
-  --sidebar-accent-foreground: oklch(0.205 0.02 120);
-  --sidebar-border: oklch(0.922 0.001 120);
-  --sidebar-ring: oklch(0.708 0.001 120);
-  --sans: Antic, ui-sans-serif, sans-serif, system-ui;
-  --serif: Alegreya, ui-serif, serif;
-  --mono: JetBrains Mono, ui-monospace, monospace;
-  --radius: 0.75rem;
-  --shadow-x: 0;
-  --shadow-y: 1px;
-  --shadow-blur: 3px;
-  --shadow-spread: 0px;
-  --shadow-opacity: 0.1;
-  --shadow-color: oklch(0 0 0);
-  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-sm:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
-  --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
-  --shadow-md:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.1);
-  --shadow-lg:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 4px 6px -1px hsl(0 0% 0% / 0.1);
-  --shadow-xl:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 8px 10px -1px hsl(0 0% 0% / 0.1);
-  --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
-  --tracking-normal: 0em;
-
-  /* What this application adds on top of shadcn's set, in the palette's own
-     terms: a hairline is the faintest border it has, and the surface a memory
-     is laid on is its quietest one. */
-  --wattle: var(--primary);
-  --assist: oklch(from var(--primary) l c calc(h + 150));
-  --memory: var(--muted-foreground);
-  --hairline: var(--border);
-  --memory-surface: var(--muted);
+  --background: oklch(0.972 0.014 108);
+  --foreground: oklch(0.255 0.036 118);
+  --card: oklch(0.998 0.0034 108);
+  --popover: oklch(0.999 0.0017 108);
+  --primary: oklch(0.46 0.097 118);
+  --primary-foreground: oklch(0.99 0.014 108);
+  --secondary: oklch(0.93 0.0357 108);
+  --muted: oklch(0.944 0.0289 108);
+  --muted-foreground: oklch(0.48 0.038 115);
+  --accent: oklch(0.912 0.0459 108);
+  --destructive: oklch(0.515 0.19 27);
+  --ring: oklch(0.46 0.097 118);
+  --wattle: oklch(0.46 0.097 118);
+  --assist: oklch(0.48 0.105 325);
+  --border: oklch(0.255 0.036 118 / 14%);
+  --hairline: oklch(0.255 0.036 118 / 9%);
+  --input: oklch(0.255 0.036 118 / 34%);
+  --memory: oklch(0.48 0.038 115);
+  --memory-surface: oklch(0.944 0.0289 108);
+  --chart-1: oklch(0.46 0.097 118);
+  --chart-2: oklch(0.55 0.11 325);
+  --chart-3: oklch(0.55 0.11 25);
+  --chart-4: oklch(0.55 0.094 195);
+  --chart-5: oklch(0.55 0.11 85);
+  --serif: "Alegreya", "Literata Variable", ui-serif, Georgia, serif;
+  --sans:
+    "Cabin", "Commissioner Variable", ui-sans-serif, system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 0.5rem;
 }
 
 :root[data-wattle-palette="olive"].dark,
 .dark [data-wattle-palette="olive"] {
-  --background: oklch(0.165 0.01 120);
-  --foreground: oklch(0.99 0.01 120);
-  --card: oklch(0.155 0.02 120);
-  --card-foreground: oklch(0.99 0.02 120);
-  --popover: oklch(0.155 0.02 120);
-  --popover-foreground: oklch(0.99 0 120);
-  --primary: oklch(0.885 0.1 120);
-  --primary-foreground: oklch(0.205 0.02 120);
-  --secondary: oklch(0.405 0.05 120);
-  --secondary-foreground: oklch(0.94 0.05 120);
-  --muted: oklch(0.206 0.01 120);
-  --muted-foreground: oklch(0.7 0.01 120);
-  --accent: oklch(0.305 0.02 120);
-  --accent-foreground: oklch(0.9 0.02 120);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.307 0.01 120);
-  --input: oklch(0.265 0.01 120);
-  --ring: oklch(0.556 0.01 120);
-  --chart-1: oklch(0.81 0.1 120);
-  --chart-2: oklch(0.62 0.19 122);
-  --chart-3: oklch(0.55 0.22 124);
-  --chart-4: oklch(0.49 0.22 126);
-  --chart-5: oklch(0.42 0.18 128);
-  --sidebar: oklch(0.185 0.001 120);
-  --sidebar-foreground: oklch(0.975 0.001 120);
-  --sidebar-primary: oklch(0.985 0.05 120);
-  --sidebar-primary-foreground: oklch(0.405 0.05 120);
-  --sidebar-accent: oklch(0.305 0.02 120);
-  --sidebar-accent-foreground: oklch(0.9 0.02 120);
-  --sidebar-border: oklch(0.245 0.01 120);
-  --sidebar-ring: oklch(0.556 0.01 120);
-  --sans: Antic, ui-sans-serif, sans-serif, system-ui;
-  --serif: Alegreya, ui-serif, serif;
-  --mono: JetBrains Mono, ui-monospace, monospace;
-  --radius: 0.75rem;
-  --shadow-x: 0;
-  --shadow-y: 1px;
-  --shadow-blur: 3px;
-  --shadow-spread: 0px;
-  --shadow-opacity: 0.1;
-  --shadow-color: oklch(0 0 0);
-  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-sm:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
-  --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
-  --shadow-md:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.1);
-  --shadow-lg:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 4px 6px -1px hsl(0 0% 0% / 0.1);
-  --shadow-xl:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 8px 10px -1px hsl(0 0% 0% / 0.1);
-  --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
-
-  /* What this application adds on top of shadcn's set, in the palette's own
-     terms: a hairline is the faintest border it has, and the surface a memory
-     is laid on is its quietest one. */
-  --wattle: var(--primary);
-  --assist: oklch(from var(--primary) l c calc(h + 150));
-  --memory: var(--muted-foreground);
-  --hairline: var(--border);
-  --memory-surface: var(--muted);
+  --background: oklch(0.207 0.019 114);
+  --foreground: oklch(0.95 0.013 108);
+  --card: oklch(0.243 0.0273 113);
+  --popover: oklch(0.273 0.0286 113);
+  --primary: oklch(0.845 0.148 113);
+  --primary-foreground: oklch(0.215 0.045 116);
+  --secondary: oklch(0.289 0.0299 113);
+  --muted: oklch(0.259 0.0281 113);
+  --muted-foreground: oklch(0.74 0.026 110);
+  --accent: oklch(0.315 0.0325 113);
+  --destructive: oklch(0.73 0.16 27);
+  --ring: oklch(0.845 0.148 113);
+  --wattle: oklch(0.845 0.148 113);
+  --assist: oklch(0.79 0.088 325);
+  --border: oklch(0.95 0.013 108 / 13%);
+  --hairline: oklch(0.95 0.013 108 / 8%);
+  --input: oklch(0.95 0.013 108 / 26%);
+  --memory: oklch(0.74 0.026 110);
+  --memory-surface: oklch(0.259 0.0281 113);
+  --chart-1: oklch(0.845 0.148 113);
+  --chart-2: oklch(0.78 0.1 325);
+  --chart-3: oklch(0.78 0.1 25);
+  --chart-4: oklch(0.78 0.1 195);
+  --chart-5: oklch(0.78 0.1 85);
+  --serif: "Alegreya", "Literata Variable", ui-serif, Georgia, serif;
+  --sans:
+    "Cabin", "Commissioner Variable", ui-sans-serif, system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 0.5rem;
 }
