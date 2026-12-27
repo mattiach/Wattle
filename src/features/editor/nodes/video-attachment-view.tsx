@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 
 import { useWattleDir } from "../wattle-dir-context";
 import { AttachmentFrame } from "./attachment-frame";
+import { useIsEditable } from "../hooks/use-is-editable";
 import { useMediaResize } from "../hooks/use-media-resize";
 
 interface VideoAttachmentAttrs {
@@ -27,6 +28,7 @@ interface VideoAttachmentAttrs {
  * image rather than having near-copies of each.
  */
 export const VideoAttachmentView = ({
+  editor,
   node,
   selected,
   updateAttributes,
@@ -36,8 +38,9 @@ export const VideoAttachmentView = ({
   const wattleDir = useWattleDir();
   const { path, attachmentId, textAlign, width } =
     node.attrs as VideoAttachmentAttrs;
+  const isEditable = useIsEditable(editor);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const { draggingWidth, handleResizeStart } = useMediaResize(
+  const { draggingWidth, handleResizeKey, handleResizeStart } = useMediaResize(
     videoRef,
     (next) => updateAttributes({ width: next })
   );
@@ -56,7 +59,9 @@ export const VideoAttachmentView = ({
       style={textAlign ? { textAlign } : undefined}
     >
       <AttachmentFrame
+        editable={isEditable}
         onRemove={deleteNode}
+        onResizeKey={handleResizeKey}
         onResizeStart={handleResizeStart}
         resizeLabel={t("resizeVideo")}
         selected={selected}

@@ -1,8 +1,15 @@
-import type { MouseEvent as ReactMouseEvent, RefObject } from "react";
+import type {
+  KeyboardEvent as ReactKeyboardEvent,
+  MouseEvent as ReactMouseEvent,
+  RefObject,
+} from "react";
 import { useState } from "react";
 
 /** Narrow enough to be a thumbnail, wide enough to still be a picture. */
 const MIN_WIDTH_PX = 80;
+
+/** How far one press of an arrow key moves the edge. */
+const KEY_STEP_PX = 24;
 
 /**
  * Dragging a piece of media to a new width.
@@ -70,5 +77,21 @@ export const useMediaResize = (
     window.addEventListener("mouseup", handleMouseUp);
   };
 
-  return { draggingWidth, handleResizeStart };
+  // The same handle without a mouse. Each press is a change of its own, and so
+  // one step of undo: there is no gesture here to gather up.
+  const handleResizeKey = (event: ReactKeyboardEvent) => {
+    const media = element.current;
+    if (!(media && (event.key === "ArrowLeft" || event.key === "ArrowRight"))) {
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    const step = event.key === "ArrowRight" ? KEY_STEP_PX : -KEY_STEP_PX;
+    const maxWidth =
+      media.closest(".ProseMirror")?.clientWidth ?? Number.POSITIVE_INFINITY;
+    const width = media.getBoundingClientRect().width + step;
+    commit(Math.round(Math.min(maxWidth, Math.max(MIN_WIDTH_PX, width))));
+  };
+
+  return { draggingWidth, handleResizeKey, handleResizeStart };
 };
