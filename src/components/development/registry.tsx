@@ -21,7 +21,7 @@ import { Card } from "../ui/card";
 import { CalendarDaysIcon } from "../icons/calendar-days";
 import { HomeIcon } from "../icons/home";
 import { SettingsIcon } from "../icons/settings";
-import { SparklesIcon } from "../icons/sparkles";
+import { SparkIcon } from "../icons/spark";
 import {
   Dialog,
   DialogContent,
@@ -54,6 +54,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../ui/select";
+import { Switch } from "../ui/switch";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 import { TourProvider, useTour } from "../ui/tour";
 
@@ -109,7 +110,7 @@ const sampleSpark = (t: (key: string) => string): EntrySummary => ({
  */
 const Shelf = ({ children, label }: { children: ReactNode; label: string }) => (
   <div className="flex flex-col gap-2">
-    <p className="eyebrow text-faint">{label}</p>
+    <p className="caption">{label}</p>
     <div className="flex flex-wrap items-center gap-2">{children}</div>
   </div>
 );
@@ -132,6 +133,7 @@ const ButtonShowcase = () => {
         <Button variant="ghost">ghost</Button>
         <Button variant="link">link</Button>
         <Button variant="destructive">destructive</Button>
+        <Button variant="destructiveFill">destructiveFill</Button>
         <Button variant="destructiveGhost">destructiveGhost</Button>
       </Shelf>
       <Shelf label={t("components.sizes")}>
@@ -198,12 +200,26 @@ const SegmentedShowcase = () => {
 
   return (
     <Segmented
+      aria-label={t("theme")}
       onValueChange={setValue}
       options={[
         { label: t("light"), value: "light" },
         { label: t("dark"), value: "dark" },
       ]}
       value={value}
+    />
+  );
+};
+
+const SwitchShowcase = () => {
+  const { t } = useTranslation();
+  const [checked, setChecked] = useState(true);
+
+  return (
+    <Switch
+      aria-label={t("onThisDay")}
+      checked={checked}
+      onCheckedChange={setChecked}
     />
   );
 };
@@ -304,7 +320,7 @@ const DateFieldShowcase = () => {
       <CalendarIcon className="text-muted-foreground size-4" />
       <DateField
         aria-label={t("entryDate")}
-        className="eyebrow"
+        className="caption"
         onChange={setValue}
         value={value}
       />
@@ -415,7 +431,7 @@ const AnimatedIconShowcase = () => {
     <Shelf label={t("components.hoverMe")}>
       <AnimatedIconButton icon={HomeIcon} label="home" />
       <AnimatedIconButton icon={CalendarDaysIcon} label="calendar-days" />
-      <AnimatedIconButton icon={SparklesIcon} label="sparkles" />
+      <AnimatedIconButton icon={SparkIcon} label="spark" />
       <AnimatedIconButton icon={SettingsIcon} label="settings" />
     </Shelf>
   );
@@ -538,7 +554,7 @@ const EntryResultRowShowcase = () => {
         }}
       />
       <EntryResultRow entry={entry} onDelete={noop} />
-      <EntryResultRow entry={sampleSpark(t)} uniform />
+      <EntryResultRow entry={sampleSpark(t)} />
     </ul>
   );
 };
@@ -597,6 +613,7 @@ export const registry: { component: ComponentType; name: string }[] = [
   { component: InputShowcase, name: "Input" },
   { component: SegmentedShowcase, name: "Segmented" },
   { component: SelectShowcase, name: "Select" },
+  { component: SwitchShowcase, name: "Switch" },
   { component: DateFieldShowcase, name: "DateField" },
   { component: CardShowcase, name: "Card" },
   { component: EmptyStateShowcase, name: "EmptyState" },
