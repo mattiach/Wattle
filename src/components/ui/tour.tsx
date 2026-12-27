@@ -7,15 +7,20 @@ import {
   useContext,
   useEffect,
   useLayoutEffect,
+  useRef,
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { Link } from "react-router";
 
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Popover, PopoverContent } from "@/components/ui/popover";
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+} from "@/components/ui/popover";
 
 const TourContext = createContext<{
   start: (tourId: string) => void;
@@ -330,6 +335,19 @@ function TourOverlay({
 
   const targets = measured?.stepId === step.id ? measured.targets : null;
 
+  const nextRef = useRef<HTMLButtonElement & HTMLAnchorElement>(null);
+
+  // Escape, and only Escape: a click on the dimmed page is as likely to be an
+  // attempt to use what is being pointed at as a wish to be rid of the tour.
+  const handleOpenChange = useCallback(
+    (open: boolean, details: { reason: string }) => {
+      if (!open && details.reason === "escape-key") {
+        onClose();
+      }
+    },
+    [onClose]
+  );
+
   // A step whose element is not on this screen is stepped over, not shown as
   // nothing.
   //
@@ -356,7 +374,7 @@ function TourOverlay({
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-50">
+    <div className="fixed inset-0 z-50" data-slot="tour-overlay">
       <svg aria-hidden="true" className="absolute inset-0 size-full">
         <defs>
           <mask id="tour-mask">
@@ -375,7 +393,7 @@ function TourOverlay({
           </mask>
         </defs>
         <rect
-          className="fill-black opacity-20"
+          className="fill-scrim"
           height="100%"
           mask="url(#tour-mask)"
           width="100%"
@@ -392,18 +410,19 @@ function TourOverlay({
           />
         ))}
       </svg>
-      <Popover key={step.id} open={true}>
+      <Popover key={step.id} onOpenChange={handleOpenChange} open={true}>
         {/* Base UI has no Anchor part: the positioner takes a virtual element
             instead, which is exactly the measured rectangle. */}
         <PopoverContent
           align={step.align}
           alignOffset={step.alignOffset}
           anchor={anchorElement}
-          className={cn("w-80 px-0", TOUR_CARD, step.className)}
-          // The step is read where the reader is already looking; pulling focus
-          // into the popup would move them off the thing being pointed at.
+          className={cn("w-80 gap-0 p-0", TOUR_CARD, step.className)}
           finalFocus={false}
-          initialFocus={false}
+          // On the button that moves the tour on. Nothing scrolls for it, so the
+          // eye stays on the thing being pointed at - but the page behind is
+          // covered, and a keyboard left out there had no way in.
+          initialFocus={nextRef}
           render={<Card />}
           side={step.side}
           // Measured from the padded rectangle, so this is clearance from the
@@ -415,10 +434,10 @@ function TourOverlay({
               the same way. */}
           <div className="flex items-start justify-between gap-3 px-4 pt-4">
             <div className="min-w-0">
-              <p className="font-heading text-base leading-none font-medium">
+              <PopoverTitle className="font-heading text-base leading-snug font-semibold text-balance">
                 {step.title}
-              </p>
-              <p className="text-background/60 text-meta mt-1.5 tabular-nums">
+              </PopoverTitle>
+              <p className="text-background/70 text-meta mt-1 tabular-nums">
                 {stepLabel(currentStepIndex + 1, totalSteps)}
               </p>
             </div>
@@ -432,21 +451,23 @@ function TourOverlay({
               <XIcon />
             </Button>
           </div>
-          <div className="text-background/75 px-4 py-3 text-sm leading-relaxed">
+          <PopoverDescription
+            className="text-background/85 px-4 pt-2 pb-4 text-sm leading-relaxed text-pretty"
+            render={<div />}
+          >
             {step.content}
-          </div>
+          </PopoverDescription>
           <div className="flex items-center justify-between gap-2 px-4 pb-4">
             {currentStepIndex > 0 &&
               (step.previousRoute ? (
-                <Button
+                <ButtonLink
                   className={TOUR_PREVIOUS}
-                  nativeButton={false}
                   onClick={onPrevious}
-                  render={<Link to={step.previousRoute} />}
+                  to={step.previousRoute}
                   variant="outline"
                 >
                   {step.previousLabel}
-                </Button>
+                </ButtonLink>
               ) : (
                 <Button
                   className={TOUR_PREVIOUS}
@@ -457,16 +478,20 @@ function TourOverlay({
                 </Button>
               ))}
             {step.nextRoute ? (
-              <Button
+              <ButtonLink
                 className={cn("ml-auto", TOUR_NEXT)}
-                nativeButton={false}
                 onClick={onNext}
-                render={<Link to={step.nextRoute} />}
+                ref={nextRef}
+                to={step.nextRoute}
               >
                 {step.nextLabel}
-              </Button>
+              </ButtonLink>
             ) : (
-              <Button className={cn("ml-auto", TOUR_NEXT)} onClick={onNext}>
+              <Button
+                className={cn("ml-auto", TOUR_NEXT)}
+                onClick={onNext}
+                ref={nextRef}
+              >
                 {step.nextLabel}
               </Button>
             )}
