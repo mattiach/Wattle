@@ -13,5 +13,6 @@ export * from "./input";
 export * from "./popover";
 export * from "./segmented";
 export * from "./select";
+export * from "./switch";
 export * from "./tooltip";
 export * from "./tour";
