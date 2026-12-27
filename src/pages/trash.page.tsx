@@ -1,5 +1,5 @@
 import { RotateCcw, Trash2 } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useId, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ConfirmDialog } from "@/components/confirm-dialog";
@@ -43,6 +43,7 @@ const TrashRow = ({
   retentionDays,
 }: TrashRowProps) => {
   const { t } = useTranslation();
+  const titleId = useId();
 
   const handleRestore = useCallback(() => {
     onRestore(entry.id);
@@ -55,7 +56,10 @@ const TrashRow = ({
   return (
     <li className="border-hairline flex items-start gap-3 border-b py-4 last:border-b-0">
       <div className="min-w-0 flex-1">
-        <p className="font-heading text-foreground truncate font-medium">
+        <p
+          className="text-foreground truncate font-serif font-semibold"
+          id={titleId}
+        >
           {entry.title || (
             <span className="text-faint italic">
               {entry.kind === "spark" ? t("sparkResultLabel") : t("untitled")}
@@ -76,6 +80,7 @@ const TrashRow = ({
       </div>
       <div className="flex shrink-0 items-center gap-1">
         <Button
+          aria-describedby={titleId}
           aria-label={t("trashRestore")}
           className="text-muted-foreground"
           onClick={handleRestore}
@@ -94,7 +99,9 @@ const TrashRow = ({
           title={t("trashPurge")}
           trigger={
             <Button
+              aria-describedby={titleId}
               aria-label={t("trashPurge")}
+              className="text-muted-foreground hover:text-destructive"
               size="icon-sm"
               variant="destructiveGhost"
             />
@@ -191,7 +198,13 @@ export const TrashPage = () => {
               description={t("trashEmptyConfirm")}
               onConfirm={handleEmpty}
               title={t("trashEmptyTitle")}
-              trigger={<Button size="sm" variant="destructiveGhost" />}
+              trigger={
+                <Button
+                  className="-mr-3"
+                  size="sm"
+                  variant="destructiveGhost"
+                />
+              }
             >
               {t("trashEmptyAction")}
             </ConfirmDialog>
@@ -205,9 +218,9 @@ export const TrashPage = () => {
         title={t("trash")}
       />
 
-      <PageIntro className="mt-8" delay={0.05}>
+      <PageIntro className="mt-8">
         {entries.length === 0 ? (
-          <EmptyState className="mt-16" title={t("trashNothing")} />
+          <EmptyState className="mt-4" title={t("trashNothing")} />
         ) : (
           <ul className="flex flex-col">
             {entries.map((entry) => (
