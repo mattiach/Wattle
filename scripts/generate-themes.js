@@ -59,6 +59,9 @@ const DROPPED = [/^\s*--spacing:/u];
  * The five tokens Wattle has that shadcn does not, expressed in terms of the
  * palette rather than restated by it - so a new theme gets them for free.
  *
+ * A default, not a rule: an export that names one of these itself has made a
+ * decision, and its own value is what is kept - see `appTokensFor`.
+ *
  * `--wattle` is the journal's own accent: focus, the active tab, the spark
  * rail, today on the calendar. In an imported theme the brand colour lives in
  * `--primary`, so that is where it comes from.
@@ -70,28 +73,54 @@ const DROPPED = [/^\s*--spacing:/u];
  * relative colour syntax drops the declaration and inherits the default, which
  * is the right thing to fall back to.
  */
-const APP_TOKENS = `
+const APP_TOKENS = [
+  ["--wattle", "var(--primary)"],
+  ["--assist", "oklch(from var(--primary) l c calc(h + 150))"],
+  ["--memory", "var(--muted-foreground)"],
+  ["--hairline", "var(--border)"],
+  ["--memory-surface", "var(--muted)"],
+];
+
+/**
+ * The application's own tokens, for whichever of them a block leaves out.
+ *
+ * @param {string} block
+ * @returns {string}
+ */
+const appTokensFor = (block) => {
+  const missing = APP_TOKENS.filter(([name]) => !block.includes(`${name}:`));
+  if (missing.length === 0) {
+    return "";
+  }
+  const lines = missing.map(([name, value]) => `  ${name}: ${value};`);
+  return `
+
   /* What this application adds on top of shadcn's set, in the palette's own
      terms: a hairline is the faintest border it has, and the surface a memory
      is laid on is its quietest one. */
-  --wattle: var(--primary);
-  --assist: oklch(from var(--primary) l c calc(h + 150));
-  --memory: var(--muted-foreground);
-  --hairline: var(--border);
-  --memory-surface: var(--muted);`;
+${lines.join("\n")}`;
+};
 
 /** An id is what goes in the attribute, so it lives under the same rules. */
 const ID_PATTERN = /^[a-z][a-z0-9-]*$/u;
 
 /** A font declaration, and the quotes a family name may be wearing. */
 const FONT_DECLARATION =
-  /--(?:font-)?(?:sans|serif|mono):\s*(?<families>[^;]+);/u;
+  /--(?:font-)?(?:sans|serif|mono):\s*(?<families>[^;]+);/gu;
 const SURROUNDING_QUOTES = /^["']|["']$/gu;
 const NON_SLUG = /[^a-z0-9]+/gu;
 
 /** Families the browser already has, which no package can add to. */
 const GENERIC_FAMILY =
   /^(?:serif|sans-serif|monospace|system-ui|-apple-system|BlinkMacSystemFont|Segoe UI|Roboto|Helvetica Neue|Arial|Noto Sans|Apple Color Emoji|Segoe UI Emoji|Segoe UI Symbol|Noto Color Emoji|Georgia|Cambria|Times New Roman|Times|SFMono-Regular|Menlo|Monaco|Consolas|Liberation Mono|Courier New|Helvetica|Verdana|Tahoma|Courier)$/iu;
+
+/**
+ * The default palette's own two faces, which `globals.css` imports whole.
+ *
+ * A theme names them behind its own face so that Greek, Russian and Ukrainian
+ * are read in something chosen rather than in whatever the system reaches for.
+ */
+const BUNDLED_FAMILY = /^(?:Commissioner|Literata) Variable$/u;
 
 /**
  * The three families, renamed to what `globals.css` reads.
@@ -164,20 +193,27 @@ const clean = (block) =>
 /**
  * Every font family a palette asks for that the machine does not already have.
  *
+ * Read across the whole block, never line by line: the formatter breaks a long
+ * stack after its colon, and a declaration read by the line would then name
+ * nothing - which quietly drops that theme's typeface from the bundle.
+ *
  * @param {string} block
  * @returns {string[]}
  */
 const familiesIn = (block) => {
   /** @type {Set<string>} */
   const families = new Set();
-  for (const line of block.split("\n")) {
-    const match = line.match(FONT_DECLARATION);
-    if (!match) {
-      continue;
-    }
+  for (const match of block.matchAll(FONT_DECLARATION)) {
     for (const family of match.groups.families.split(",")) {
       const name = family.trim().replace(SURROUNDING_QUOTES, "");
-      if (name && !(name.startsWith("ui-") || GENERIC_FAMILY.test(name))) {
+      if (
+        name &&
+        !(
+          name.startsWith("ui-") ||
+          GENERIC_FAMILY.test(name) ||
+          BUNDLED_FAMILY.test(name)
+        )
+      ) {
         families.add(name);
       }
     }
@@ -221,14 +257,12 @@ const palette = (id, source) => {
    rule instead of with a copy of the colour that can drift from it. */
 [data-wattle-palette="${id}"],
 :root[data-wattle-palette="${id}"] {
-${light}
-${APP_TOKENS}
+${light}${appTokensFor(light)}
 }
 
 :root[data-wattle-palette="${id}"].dark,
 .dark [data-wattle-palette="${id}"] {
-${dark}
-${APP_TOKENS}
+${dark}${appTokensFor(dark)}
 }
 `;
 };
@@ -313,7 +347,7 @@ const fontPackages = [...families]
  * the ones a package does not have are simply not asked for.
  *
  * Latin and its extension cover thirteen of the sixteen languages the interface
- * speaks. Greek, Russian and Ukrainian are read in Inter and Literata instead,
+ * speaks. Greek, Russian and Ukrainian are read in Commissioner and Literata instead,
  * which carry those scripts and are bundled whole: a theme's own face is a
  * flourish, and a flourish is not worth a megabyte and a half of alphabets it
  * cannot letter for the other thirteen. Adding "greek" and "cyrillic" here is
