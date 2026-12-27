@@ -8,6 +8,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { useCalendarLocale } from "@/hooks/use-calendar-locale";
 import { fromCalendarDate, toCalendarDate } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 
@@ -71,7 +72,7 @@ const PresetButton = ({
   return (
     <Button
       aria-pressed={chosen}
-      className={cn(chosen && "border-wattle text-wattle-ink")}
+      className={cn(chosen && "border-wattle bg-wattle/10 text-wattle-ink")}
       onClick={handleClick}
       size="sm"
       type="button"
@@ -100,7 +101,7 @@ interface DurationPickerProps {
  * timer on it is a letter that nags.
  */
 export const DurationPicker = ({ onChange, value }: DurationPickerProps) => {
-  const { i18n, t } = useTranslation();
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
 
   const today = useMemo(() => new Date(), []);
@@ -117,25 +118,7 @@ export const DurationPicker = ({ onChange, value }: DurationPickerProps) => {
 
   const selected = value ? fromCalendarDate(value) : undefined;
 
-  // `Intl` rather than a locale bundle, for the reason `DateField` gives: the
-  // language picker offers sixteen codes and only two have catalogues.
-  const formatters = useMemo(() => {
-    const month = new Intl.DateTimeFormat(i18n.language, { month: "long" });
-    const monthShort = new Intl.DateTimeFormat(i18n.language, {
-      month: "short",
-    });
-    const weekday = new Intl.DateTimeFormat(i18n.language, {
-      weekday: "short",
-    });
-    const year = new Intl.DateTimeFormat(i18n.language, { year: "numeric" });
-    return {
-      formatCaption: (date: Date) =>
-        `${month.format(date)} ${year.format(date)}`,
-      formatMonthDropdown: (date: Date) => monthShort.format(date),
-      formatWeekdayName: (date: Date) => weekday.format(date),
-      formatYearDropdown: (date: Date) => year.format(date),
-    };
-  }, [i18n.language]);
+  const { formatters, labels } = useCalendarLocale();
 
   const handlePreset = useCallback(
     (months: number) => {
@@ -180,6 +163,7 @@ export const DurationPicker = ({ onChange, value }: DurationPickerProps) => {
             disabled={{ before: earliest }}
             endMonth={latest}
             formatters={formatters}
+            labels={labels}
             mode="single"
             onSelect={handleSelect}
             selected={selected}
