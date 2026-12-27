@@ -153,4 +153,35 @@ describe("entry page integration", () => {
       document.querySelector(".ProseMirror")?.getAttribute("contenteditable")
     ).toBe("true");
   });
+
+  it("names the page and offers a way only to neighbours that exist", async () => {
+    const { invoke } = await import("@tauri-apps/api/core");
+    vi.mocked(invoke).mockImplementation((command) => {
+      if (command === "get_entry") {
+        return Promise.resolve(entryDto());
+      }
+      if (command === "list_attachments") {
+        return Promise.resolve([]);
+      }
+      if (command === "adjacent_entries") {
+        return Promise.resolve({ next: null, previous: 17 });
+      }
+      return Promise.resolve(undefined);
+    });
+    renderPage();
+    await act(async () => Promise.resolve());
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "First draft" })
+    ).toBeTruthy();
+    expect(document.title).toBe("First draft - Wattle");
+    expect(
+      screen.getByRole("link", { name: "previousEntry" }).getAttribute("href")
+    ).toBe("/app/entries/17");
+    expect(screen.queryByRole("link", { name: "nextEntry" })).toBeNull();
+    expect(
+      (screen.getByRole("button", { name: "nextEntry" }) as HTMLButtonElement)
+        .disabled
+    ).toBe(true);
+  });
 });

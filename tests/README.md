@@ -43,14 +43,14 @@ Tests are organized by feature and responsibility:
 | -------------- | ------------------------------------------------------------------------------------------ |
 | `ai/`          | AI error mapping, AI panel behavior, and model catalog UI.                                 |
 | `attachments/` | Attachment state, loading, adding, removal, and editor rendering.                          |
-| `calendar/`    | Date calculations and calendar grid behavior.                                              |
+| `calendar/`    | Date calculations, calendar grid and keyboard navigation, and the date picker.             |
 | `data/`        | Backup, restore, and export flows.                                                         |
-| `editor/`      | Entry editor rendering, formatting controls, and read-only behavior.                       |
+| `editor/`      | Entry editor rendering, formatting controls, read-only behavior, and accessible roles.     |
 | `entries/`     | Entry state, autosave, content validation, search, timeline, entry pages, and On This Day. |
 | `letters/`     | Letter lifecycle, prompts, AI questions, sealing, availability, and letter pages.          |
-| `onboarding/`  | Onboarding steps, validation, persistence, and navigation.                                 |
-| `routing/`     | Route matching and navigation behavior.                                                    |
-| `settings/`    | Settings state, persistence, appearance preferences, and palette fallbacks.                |
+| `onboarding/`  | Onboarding steps, validation, persistence, navigation, and guided tours.                   |
+| `routing/`     | Route matching, navigation behavior, and focus after navigation.                           |
+| `settings/`    | Settings state, persistence, document language, palette fallbacks, and palette contrast.   |
 | `sparks/`      | Spark creation, editing, capture, archiving, and content conversion.                       |
 | `writing/`     | Time-aware writing prompts and contextual suggestions.                                     |
 

@@ -32,6 +32,29 @@ afterEach(() => {
   cleanup();
 });
 
+/** What Rust says to this page when nothing is wrong. */
+const answerSettingsCommands = () => {
+  vi.mocked(invoke).mockImplementation((command) => {
+    if (command === "count_entries") {
+      return Promise.resolve(1);
+    }
+    if (command === "get_wattle_dir") {
+      return Promise.resolve("D:/Wattle");
+    }
+    if (command === "ai_status") {
+      return Promise.resolve({
+        catalog: [],
+        installing: false,
+        pulling: null,
+        state: "disabled",
+        unmanaged: [],
+        version: null,
+      });
+    }
+    return Promise.resolve();
+  });
+};
+
 const renderSettings = () => {
   const store = configureStore({
     reducer: {
@@ -55,25 +78,7 @@ const renderSettings = () => {
 
 describe("settings page preferences", () => {
   it("renders settings, persists an appearance change, and keeps it when reset is cancelled", async () => {
-    vi.mocked(invoke).mockImplementation((command) => {
-      if (command === "count_entries") {
-        return Promise.resolve(1);
-      }
-      if (command === "get_wattle_dir") {
-        return Promise.resolve("D:/Wattle");
-      }
-      if (command === "ai_status") {
-        return Promise.resolve({
-          catalog: [],
-          installing: false,
-          pulling: null,
-          state: "disabled",
-          unmanaged: [],
-          version: null,
-        });
-      }
-      return Promise.resolve();
-    });
+    answerSettingsCommands();
     const store = renderSettings();
 
     expect(
@@ -94,25 +99,7 @@ describe("settings page preferences", () => {
   });
 
   it("resets preferences only after confirmation and saves the restored defaults", async () => {
-    vi.mocked(invoke).mockImplementation((command) => {
-      if (command === "count_entries") {
-        return Promise.resolve(1);
-      }
-      if (command === "get_wattle_dir") {
-        return Promise.resolve("D:/Wattle");
-      }
-      if (command === "ai_status") {
-        return Promise.resolve({
-          catalog: [],
-          installing: false,
-          pulling: null,
-          state: "disabled",
-          unmanaged: [],
-          version: null,
-        });
-      }
-      return Promise.resolve();
-    });
+    answerSettingsCommands();
     const store = renderSettings();
 
     await screen.findByRole("heading", { name: "settings" });
@@ -133,5 +120,30 @@ describe("settings page preferences", () => {
       expect.objectContaining({ settings: persistedDefaults })
     );
     expect(listen.mock.calls.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("saves a switch and a theme as soon as they are changed", async () => {
+    answerSettingsCommands();
+    const store = renderSettings();
+    const lock = await screen.findByRole("switch", { name: "entryLock" });
+    expect(lock.getAttribute("aria-checked")).toBe("true");
+
+    fireEvent.click(lock);
+    expect(lock.getAttribute("aria-checked")).toBe("false");
+    expect(store.getState().settings.entryLock).toBe(false);
+    // Checked before anything else is changed: a later save would carry this
+    // one along and hide that it had never happened.
+    expect(invoke).toHaveBeenLastCalledWith("save_settings", {
+      settings: expect.objectContaining({ entryLock: false }),
+    });
+
+    fireEvent.click(screen.getByRole("radio", { name: "paletteName.forest" }));
+    expect(store.getState().settings.palette).toBe("forest");
+    expect(invoke).toHaveBeenLastCalledWith("save_settings", {
+      settings: expect.objectContaining({
+        entryLock: false,
+        palette: "forest",
+      }),
+    });
   });
 });

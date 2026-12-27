@@ -1,4 +1,10 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { configureStore } from "@reduxjs/toolkit";
 import { Provider } from "react-redux";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -82,6 +88,33 @@ describe("image attachment node", () => {
     expect(JSON.stringify(onUpdate.mock.lastCall)).toContain(
       "Snow on the bridge"
     );
+  });
+});
+
+describe("resizing an image from the keyboard", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("moves one step per press and never past the page or below the minimum", async () => {
+    let shown = 200;
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(
+      () => new DOMRect(0, 0, shown, 100)
+    );
+    vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(600);
+    renderImage(null);
+    const image = await screen.findByRole("img");
+    const pressFrom = (width: number, key: string) => {
+      shown = width;
+      fireEvent.keyDown(screen.getByRole("button", { name: "resizeImage" }), {
+        key,
+      });
+    };
+
+    pressFrom(200, "ArrowRight");
+    await waitFor(() => expect(image.style.width).toBe("224px"));
+    pressFrom(590, "ArrowRight");
+    await waitFor(() => expect(image.style.width).toBe("600px"));
+    pressFrom(90, "ArrowLeft");
+    await waitFor(() => expect(image.style.width).toBe("80px"));
   });
 });
 

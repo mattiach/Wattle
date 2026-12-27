@@ -98,4 +98,15 @@ describe("first-run onboarding", () => {
     expect(await screen.findByText("home-screen")).toBeTruthy();
     expect(store.getState().settings.onboarded).toBe(true);
   });
+
+  it("moves the keyboard to each new question, and not on arrival", () => {
+    renderOnboarding();
+    expect(document.activeElement).toBe(document.body);
+
+    fireEvent.click(screen.getByRole("button", { name: "next" }));
+
+    expect(document.activeElement).toBe(
+      screen.getByRole("heading", { name: "onboarding.start.title" })
+    );
+  });
 });
