@@ -1,4 +1,4 @@
-import type { Transition, Variants } from "motion/react";
+import type { Variants } from "motion/react";
 import { motion, useAnimation } from "motion/react";
 import type { Ref, SVGAttributes } from "react";
 import { useImperativeHandle } from "react";
@@ -15,26 +15,24 @@ interface BotIconProps extends SVGAttributes<SVGSVGElement> {
   size?: number;
 }
 
-const BLINK_TRANSITION: Transition = {
-  duration: 0.18,
-  ease: [0.4, 0, 0.2, 1],
-};
-
+/** One blink: shut, held for a moment, and open again. */
 const EYE_VARIANTS: Variants = {
   animate: {
+    scaleY: [1, 0.2, 0, 0, 0.2, 1],
     transition: {
       duration: 0.32,
       ease: [0.4, 0, 0.2, 1],
       times: [0, 0.35, 0.45, 0.62, 0.72, 1],
     },
-    y1: [13, 13.8, 14, 14, 13.8, 13],
-    y2: [15, 14.2, 14, 14, 14.2, 15],
   },
-  normal: {
-    y1: 13,
-    y2: 15,
-  },
+  normal: { scaleY: 1 },
 };
+
+/** Lids close on the middle of an eye. */
+const EYE_ORIGIN = { originX: "50%", originY: "50%" };
+
+/** Where the two eyes stand, from left to right. */
+const EYES_X = [9, 15];
 
 const BotIcon = ({ className, size = 28, ref, ...props }: BotIconProps) => {
   const controls = useAnimation();
@@ -63,22 +61,18 @@ const BotIcon = ({ className, size = 28, ref, ...props }: BotIconProps) => {
       <rect height="12" rx="2" width="16" x="4" y="8" />
       <path d="M2 14h2" />
       <path d="M20 14h2" />
-      <motion.line
-        animate={controls}
-        initial="normal"
-        transition={BLINK_TRANSITION}
-        variants={EYE_VARIANTS}
-        x1={9}
-        x2={9}
-      />
-      <motion.line
-        animate={controls}
-        initial="normal"
-        transition={BLINK_TRANSITION}
-        variants={EYE_VARIANTS}
-        x1={15}
-        x2={15}
-      />
+      {/* Drawn where they belong and only squashed to blink. Their ends used to
+          be the animation's to set, and when it set nothing the eyes were left
+          at the top of the drawing, above the head. */}
+      {EYES_X.map((x) => (
+        <motion.path
+          animate={controls}
+          d={`M${x} 13v2`}
+          key={x}
+          style={EYE_ORIGIN}
+          variants={EYE_VARIANTS}
+        />
+      ))}
     </svg>
   );
 };
