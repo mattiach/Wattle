@@ -1,7 +1,7 @@
 import { open } from "@tauri-apps/plugin-dialog";
 import { ArchiveRestore, PenLine } from "lucide-react";
 import type { ReactNode } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 
@@ -62,14 +62,14 @@ const OnboardingChoice = ({
   // there is no room for an icon beside a label, and a column of icon, name
   // and sentence is what a card this narrow reads as.
   <button
-    className="group border-hairline bg-card hover:border-wattle/40 hover:bg-muted/40 focus-visible:border-ring focus-visible:ring-ring/50 flex flex-1 flex-col rounded-xl border p-4 text-left duration-200 outline-none focus-visible:ring-3"
+    className="group border-border bg-card hover:border-input hover:bg-accent/60 focus-visible:border-ring focus-visible:ring-ring flex flex-1 flex-col rounded-xl border p-4 text-left duration-200 outline-none focus-visible:ring-2"
     onClick={onClick}
     type="button"
   >
     <span className="text-muted-foreground group-hover:text-wattle-ink duration-200">
       {icon}
     </span>
-    <span className="text-body-sm text-foreground mt-3 leading-tight">
+    <span className="text-body-sm text-foreground mt-3 leading-tight font-medium">
       {label}
     </span>
     <span className="text-muted-foreground mt-1.5 block text-sm leading-snug">
@@ -161,6 +161,7 @@ const NameStep = ({ field }: { field: ReturnType<typeof useNameField> }) => {
   return (
     <div>
       <Input
+        aria-describedby="onboarding-name-description"
         aria-invalid={field.error !== undefined}
         aria-label={t("name")}
         maxLength={field.maxLength}
@@ -174,6 +175,7 @@ const NameStep = ({ field }: { field: ReturnType<typeof useNameField> }) => {
           "mt-2 text-sm leading-snug",
           field.error ? "text-destructive" : "text-muted-foreground"
         )}
+        id="onboarding-name-description"
       >
         {field.error ??
           t("nameDescription", {
@@ -297,6 +299,18 @@ export const Onboarding = () => {
   // What the header is titled after. The returning path borrows the same
   // `onboarding.*` shape as a step, so one key drives both.
   const screen: Step | "returning" = isReturning ? "returning" : step;
+  // Each step replaces the last without the page changing, so the heading takes
+  // the focus: that is what says a new question has been asked. Not on arrival,
+  // where nothing has been replaced yet.
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const shownScreen = useRef(screen);
+  useEffect(() => {
+    if (shownScreen.current !== screen) {
+      shownScreen.current = screen;
+      headingRef.current?.focus();
+    }
+  }, [screen]);
+
   const canGoBack = isReturning || stepIndex > 0;
   const goBack = isReturning ? handleLeaveReturning : handleBack;
   // The two doors are the action on the `start` step, and the restore button is
@@ -311,20 +325,14 @@ export const Onboarding = () => {
           Previous jump around the screen between them. Taller content is still
           allowed to grow past it; nothing here is clipped. */}
       <div className="flex min-h-96 w-full max-w-md flex-col">
-        {/* The counter belongs to the numbered flow; the returning path is not
-            in it, and greets rather than counts. */}
-        <p className="text-meta text-muted-foreground tabular-nums">
-          {isReturning
-            ? t("onboarding.returning.eyebrow")
-            : t("onboardingStep", {
-                step: stepIndex + 1,
-                total: STEPS.length,
-              })}
-        </p>
-        <h1 className="font-heading text-foreground text-title mt-2 font-medium">
+        <h1
+          className="font-heading text-foreground text-display font-semibold text-balance outline-none"
+          ref={headingRef}
+          tabIndex={-1}
+        >
           {t(`onboarding.${screen}.title`)}
         </h1>
-        <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+        <p className="text-body-sm text-muted-foreground mt-2 text-pretty">
           {t(`onboarding.${screen}.body`)}
         </p>
 
@@ -340,7 +348,10 @@ export const Onboarding = () => {
               onValueChange={handleLanguageChange}
               value={language}
             >
-              <SelectTrigger className="w-full">
+              <SelectTrigger
+                aria-label={`${t("language")}: ${LANGUAGE_LABELS[language]}`}
+                className="w-full"
+              >
                 <LanguageFlag code={language} />
                 <SelectValue />
               </SelectTrigger>
@@ -395,6 +406,7 @@ export const Onboarding = () => {
 
           {step === "theme" ? (
             <Segmented<Settings["theme"]>
+              aria-label={t("theme")}
               onValueChange={setTheme}
               options={[
                 { label: t("light"), value: "light" },
@@ -405,28 +417,44 @@ export const Onboarding = () => {
           ) : null}
         </div>
 
-        <div className="mt-auto flex items-center justify-between gap-3 pt-10">
+        <div className="mt-auto flex items-center gap-2 pt-10">
+          {/* The returning path is not part of the numbered flow, so it has no
+              number. */}
+          {isReturning ? null : (
+            <p className="caption tabular-nums">
+              {t("onboardingStep", {
+                step: stepIndex + 1,
+                total: STEPS.length,
+              })}
+            </p>
+          )}
+          {/* Both ways out stand together at the end of the row, so going
+              forward is always the same reach. */}
           {canGoBack ? (
-            <Button onClick={goBack} type="button" variant="ghost">
+            <Button
+              className="ml-auto"
+              onClick={goBack}
+              size="lg"
+              type="button"
+              variant="ghost"
+            >
               {t("previous")}
             </Button>
-          ) : (
-            <span />
-          )}
+          ) : null}
           {/* Only the name step is blocked by the name: an empty one is an
               error from the first render, and gating every step on it would
               strand the reader on the language step. */}
           {showNext ? (
             <Button
+              className={cn(!canGoBack && "ml-auto")}
               disabled={step === "name" && nameField.error !== undefined}
               onClick={handleNext}
+              size="lg"
               type="button"
             >
               {isLast ? t("onboardingFinish") : t("next")}
             </Button>
-          ) : (
-            <span />
-          )}
+          ) : null}
         </div>
       </div>
     </main>
