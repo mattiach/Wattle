@@ -47,11 +47,11 @@ export const BackToTop = () => {
           initial={{ opacity: 0, y: 8 }}
           transition={arrivalTransition}
         >
-          {/* The same surface the floating nav is made of - one utility, so
+          {/* The same glass the floating nav is made of - one utility, so
               the two cannot stop reading as one layer. */}
           <Button
             aria-label={t("backToTop")}
-            className="floating-bar hover:bg-accent text-muted-foreground size-11 rounded-lg"
+            className="glass-bar text-muted-foreground size-11 rounded-full"
             onClick={scrollToTop}
             type="button"
             variant="ghost"

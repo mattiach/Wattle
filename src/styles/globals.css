@@ -478,11 +478,14 @@
 }
 
 /* The floating layer: the bottom navigation and the back-to-top control.
-   One definition, so the two go on reading as one layer over the page. Opaque,
-   because what is under it is somebody's writing and a line of text half
-   legible through a control is worse than one that is simply covered. */
-@utility floating-bar {
-  @apply border border-border bg-popover shadow-bar;
+   One definition, so the two go on reading as one layer over the page. Glass,
+   within reason: the blur is recomputed on every frame the bar resizes, so it
+   stays at `lg`, and it is enough to keep the writing underneath from being
+   read through a control. The edge is ink by day and light by night, because a
+   white line on a pale page is no edge at all. */
+@utility glass-bar {
+  @apply border border-black/40 bg-popover/80 shadow-bar backdrop-blur-lg backdrop-saturate-150;
+  @apply dark:border-white/10 dark:bg-popover/50;
 }
 
 /* One letter of writing, drawn at the size it is offering. The control that

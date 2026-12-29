@@ -15,7 +15,6 @@ import { useAppSelector } from "@/redux/hooks";
 import { useNavItems } from "@/routing/nav-items";
 import { useNavLayout } from "@/routing/hooks/use-nav-layout";
 import { useNavPill } from "@/routing/hooks/use-nav-pill";
-import { useNavRadius } from "@/routing/hooks/use-nav-radius";
 
 import type { NavIconHandle, NavItem } from "@/routing/nav-items";
 
@@ -34,6 +33,9 @@ const labelExit = {
   opacity: 0,
   transition: { duration: 0.1 },
 } as const;
+
+/** Fully round, set inline so Motion can keep the radius true while it scales. */
+const pillRadius = { borderRadius: 9999 };
 
 /**
  * Long translations truncate instead of pushing the bar past the viewport.
@@ -66,8 +68,6 @@ interface FloatingNavItemProps {
    * room and no longer says anything.
    */
   labelled: boolean;
-  /** The highlight's corner, in pixels - see `useNavRadius`. */
-  radius: number;
   transition: typeof springTransition | typeof instantTransition;
 }
 
@@ -75,7 +75,6 @@ const FloatingNavItem = ({
   carriesPill,
   item,
   labelled,
-  radius,
   transition,
 }: FloatingNavItemProps) => {
   const { t } = useTranslation();
@@ -107,7 +106,7 @@ const FloatingNavItem = ({
   const link = (
     <NavLink
       aria-label={label}
-      className="group block rounded-lg outline-none"
+      className="group block rounded-full outline-none"
       end
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
@@ -118,7 +117,7 @@ const FloatingNavItem = ({
         // so the icon sits on the same pixel whether or not the label is out.
         <motion.span
           className={cn(
-            "text-muted-foreground ease-out-soft group-hover:text-foreground group-focus-visible:ring-ring relative flex h-11 items-center rounded-lg px-3 transition-colors duration-200 group-focus-visible:ring-2 active:translate-y-px",
+            "text-muted-foreground ease-out-soft group-hover:text-foreground group-focus-visible:ring-ring relative flex h-11 items-center rounded-full px-3 transition-colors duration-200 group-focus-visible:ring-2 active:translate-y-px",
             isActive && "text-foreground"
           )}
           initial={false}
@@ -135,7 +134,7 @@ const FloatingNavItem = ({
               className="bg-accent absolute inset-0"
               initial={false}
               layoutId="floating-nav-pill"
-              style={{ borderRadius: radius }}
+              style={pillRadius}
               transition={transition}
             />
           ) : null}
@@ -203,7 +202,6 @@ export const FloatingNav = () => {
   const items = useNavItems();
   const { pillTo } = useNavPill(items);
   const { headerNav, labelled } = useNavLayout();
-  const radius = useNavRadius();
 
   // "Header" means the header, but only while the header can actually carry
   // the destinations. On a narrow window it cannot, and the bar takes over
@@ -237,11 +235,14 @@ export const FloatingNav = () => {
       {/* The bar carries `layout` because its own box changes with the
           active label; without it the surface would snap while the pill glides. */}
       <motion.ul
-        className="floating-bar pointer-events-auto relative flex max-w-full items-center gap-0.5 p-1"
+        // The sheen is painted under the items, so it lights the bar and not the
+        // flat, opaque pill: that difference is what makes the active route look
+        // carved into the glass.
+        className="glass-bar pointer-events-auto relative flex max-w-full items-center gap-1 p-1.5 before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-linear-to-b before:from-white/25 before:to-transparent before:opacity-60"
         data-tour-step-id="app-nav"
         initial={false}
         layout
-        style={{ borderRadius: radius.bar }}
+        style={pillRadius}
         transition={transition}
       >
         {items.map((item) => (
@@ -250,7 +251,6 @@ export const FloatingNav = () => {
             item={item}
             key={item.to}
             labelled={labelled}
-            radius={radius.pill}
             transition={transition}
           />
         ))}
