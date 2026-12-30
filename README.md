@@ -30,14 +30,21 @@ something you had forgotten writing. If you don't, it stays off.
 
 - **Pages** - dated entries in a rich editor: headings, lists, quotes and checklists from a `/` menu.
 - **Sparks** - one plain line for a passing thought, written in seconds.
-- **Letters** - write something now and seal it until a date you choose.
+- **Letters** - write to your future self and seal it until a date you choose, up to fifty years away.
 - **Attachments** - add photos, PDFs and files to the day they belong to.
 - **Writing prompts** - for when the blank page is the problem. Always optional.
 
 <p align="center">
   <img
-    src="preview/renders/16-9/02-editor.png"
-    alt="A writing surface that gets out of the way"
+    src="preview/renders/02-write.png"
+    alt="A quiet place to write: a page of the journal"
+  >
+</p>
+
+<p align="center">
+  <img
+    src="preview/renders/03-letters.png"
+    alt="Write to your future self: a letter coming out of its envelope"
   >
 </p>
 
@@ -48,11 +55,18 @@ something you had forgotten writing. If you don't, it stays off.
 - **Calendar** - month and year views; a fuller day is a day you wrote more.
 - **Search** - across pages, sparks and opened letters, with highlighted matches.
 
+<p align="center">
+  <img
+    src="preview/renders/04-sparks.png"
+    alt="One line is enough: a passing thought, ready to be saved"
+  >
+</p>
+
 ### 🔒 Private by design
 
 - Your journal **never leaves your device**. The only network connection is to a local AI, if you enable it.
 - **One-file backups** - database, attachments and settings in a single `.wattle` file.
-- **Export** to Markdown or HTML, readable anywhere, without Wattle.
+- **Export** to HTML, readable in any browser, without Wattle.
 - **Trash** - deleted pages wait until you restore them or remove them for good.
 
 ### 🤖 Optional local AI
@@ -72,7 +86,7 @@ something you had forgotten writing. If you don't, it stays off.
 ### 🎨 Make it yours
 
 - **8 colour themes**, each with a light and a dark mode.
-- **16 languages.**
+- **32 languages.** Pick yours the first time you open it.
 - Adjustable reading width, navigation position and zoom.
 - Pages open read-only when they already hold writing - one click unlocks them.
 - Move your journal folder anywhere, whenever you like.
@@ -97,7 +111,7 @@ folder. You can move it anywhere from **Settings**.
 <summary><b>What happens if I stop using Wattle?</b></summary>
 
 Your journal is a plain SQLite database and a folder of files. Exports open in
-any text editor or browser, and a `.wattle` backup is a regular ZIP archive
+any browser, and a `.wattle` backup is a regular ZIP archive
 under a different name. Nothing is locked in.
 </details>
 
@@ -261,7 +275,7 @@ so adding one needs no migration.
 | Temporal           | `entry_dates_in_range`, `adjacent_entries`, `on_this_day`, `spark_echo`                                                                                           |
 | Attachments        | `add_attachment`, `list_attachments`, `delete_attachment`, `reconcile_entry_attachments`                                                                          |
 | Settings & profile | `load_settings`, `save_settings`, `load_profile`, `save_profile`, `reset_profile`                                                                                 |
-| Export & backup    | `export_entry_markdown`, `export_entry_html`, `export_journal_markdown`, `export_journal_html`, `entry_export_filename`, `create_backup`, `restore_backup`        |
+| Export & backup    | `export_entry_html`, `export_journal_html`, `entry_export_filename`, `create_backup`, `restore_backup`                                                            |
 | Trash              | `list_trash`, `restore_entry`, `purge_entry`, `empty_trash`, `trash_retention_days`                                                                               |
 | AI                 | `ai_status`, `ai_start_ollama`, `ai_install_ollama`, `ai_cancel_install`, `ai_rewrite`, `ai_cancel_rewrite`, `ai_pull_model`, `ai_cancel_pull`, `ai_delete_model` |
 | Paths              | `get_wattle_dir`, `move_journal_dir`                                                                                                                              |
@@ -403,8 +417,8 @@ kind, the timeline shows entries only, the spark archive scopes to sparks - all
 through the same FTS index and `snippet()` highlighting. Opened letters join
 through `letters_fts`; sealed letters and drafts are absent by construction.
 
-**Export** writes Markdown or self-contained HTML: entries and sparks (`kind:`
-in front matter), their attachments, and for HTML the stylesheet and font.
+**Export** writes self-contained HTML: entries and sparks, their attachments,
+the stylesheet and the font.
 No letters, trash, settings or row ids. A single opened letter can be exported
 from its own page.
 
