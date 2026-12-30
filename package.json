@@ -22,6 +22,7 @@
     "fix": "ultracite fix",
     "generate:notices": "python ./scripts/notices/generate-notices.py",
     "generate:previews": "node ./preview/scripts/generate-previews.js",
+    "generate:screenshots": "node ./preview/scripts/generate-screenshots.js",
     "generate:themes": "node ./scripts/generate-themes.js",
     "generate:video": "node ./preview/scripts/generate-video.js",
     "generate-barrels": "barrelsby --config barrelsby.json",
