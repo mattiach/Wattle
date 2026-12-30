@@ -6,7 +6,7 @@
  * deleted, and above all *when a letter may be opened* are all decided there.
  * This file names the shapes; `functions/letters.ts` invokes the commands.
  *
- * There is no Redux slice here, deliberately. The README's rule is that the
+ * There is no Redux slice here, deliberately. The rule in DEVELOPERS.md is that the
  * store holds what more than one screen needs, and no letters screen needs
  * another's state. There is also a second reason particular to this one: a draft in a global store is a copy of the plaintext in a place nothing
  * is responsible for clearing.

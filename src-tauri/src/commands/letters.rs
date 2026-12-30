@@ -1674,10 +1674,13 @@ mod tests {
     }
 
     #[test]
-    fn the_readme_publishes_the_envelope_this_code_actually_writes() {
-        let readme = std::fs::read_to_string("../README.md").unwrap();
+    fn the_developer_guide_publishes_the_envelope_this_code_actually_writes() {
+        let guide = std::fs::read_to_string("../DEVELOPERS.md").unwrap();
         let cipher = ["XCha", "Cha20-Poly1305"].concat();
-        assert!(readme.contains(&cipher), "the README must name the cipher");
+        assert!(
+            guide.contains(&cipher),
+            "DEVELOPERS.md must name the cipher"
+        );
         for fact in [
             AAD_PREFIX,
             "wattle-letter-attachment-v1",
@@ -1688,8 +1691,8 @@ mod tests {
             "letter_attachments.id",
         ] {
             assert!(
-                readme.contains(fact),
-                "the README must publish {fact:?} for the envelope to be openable without Wattle"
+                guide.contains(fact),
+                "DEVELOPERS.md must publish {fact:?} for the envelope to be openable without Wattle"
             );
         }
     }

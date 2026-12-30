@@ -1,6 +1,6 @@
 # Tests
 
-Frontend test suite for Wattle, covering the React/TypeScript layer in `src/`. See the [README](../README.md) for the full project and developer guide.
+Frontend test suite for Wattle, covering the React/TypeScript layer in `src/`. See the [README](../README.md) for the project and [DEVELOPERS.md](../DEVELOPERS.md) for the developer guide.
 
 Tests run with Vitest in a jsdom environment and are configured by `vitest.config.ts` at the repository root.
 
