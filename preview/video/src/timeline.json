@@ -1,0 +1,16 @@
+{
+  "framesPerBeat": 15,
+  "bars": {
+    "opening": 4,
+    "logo": 2,
+    "home": 4,
+    "editor": 3,
+    "letters": 4,
+    "sparks": 3,
+    "themes": 5,
+    "languages": 3,
+    "assistant": 5,
+    "yours": 3,
+    "closing": 3
+  }
+}
