@@ -1,0 +1,291 @@
+/* biome-ignore-all lint/suspicious/useBaseline: only the Edge that prints it ever reads this file. */
+/* biome-ignore-all lint/style/noDescendingSpecificity: each section dresses a page of its own. */
+
+/* The Store pictures.
+
+   One pastel, one short sentence, one thing lifted out of the application. The
+   words are always the same size and in Wattle's own typeface; what changes
+   from one picture to the next is the hue and the object. Anything that is
+   neither the sentence nor the object does not belong here.
+
+   A listing shows them a few hundred pixels wide. The object is therefore
+   captured in a small window and shown well above its natural size. */
+
+/* No strip kept free for a scrollbar. */
+html {
+  scrollbar-gutter: auto;
+}
+
+body {
+  --light: 0.94;
+  --tint: 0.045;
+  --ground: oklch(var(--light) var(--tint) var(--hue));
+  --ink: oklch(0.27 0.05 var(--hue));
+  --quiet: oklch(0.38 0.055 var(--hue));
+  --shade: oklch(0.42 0.09 var(--hue));
+
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  font-family: var(--sans);
+  color: var(--ink);
+
+  /* Lit from above, like the paper lying on it. */
+  background: linear-gradient(
+    oklch(from var(--ground) calc(l + 0.02) calc(c * 0.8) h),
+    oklch(from var(--ground) calc(l - 0.015) calc(c * 1.2) h)
+  );
+}
+
+.words {
+  position: absolute;
+}
+
+h1 {
+  font-size: 112px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+p {
+  margin-top: 24px;
+  font-size: 42px;
+  line-height: 1.35;
+  color: var(--quiet);
+  text-wrap: balance;
+}
+
+img {
+  max-width: none;
+  height: auto;
+}
+
+/* Paper on the pastel: a hairline to hold its edge, a close shadow where it
+   touches, a wide one where it does not. */
+.window,
+.sheet,
+.letter,
+.note {
+  overflow: hidden;
+  background: var(--card);
+  border-radius: 24px;
+  box-shadow:
+    0 0 0 1px oklch(from var(--shade) l c h / 0.07),
+    0 3px 8px oklch(from var(--shade) l c h / 0.08),
+    0 36px 80px -20px oklch(from var(--shade) l c h / 0.32);
+}
+
+.window img,
+.sheet img,
+.letter img {
+  width: 100%;
+}
+
+/* ── 1. The application ────────────────────────────────────────────────── */
+
+[data-topic="journal"] {
+  --hue: 97;
+  --light: 0.955;
+  --tint: 0.07;
+
+  text-align: center;
+}
+
+[data-topic="journal"] .words {
+  inset: 72px 0 auto;
+}
+
+/* Runs off the page in the gap under the two memories, so nothing is cut. */
+[data-topic="journal"] .window {
+  position: absolute;
+  top: 326px;
+  left: 302px;
+  width: 1316px;
+}
+
+/* ── 2. A sheet of paper ───────────────────────────────────────────────── */
+
+[data-topic="write"] {
+  --hue: 150;
+}
+
+[data-topic="write"] .words {
+  top: 356px;
+  left: 110px;
+  width: 640px;
+}
+
+[data-topic="write"] .sheet {
+  position: absolute;
+  top: 116px;
+  right: 110px;
+  width: 1030px;
+  height: 848px;
+  padding: 84px 76px;
+}
+
+/* ── 3. An envelope, open again ────────────────────────────────────────── */
+
+[data-topic="letters"] {
+  --hue: 15;
+
+  text-align: center;
+}
+
+[data-topic="letters"] .words {
+  inset: 72px 0 auto;
+}
+
+.envelope {
+  position: absolute;
+  top: 408px;
+  left: 330px;
+  width: 1260px;
+  height: 968px;
+}
+
+.envelope svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.envelope .front {
+  filter: drop-shadow(0 -6px 18px oklch(0.5 0.1 15 / 0.14));
+}
+
+.lining {
+  fill: oklch(0.79 0.09 15);
+}
+
+.side {
+  fill: oklch(0.88 0.068 15);
+}
+
+.fold {
+  filter: drop-shadow(0 -3px 8px oklch(0.5 0.1 15 / 0.16));
+  fill: oklch(0.9 0.06 15);
+}
+
+.letter {
+  position: absolute;
+  top: -82px;
+  left: 100px;
+  width: 1060px;
+  height: 860px;
+  padding: 56px 80px;
+}
+
+/* ── 4. A single thought ───────────────────────────────────────────────── */
+
+[data-topic="sparks"] {
+  --hue: 330;
+}
+
+[data-topic="sparks"] .note {
+  position: absolute;
+  top: 136px;
+  left: 260px;
+  width: 1400px;
+  border-radius: 36px;
+}
+
+/* Its own hairline and corners fall just outside the note's. */
+[data-topic="sparks"] .note img {
+  width: calc(100% + 16px);
+  margin: -8px;
+}
+
+[data-topic="sparks"] .words {
+  inset: 726px 0 auto;
+  text-align: center;
+}
+
+/* ── 5. Three of the themes ────────────────────────────────────────────── */
+
+[data-topic="themes"] {
+  --hue: 305;
+
+  text-align: center;
+}
+
+[data-topic="themes"] .words {
+  inset: 64px 0 auto;
+}
+
+.windows {
+  position: absolute;
+  inset: 312px 90px auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+/* Down to the end of the second memory, so nothing is cut. */
+.windows .window {
+  aspect-ratio: 520 / 654;
+}
+
+/* ── 6. The list of languages ──────────────────────────────────────────── */
+
+[data-topic="languages"] {
+  --hue: 235;
+}
+
+[data-topic="languages"] .words {
+  top: 383px;
+  left: 110px;
+  width: 860px;
+}
+
+.menu {
+  position: absolute;
+  top: 70px;
+  right: 110px;
+  width: 640px;
+  overflow: hidden;
+  background: var(--card);
+  border-radius: 32px;
+  box-shadow:
+    0 0 0 1px oklch(from var(--shade) l c h / 0.07),
+    0 3px 8px oklch(from var(--shade) l c h / 0.08),
+    0 36px 80px -20px oklch(from var(--shade) l c h / 0.32);
+}
+
+.menu img {
+  width: 100%;
+}
+/* ── 7. Yours, and the suggestion ──────────────────────────────────────── */
+
+[data-topic="assistant"] {
+  --hue: 190;
+
+  text-align: center;
+}
+
+[data-topic="assistant"] .words {
+  inset: 72px 0 auto;
+}
+
+[data-topic="assistant"] .sheet {
+  position: absolute;
+  top: 332px;
+  left: 190px;
+  width: 1300px;
+  height: 480px;
+  padding: 72px 80px;
+}
+
+/* Laid over the page, and not yet part of it. */
+.suggestion {
+  position: absolute;
+  top: 634px;
+  left: 560px;
+  width: 1170px;
+  filter: drop-shadow(0 2px 3px oklch(from var(--shade) l c h / 0.12))
+    drop-shadow(0 26px 40px oklch(from var(--shade) l c h / 0.28));
+}

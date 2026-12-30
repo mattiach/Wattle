@@ -1,46 +1,68 @@
 // @ts-check
+// biome-ignore-all lint/performance/noAwaitInLoops: one page at a time, so each settles undisturbed.
 /**
- * Renders the preview pages in `preview/src/` into PNGs, with headless Edge.
+ * Prints the Microsoft Store pictures.
  *
- *   pnpm generate:previews
+ *   pnpm generate:previews             all of them
+ *   pnpm generate:previews 03 05       only those whose name starts so
  *
- *   preview/src/16-9/*.html  -> preview/renders/16-9/*.png  1920x1080
- *   preview/src/1-1/*.html   -> preview/renders/1-1/*.png   1200x1200
+ *   preview/src/<name>.html -> preview/renders/<name>.png  3840x2160
  *
- * The pages read `preview/screenshots/` and the fonts in `node_modules`, so
- * replace a screenshot and run this again. Set `EDGE_PATH` if Edge is
- * installed somewhere else.
+ * The pages are served by Vite, because they wear the application's stylesheet
+ * and read its themes and languages. The application on them comes from
+ * `preview/screenshots/`: run `pnpm generate:screenshots` first.
  */
-import { execFileSync } from "node:child_process";
-import { mkdirSync, readdirSync } from "node:fs";
+import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
 
-const EDGE =
-  process.env.EDGE_PATH ??
-  "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
+import { launchBrowser } from "./lib/browser.js";
+import { startServer } from "./lib/server.js";
 
-const PREVIEW = resolve("preview");
+const SOURCE = resolve("preview", "src");
+const OUTPUT = resolve("preview", "renders");
+/** Laid out at 1920 and printed at twice that: the largest the Store takes. */
+const SIZE = { height: 1080, scale: 2, width: 1920 };
 
-const SIZES = { "1-1": "1200,1200", "16-9": "1920,1080" };
+/** What a Store listing takes for desktop. */
+const STORE_LIMIT = 10;
 
-for (const [ratio, size] of Object.entries(SIZES)) {
-  const from = join(PREVIEW, "src", ratio);
-  const to = join(PREVIEW, "renders", ratio);
-  mkdirSync(to, { recursive: true });
-  const pages = readdirSync(from).filter((file) => file.endsWith(".html"));
-  for (const page of pages) {
-    const out = join(to, page.replace(".html", ".png"));
-    execFileSync(EDGE, [
-      "--headless=new",
-      "--disable-gpu",
-      "--hide-scrollbars",
-      "--force-device-scale-factor=1",
-      "--allow-file-access-from-files",
-      "--virtual-time-budget=3000",
-      `--window-size=${size}`,
-      `--screenshot=${out}`,
-      pathToFileURL(join(from, page)).href,
-    ]);
+/** The pictures are numbered; `logo.html` beside them is not one. */
+const PICTURE = /^\d{2}-.+\.html$/u;
+
+const pictures = readdirSync(SOURCE).filter((file) => PICTURE.test(file));
+if (pictures.length > STORE_LIMIT) {
+  throw new Error(
+    `The Store takes ${STORE_LIMIT} screenshots, and there are ${pictures.length}`
+  );
+}
+
+const wanted = process.argv.slice(2);
+const chosen = pictures.filter(
+  (file) =>
+    wanted.length === 0 || wanted.some((prefix) => file.startsWith(prefix))
+);
+
+mkdirSync(OUTPUT, { recursive: true });
+const server = await startServer();
+const browser = await launchBrowser();
+
+try {
+  for (const picture of chosen) {
+    const page = await browser.open(
+      `${server.url}/preview/src/${picture}`,
+      SIZE
+    );
+    await page.waitFor(`document.documentElement.dataset.ready === "true"`);
+    const name = picture.replace(".html", ".png");
+    writeFileSync(join(OUTPUT, name), await page.screenshot());
+    process.stdout.write(`${name}\n`);
+    for (const error of page.errors) {
+      process.stderr.write(`  ! ${error}\n`);
+      process.exitCode = 1;
+    }
+    await page.close();
   }
+} finally {
+  await browser.close();
+  await server.close();
 }
