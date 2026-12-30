@@ -168,7 +168,7 @@ differs from a plain archive. Do not add extension-based validation to
 dialog has already constrained the choice. Do not reintroduce `.zip` as an
 accepted format anywhere: not in a dialog, not in a filename, not in the
 exclusion the backup walk uses, and not in a line of UI copy in any of the
-sixteen catalogues. There is nothing in the field written under the old name, so
+thirty-two catalogues. There is nothing in the field written under the old name, so
 there is no compatibility path to keep.
 
 ### Security
