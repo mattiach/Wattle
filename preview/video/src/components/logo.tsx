@@ -1,58 +1,68 @@
 import { Img, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { clamp, colors, ease, easeInOut } from "../theme";
+import { clamp, easeInOut } from "../theme";
+import { Dot } from "./dot";
 
-// public/logo.svg is src/assets/logo/logo.svg (770×272) with its paper tone
-// set to the video paper, so the counters vanish into the ground.
 const LOGO_RATIO = 770 / 272;
+const WRITE_FRAMES = 24;
+const FALL_FRAMES = 14;
+
+/** The full stop, in heights of the wordmark: `wordmark.tsx` in the app. */
+const STOP = { radius: 0.125, x: 3.04, y: 0.75 } as const;
+
+/** How wide the two are together, in heights of the wordmark. */
+const WIDTH = STOP.x + STOP.radius;
+
+/** Where a wordmark this tall has its full stop, when centred in the frame. */
+export const stopOf = (height: number, top: number) => ({
+  x: (1920 - WIDTH * height) / 2 + STOP.x * height,
+  y: top + STOP.y * height,
+});
 
 interface Props {
   readonly delay?: number;
   readonly height: number;
+  /** Frame the full stop lands. */
+  readonly lands: number;
+  readonly top: number;
 }
 
 /**
- * The wordmark, written on left to right, then the wattle dot lands.
- * The dot's size and offset follow src/components/layout/wordmark.tsx: a
- * quarter of the mark's height, sitting low beside the last letter.
+ * The wordmark, written left to right, then its full stop.
+ *
+ * Multiplied, so that its white is the ground. That only works while nothing
+ * between it and the ground is transformed.
  */
-export const Logo = ({ height, delay = 0 }: Props) => {
+export const Logo = ({ delay = 0, height, lands, top }: Props) => {
   const frame = useCurrentFrame();
-  const width = height * LOGO_RATIO;
-  const write = interpolate(frame, [delay, delay + 46], [0, 1], {
-    ...clamp,
-    easing: easeInOut,
-  });
-  const dot = interpolate(frame, [delay + 40, delay + 62], [0, 1], {
-    ...clamp,
-    easing: ease,
-  });
-  const dotSize = height * 0.25;
+  const unwritten = interpolate(
+    frame,
+    [delay, delay + WRITE_FRAMES],
+    [100, 0],
+    { ...clamp, easing: easeInOut }
+  );
+  const stop = stopOf(height, top);
 
   return (
-    <div style={{ height, position: "relative", width: width + dotSize }}>
+    <>
       <Img
         src={staticFile("logo.svg")}
         style={{
-          clipPath: `inset(-10% ${(1 - write) * 100}% -10% 0)`,
-          filter: `blur(${(1 - write) * 4}px)`,
+          clipPath: `inset(-10% ${unwritten}% -10% 0)`,
           height,
-          width,
-        }}
-      />
-      <div
-        style={{
-          backgroundColor: colors.wattle,
-          borderRadius: "50%",
-          height: dotSize,
-          left: width + height * 0.08,
-          opacity: dot,
+          left: (1920 - WIDTH * height) / 2,
+          mixBlendMode: "multiply",
           position: "absolute",
-          scale: interpolate(dot, [0, 1], [0.2, 1]),
-          top: height * 0.75 - dotSize / 2,
-          translate: `0 ${(1 - dot) * -height * 0.4}px`,
-          width: dotSize,
+          top,
+          width: height * LOGO_RATIO,
         }}
       />
-    </div>
+      <Dot
+        from={{ x: stop.x, y: -80 }}
+        lands={lands}
+        radius={STOP.radius * height}
+        starts={lands - FALL_FRAMES}
+        to={stop}
+      />
+    </>
   );
 };
