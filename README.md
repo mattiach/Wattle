@@ -8,7 +8,7 @@
 
 No account · No cloud · No telemetry · Optional local AI
 
-<img src="preview/renders/16-9/01-private-journal.png" alt="Everything you write stays on your machine">
+<img src="preview/renders/01-journal.png" alt="Your private journal: the home screen of Wattle">
 
 </div>
 
@@ -78,8 +78,8 @@ something you had forgotten writing. If you don't, it stays off.
 
 <p align="center">
   <img
-    src="preview/renders/16-9/04-local-ai.png"
-    alt="An assistant that never leaves your machine"
+    src="preview/renders/07-assistant.png"
+    alt="A second opinion, kept private: a passage and a suggested rewrite"
   >
 </p>
 
@@ -92,10 +92,11 @@ something you had forgotten writing. If you don't, it stays off.
 - Move your journal folder anywhere, whenever you like.
 
 <p align="center">
-  <img
-    src="preview/renders/16-9/05-themes.png"
-    alt="Eight themes, sixteen languages"
-  >
+  <img src="preview/renders/05-themes.png" alt="Eight themes, light and dark">
+</p>
+
+<p align="center">
+  <img src="preview/renders/06-languages.png" alt="Wattle speaks 32 languages">
 </p>
 
 ## ❓ FAQ
@@ -167,11 +168,13 @@ pnpm dev
 | `pnpm version:bump`                               | Bump the patch version and stage the files that carry it                                   |
 | `pnpm check` / `pnpm fix`                         | Biome/Ultracite check / autofix                                                            |
 | `pnpm test`                                       | Run frontend regression tests                                                              |
-| `pnpm check:translations`                         | Keep the sixteen language catalogues in step                                               |
+| `pnpm check:translations`                         | Keep the thirty-two language catalogues in step                                            |
 | `pnpm check:versions`                             | Confirm `package.json`, `tauri.conf.json`, `Cargo.toml` and `Cargo.lock` carry one version |
 | `pnpm generate:notices`                           | Regenerate `THIRD-PARTY-NOTICES.txt` (needs Python 3, Cargo and installed dependencies)    |
 | `pnpm check:notices`                              | Fail if `THIRD-PARTY-NOTICES.txt` is out of date, without rewriting it                     |
 | `pnpm generate:themes`                            | Regenerate `src/theme/palettes.generated.ts`                                               |
+| `pnpm generate:screenshots`                       | Capture the interface with an invented journal, into `preview/screenshots/`                |
+| `pnpm generate:previews`                          | Print the Microsoft Store pictures, into `preview/renders/`                                |
 | `pnpm generate:video`                             | Render the film to `preview/video/wattle.mp4` (installs its dependencies on first run)     |
 | `cargo test --manifest-path src-tauri/Cargo.toml` | The Rust test suite                                                                        |
 | `pnpm generate-barrels`                           | Regenerate barrel files                                                                    |
