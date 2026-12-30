@@ -1,80 +1,117 @@
 import { Audio } from "@remotion/media";
-import { linearTiming, TransitionSeries } from "@remotion/transitions";
-import { AbsoluteFill, interpolate, staticFile } from "remotion";
-import { blurDissolve } from "./components/blur-dissolve";
-import { Closing } from "./scenes/closing";
-import { Letters } from "./scenes/letters";
-import { LocalAi } from "./scenes/local-ai";
-import { Opening } from "./scenes/opening";
-import { Pages } from "./scenes/pages";
-import { Privacy } from "./scenes/privacy";
-import { Sparks } from "./scenes/sparks";
-import { clamp, easeInOut } from "./theme";
-import { scenes, TOTAL_FRAMES, TRANSITION } from "./timeline";
+import type { ReactNode } from "react";
+import {
+  AbsoluteFill,
+  interpolate,
+  Sequence,
+  staticFile,
+  useCurrentFrame,
+} from "remotion";
+import type { Point } from "./components/spread";
+import { SPREAD_FRAMES, Spread } from "./components/spread";
+import { Wash } from "./components/wash";
+import { SCENES, TOTAL_FRAMES } from "./scenes";
+import type { Ground } from "./theme";
+import { clamp, easeInOut, fonts, grounds } from "./theme";
+import { SceneStart } from "./timeline";
 
-const MUSIC_FADE_IN = 30;
-const MUSIC_FADE_OUT = 60;
-const MUSIC_LEVEL = 0.55;
+const MUSIC_FADE_OUT = 30;
+const MUSIC_LEVEL = 0.8;
 
-const musicVolume = (f: number) =>
+const musicVolume = (frame: number) =>
   MUSIC_LEVEL *
   interpolate(
-    f,
-    [0, MUSIC_FADE_IN, TOTAL_FRAMES - MUSIC_FADE_OUT, TOTAL_FRAMES],
-    [0, 1, 1, 0],
+    frame,
+    [TOTAL_FRAMES - MUSIC_FADE_OUT, TOTAL_FRAMES],
+    [1, 0],
     clamp
   );
 
-const cut = (
-  <TransitionSeries.Transition
-    presentation={blurDissolve()}
-    timing={linearTiming({ durationInFrames: TRANSITION, easing: easeInOut })}
-  />
+/** A scene on its pastel. */
+export const Scene = ({
+  children,
+  ground,
+}: {
+  readonly children: ReactNode;
+  readonly ground: Ground;
+}) => (
+  <AbsoluteFill
+    style={{
+      color: grounds[ground].ink,
+      fontFamily: fonts.sans,
+      overflow: "hidden",
+    }}
+  >
+    <Wash tones={grounds[ground]} />
+    {children}
+  </AbsoluteFill>
 );
 
+/** Moves in on the point the next scene is about to spread from. */
+const Leaving = ({
+  at,
+  children,
+  towards,
+}: {
+  readonly at: number;
+  readonly children: ReactNode;
+  readonly towards?: Point;
+}) => {
+  const frame = useCurrentFrame();
+  if (!towards || frame < at) {
+    return <AbsoluteFill>{children}</AbsoluteFill>;
+  }
+  return (
+    <AbsoluteFill
+      style={{
+        scale: interpolate(frame, [at, at + SPREAD_FRAMES], [1, 1.12], {
+          ...clamp,
+          easing: easeInOut,
+        }),
+        transformOrigin: `${towards.x}px ${towards.y}px`,
+      }}
+    >
+      {children}
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * Every scene spreads out of the last thing that happened in the one before it:
+ * a click, or a full stop landing. The old one stays under it until covered.
+ */
 export const Wattle = () => (
   <AbsoluteFill>
-    <Audio src={staticFile("audio/ambient.wav")} volume={musicVolume} />
-    <TransitionSeries>
-      <TransitionSeries.Sequence
-        durationInFrames={scenes.opening}
-        name="Opening"
-      >
-        <Opening />
-      </TransitionSeries.Sequence>
-      {cut}
-      <TransitionSeries.Sequence durationInFrames={scenes.pages} name="Pages">
-        <Pages />
-      </TransitionSeries.Sequence>
-      {cut}
-      <TransitionSeries.Sequence durationInFrames={scenes.sparks} name="Sparks">
-        <Sparks />
-      </TransitionSeries.Sequence>
-      {cut}
-      <TransitionSeries.Sequence
-        durationInFrames={scenes.letters}
-        name="Letters"
-      >
-        <Letters />
-      </TransitionSeries.Sequence>
-      {cut}
-      <TransitionSeries.Sequence
-        durationInFrames={scenes.privacy}
-        name="Privacy"
-      >
-        <Privacy />
-      </TransitionSeries.Sequence>
-      {cut}
-      <TransitionSeries.Sequence durationInFrames={scenes.ai} name="Local AI">
-        <LocalAi />
-      </TransitionSeries.Sequence>
-      {cut}
-      <TransitionSeries.Sequence
-        durationInFrames={scenes.closing}
-        name="Closing"
-      >
-        <Closing />
-      </TransitionSeries.Sequence>
-    </TransitionSeries>
+    <Audio src={staticFile("audio/music.wav")} volume={musicVolume} />
+    {SCENES.map(
+      ({ component: Content, from, ground, id, length, start }, index) => {
+        const next = SCENES[index + 1];
+        const scene = (
+          <Leaving at={length} towards={next?.from}>
+            <Scene ground={ground}>
+              <Content />
+            </Scene>
+          </Leaving>
+        );
+        return (
+          <Sequence
+            durationInFrames={length + (next ? SPREAD_FRAMES : 0)}
+            from={start}
+            key={id}
+            name={id}
+          >
+            <SceneStart.Provider value={start}>
+              {index === 0 ? (
+                scene
+              ) : (
+                <Spread from={from} tones={grounds[ground]}>
+                  {scene}
+                </Spread>
+              )}
+            </SceneStart.Provider>
+          </Sequence>
+        );
+      }
+    )}
   </AbsoluteFill>
 );

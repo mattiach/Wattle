@@ -1,61 +1,64 @@
-// Every line of on-screen text lives here. Edit freely; layout adapts.
-// Feature descriptions follow the README so the video promises nothing the app
-// does not do.
+import facts from "./generated/facts.json";
+
+const { languages, themes } = facts;
+
+// Every line of on-screen text lives here, and says what the pictures in
+// `preview/src/` say. Promise nothing the app does not do.
+
+const NUMBER_WORDS = [
+  "Zero",
+  "One",
+  "Two",
+  "Three",
+  "Four",
+  "Five",
+  "Six",
+  "Seven",
+  "Eight",
+  "Nine",
+  "Ten",
+  "Eleven",
+  "Twelve",
+];
 
 export const copy = {
   ai: {
-    eyebrow: "A little help, if you want it",
-    points: [
-      "Off by default.",
-      "Runs through Ollama, on your own machine.",
-      "Never edits your writing on its own.",
-    ],
-    title: "Your AI stays local.",
+    body: "Optional AI that runs on your computer. You have the last word.",
+    title: "A second opinion, kept private",
   },
-  closing: {
-    phrases: ["Your days.", "Your words.", "Yours."],
+  closing: "Free and open source, for Windows",
+  editor: {
+    body: "Pages, lists and photos, saved as you go.",
+    title: "A quiet place to write",
   },
-  intro: {
-    tagline: "A journal for the life you’re living.",
+  home: {
+    body: "No account and no cloud. It all stays on your computer.",
+    title: "Your private journal",
+  },
+  languages: {
+    body: "Pick yours the first time you open it.",
+    title: `Wattle speaks ${languages.length} languages`,
   },
   letters: {
-    body: "Write a letter to your future self. Open it when the time is right.",
-    eyebrow: "Write",
-    title: "Letters",
+    body: "Your letter stays sealed until the day you choose.",
+    title: "Write to your future self",
   },
-  opening: {
-    first: "Keep the moments",
-    second: "that make a life",
-    vanishing: "yours.",
-  },
-  pages: {
-    body: "A calm place for the details you want to remember.",
-    eyebrow: "Write",
-    title: "Pages",
-  },
-  privacy: {
-    footnote: "Your journal never leaves your device.",
-    lines: ["No account.", "No cloud.", "No telemetry."],
-  },
-  remember: {
-    eyebrow: "Remember",
-    headline: "Your past is still here.",
-    items: [
-      {
-        body: "What you wrote on this date in earlier years.",
-        title: "On This Day",
-      },
-      { body: "An older spark returns each day.", title: "Echo" },
-      {
-        body: "Month and year views. A fuller day is a day you wrote more.",
-        title: "Calendar",
-      },
-    ],
-  },
+  logo: "For the moments that make a life yours.",
+  // Their full stop is the yellow dot, so it is not written here.
+  opening: [
+    "The loud days",
+    "The slow days",
+    "The ones in between",
+    "Keep them all",
+  ],
   sparks: {
-    body: "Catch a thought before the moment passes.",
-    example: "The light through the kitchen window.",
-    eyebrow: "Write",
-    title: "Sparks",
+    body: "Keep a passing thought. It may come back to you one day.",
+    example: "I like who I am on trains.",
+    title: "One line is enough",
   },
+  themes: {
+    title: `${NUMBER_WORDS[themes.length] ?? themes.length} themes, light and dark`,
+  },
+  // Said the same way as the opening.
+  yours: ["Your days", "Your words", "Yours"],
 } as const;
