@@ -14,7 +14,7 @@ import {
   Strikethrough,
   Underline as UnderlineIcon,
 } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
@@ -36,6 +36,9 @@ const menuClassName =
 
 /** Kept off the window's edge, where it would read as cut rather than placed. */
 const menuOptions = { shift: { padding: 8 } } as const;
+
+/** Names the menu's plugin, so it can be told to find its place again. */
+const MENU_PLUGIN_KEY = "editorBubbleMenu";
 
 interface MarkButtonProps {
   icon: ComponentType<{ className?: string }>;
@@ -67,6 +70,27 @@ export const EditorBubbleMenu = ({ editor }: EditorBubbleMenuProps) => {
   const [isEditingLink, setIsEditingLink] = useState(false);
   const [linkValue, setLinkValue] = useState("");
   const [rewriting, setRewriting] = useState<RewriteSelection | null>(null);
+
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  // Tiptap places the menu when the selection or the document changes, and
+  // neither does when its contents are swapped: a suggestion arriving made it
+  // taller in place, down over the passage it was meant to be compared with.
+  useEffect(() => {
+    const menu = menuRef.current;
+    if (!menu) {
+      return;
+    }
+    const observer = new ResizeObserver(() => {
+      if (!editor.isDestroyed) {
+        editor.view.dispatch(
+          editor.state.tr.setMeta(MENU_PLUGIN_KEY, "updatePosition")
+        );
+      }
+    });
+    observer.observe(menu);
+    return () => observer.disconnect();
+  }, [editor]);
 
   // The button does not exist unless there is something behind it: assistance
   // on, and a model actually chosen. With either missing the rewrite path is
@@ -178,6 +202,8 @@ export const EditorBubbleMenu = ({ editor }: EditorBubbleMenuProps) => {
         className={menuClassName}
         editor={editor}
         options={menuOptions}
+        pluginKey={MENU_PLUGIN_KEY}
+        ref={menuRef}
       >
         <AiRewritePopover
           editor={editor}
@@ -194,6 +220,8 @@ export const EditorBubbleMenu = ({ editor }: EditorBubbleMenuProps) => {
         className={menuClassName}
         editor={editor}
         options={menuOptions}
+        pluginKey={MENU_PLUGIN_KEY}
+        ref={menuRef}
       >
         <form className="flex items-center gap-1" onSubmit={handleLinkSubmit}>
           <input
@@ -212,7 +240,13 @@ export const EditorBubbleMenu = ({ editor }: EditorBubbleMenuProps) => {
   }
 
   return (
-    <BubbleMenu className={menuClassName} editor={editor} options={menuOptions}>
+    <BubbleMenu
+      className={menuClassName}
+      editor={editor}
+      options={menuOptions}
+      pluginKey={MENU_PLUGIN_KEY}
+      ref={menuRef}
+    >
       <MarkButton
         icon={Bold}
         isActive={editor.isActive("bold")}
