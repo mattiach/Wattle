@@ -6,6 +6,12 @@ dist
 # Ignore the output video from Git but not videos you import into src/.
 out
 
-# Synthesised by scripts/generate-audio.mjs before dev and render.
+# Synthesised by scripts/make-music.mjs before dev and render.
 public/audio
+
+# Borrowed from the app by ../scripts/prepare-video.js, before dev and render.
+public/fonts
+public/logo.svg
+public/screenshots
+src/generated
 *.mp4

@@ -7,10 +7,10 @@
   "license": "MIT",
   "scripts": {
     "build": "remotion bundle",
-    "predev": "node scripts/generate-audio.mjs",
+    "predev": "node ../scripts/prepare-video.js && node scripts/make-music.mjs",
     "dev": "remotion studio",
     "lint": "tsc",
-    "prerender": "node scripts/generate-audio.mjs",
+    "prerender": "node ../scripts/prepare-video.js && node scripts/make-music.mjs",
     "render": "remotion render Wattle wattle.mp4 --codec=h264 --crf=18 && remotion still Poster poster.png",
     "upgrade": "remotion upgrade"
   },
