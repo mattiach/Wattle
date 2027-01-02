@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "wattle",
+  "productName": "Wattle",
   "version": "1.0.9",
   "identifier": "com.Wattle.wattle",
   "build": {
