@@ -57,7 +57,10 @@ to your future self. Your journal stays in one local folder you can move or back
 - It describes your writing, never you, and cites the pages it draws from.
 
 <p align="center">
-  <img src="preview/renders/07-assistant.png" alt="A passage and a suggested rewrite">
+  <img
+    src="preview/renders/07-assistant.png"
+    alt="A passage and a suggested rewrite"
+  >
 </p>
 
 ### 🎨 Make it yours
