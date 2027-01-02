@@ -69,11 +69,7 @@ export interface SparkEcho {
 
 export type EntryListStatus = "idle" | "loading" | "loaded" | "error";
 export type ActiveEntryStatus =
-  | "idle"
-  | "loading"
-  | "loaded"
-  | "saving"
-  | "error";
+  "idle" | "loading" | "loaded" | "saving" | "error";
 
 export interface EntriesState {
   activeEntry: EntryDetail | null;

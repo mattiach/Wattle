@@ -2,10 +2,7 @@ import type { CatalogEntry } from "../model-catalog";
 
 /** Whether the runtime is absent, present but idle, or answering. */
 export type RuntimeState =
-  | "disabled"
-  | "notInstalled"
-  | "installed"
-  | "running";
+  "disabled" | "notInstalled" | "installed" | "running";
 
 /** What `ai_status` reports: the runtime, and every model it knows about. */
 export interface AiStatus {
